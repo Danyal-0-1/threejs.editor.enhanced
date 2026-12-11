@@ -160,6 +160,8 @@ files; where they compute something new, the computation is shown.
 
 ## Two faults in the frozen analysis code
 
+> **Update 2026-12-10: both are now handled, by dated deviations in `phase3_2/PREREGISTRATION.md`.** D14 corrects the Kaplan–Meier medians (exact arithmetic; `phase4/scripts/km_median_d14.py`, output in each run's `analysis_addenda/km_median_d14/`). D15 fixes the H5 naming in Phase 4's copy and registers a re-run of the 100 targeted cells on Sol (`phase4/code/sol/h5fix_d15.sh`), then the registered test on it (`phase4/scripts/h5_corrected_test_d15.py`). Summary: [`../phase4/december_2026_fixes_and_frontier_run.md`](../phase4/december_2026_fixes_and_frontier_run.md).
+
 Both are in the frozen Phase 3.3 analysis code, which is copied unchanged into Phase 4. The first
 was found while writing these files (2026-10-28); the second was found with the Phase 4 run
 (2026-10-23) and is explained here in full. Neither is fixed: fixing either is a decision for the

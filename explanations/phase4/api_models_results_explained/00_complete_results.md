@@ -1,5 +1,11 @@
 # 00 — Complete results of the served-model run
 
+> **Update 2026-12-10.** A second served run, `dev-20261210a`, added ten frontier models (117B to
+> about 1T). Its results, and all nineteen served models read together, are in
+> [09](09_frontier_run_results.md); what changed is in [08 §7](08_issues_and_superseded_numbers.md#7-the-frontier-run-dev-20261210a-added-2026-12-10).
+> This file stays the record of the first run. Its Kaplan–Meier medians are corrected by
+> deviation D14 ([08 §6](08_issues_and_superseded_numbers.md#6-found-not-fixed-a-rounding-fault-in-the-kaplan-meier-median)).
+
 > **Run:** `dev-20261023a`, Phase 4's first development run, in
 > [`phase4/results/dev-20261023a/`](../../../phase4/results/dev-20261023a/).
 >
@@ -33,6 +39,7 @@
 | [06 the paper](06_publishability_and_paper.md) | what it adds, where it goes, how to state it |
 | [07 knowledge check](07_knowledge_check.md) | questions, no answers |
 | [08 issues and superseded numbers](08_issues_and_superseded_numbers.md) | what went wrong, what changed |
+| [09 the frontier run](09_frontier_run_results.md) | the ten frontier models (2026-12-10), and all nineteen served models together |
 
 The method is Phase 3.3's: [`../../phase3_3/sol_experiment_explained/EXPERIMENT_IN_ONE_FILE.md`](../../phase3_3/sol_experiment_explained/EXPERIMENT_IN_ONE_FILE.md).
 

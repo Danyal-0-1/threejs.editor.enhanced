@@ -75,6 +75,8 @@ allowed ([03 §8](03_code_and_pipeline.md#8-the-fix-and-the-relaunch-122541)).
 
 ## 6. Found, not fixed: a rounding fault in the Kaplan-Meier median
 
+> **Update 2026-12-10: fixed by deviation D14.** The code now computes S exactly; the six served medians below are corrected in `phase4/results/dev-20261023a/analysis_addenda/km_median_d14/` (reproduced exactly from the export first), and Phase 3.3's 14 in its own addendum. See [`../december_2026_fixes_and_frontier_run.md`](../december_2026_fixes_and_frontier_run.md).
+
 | | |
 |---|---|
 | **What** | `kaplan_meier` ([`p4/analysis/kstar.py`](../../../phase4/code/p4/analysis/kstar.py) 124–149, a copy of Phase 3.3's frozen code) takes as the median the first event at which the survival curve S ≤ 0.5, and computes S as a product of floating-point factors. When S is exactly 1/2 at an event, the product can come out as 0.5000000000000001, and the median moves to the next event. |
@@ -85,3 +87,55 @@ allowed ([03 §8](03_code_and_pipeline.md#8-the-fix-and-the-relaunch-122541)).
 The six served medians that move, as exported → in exact arithmetic: OLMo 3 7B Instruct `dom`
 9.44 → 7.27 and `blk` 12.09 → 12.06; Qwen3-Coder `blk` 5.91 → 5.06; DeepSeek-V4.1-Flash `blk`
 5.93 → 5.43; Qwen3.5 122B `blk` 5.98 → 5.75; Gemma 4 `blk` 2.70 → 2.58.
+
+---
+
+## 7. The frontier run, `dev-20261210a` (added 2026-12-10)
+
+The second served run (ten frontier models; results in [09](09_frontier_run_results.md)). Its
+incidents, what they changed, and the code changed to finish it.
+
+### 7.1 Incidents
+
+| incident | what happened | effect | what was done |
+|---|---|---|---|
+| a mistaken `kill` | at 09:43 a `pgrep -f` pattern matched the shell that ran it; the driver and every model process ended | none on any number: finished cells are atomic, unfinished ones were redone | relaunched at 12:09, detached (`setsid`), with `P4_ARRAY`; the relaunch overwrote ten models' first-launch logs |
+| GLM-5.3 does not answer | 150-second timeouts, request after request: 2 of 162 Arm A cells in 2 h 49 min | the model is not in any result | stopped at 12:07; `--exclude asu-rc/glm-5-3` everywhere |
+| Muse Spark Open's ladder refused | its deployment returns no log-probabilities for every full block of 1,024 prompt tokens ([09 §10](09_frontier_run_results.md#10-the-two-deployments-that-could-not-be-used-in-full)) | 10 ladder cells failed; Arm A and Arm B complete | left out of the ladder results only (`--exclude-ladder`), with the reason in the captions |
+| the export crashed | `plots.margin_distributions` divided by zero for GLM-5.3, whose 2 cells leave some conditions empty | none on any number (the export's CSVs were written first) | the plot skips empty groups (`p4/reporting/plots.py`) |
+
+### 7.2 Findings (reported, not bugs)
+
+- **Five frontier models mostly write reasoning, not a program, in Arm B** (gpt-oss-120b 100% of
+  outputs unparseable, Hy4 96%, Inkling-Small 88%, MiniMax-M3 85%, Mistral Large 4 71%). For them,
+  reach measures whether a program is written at all ([09 §7](09_frontier_run_results.md#7-free-generation-arm-b-five-models-write-reasoning-not-a-program)).
+- **gpt-oss-120b barely responds to the table or to worked examples** (rule effect `dom` +0.168
+  [−0.002, +0.358] nats; Kaplan–Meier median not reached within 32 examples). It is used, like every
+  model, from raw text with no chat template.
+- **Four deployments return unrounded log-probabilities** (Hy4, Mistral Large 4, Muse Spark Open,
+  Beam-1.0): no bf16 grid, and Hy4 has no ties at all.
+- **Mistral Large 4's deployment is not repeatable.** Re-scored, 69 of 300 margins changed, by up
+  to 43.7 nats, and 37 (12.3%) changed sign; 10.9% of its run margins exceed 10 nats in size, where
+  no other frontier model has more than 1.5%. Its numbers are unreliable. It is kept and flagged
+  (as Gemma 4 and Qwen3.5 122B-A10B were in October); leaving it out is the author's decision
+  ([09 §8](09_frontier_run_results.md#8-precision-rounding-ties-and-re-scoring)).
+
+### 7.3 Code added or changed to finish the run (none of it scoring code)
+
+| file | change |
+|---|---|
+| `tools/fertility_api.py` (new) | fertility for a run's served models, side by side, leaving out a model that does not answer; the same rows as `run.py <stage> fertility` (tested: `tests/test_fertility_api.py`) |
+| `tools/paper_figures_api.py` | `--exclude-ladder` and its reason; the re-test figure's axis reaches every model's largest change (Mistral Large 4's 43.7 nats fell off it); refuses any other served model whose ladder misses a site at a rung; Mistral Large drawn in its own colour (it shared OLMo 3 Think's marker); Figure 4's caption no longer mentions the Kaplan–Meier rounding fault, which D14 corrected |
+| `p4/reporting/plots.py` | `margin_distributions` skips a model × condition with no rows |
+| `scripts/finalize_served_results.sh` | fertility first; the ladder exclusion; `SKIP_EXPORT=1` reuses a current export |
+| `scripts/paper_numbers.py` | `\ServedSizeRange` writes about 1T as `1T`; `\NumServedLabs` renamed `\NumServedFamilies` (it counts model families, and some labs have two) |
+
+### 7.4 Superseded statements
+
+| earlier | now |
+|---|---|
+| "nine served models" (this folder, the paper's served-model section) | **nineteen**: nine on 2026-10-23, ten on 2026-12-10 (GLM-5.3 left out) |
+| served models span "7B to about 550B" | **7B to about 1T** (Mistral Large 4, MiMo-V2.6-Pro) |
+| the rule effect's interval is above zero in "17 of 18" served groups | **35 of 38** (all nineteen) |
+| served Kaplan–Meier medians "`dom` 1.7–9.4, `blk` 1.9–15.3" ([00 §2](00_complete_results.md#2-the-answers-in-one-table)) | October nine, exact (D14): `dom` 1.68–7.27, `blk` 1.89–15.33; all seventeen measured: `dom` 1.10–8.00, `blk` 1.89–15.33, and gpt-oss-120b not reached |
+| fertility "not computed" for `dev-20261210a` (its README while it ran) | computed after the run, without GLM-5.3 ([09 §9](09_frontier_run_results.md#9-fertility-the-respelling-does-not-lengthen-the-text)) |
