@@ -69,11 +69,11 @@ did not test H5 as designed.
 
 ### 2.3 To do: run it on Sol (about 1–2 A100-hours)
 
-The code must reach Sol first. These changes are **not committed** in the research repository yet.
+The code is already on GitHub: it was committed and pushed on 2026-12-10 (branch
+`reorganize-2026-10-22`, commits `96179fcf`..`f62a0e1e`). Step 1 is done; start at step 2.
 
 ```bash
-# 1. on the laptop: commit and push the changes (branch reorganize-2026-10-22)
-git add -A && git commit -m "D14, D15, the frontier run, the paper's numbers" && git push
+# 1. done 2026-12-10: the changes are committed and pushed (branch reorganize-2026-10-22)
 
 # 2. on Sol (Duo), once: Phase 4's folder, if ~/phase4_experiment_sol does not exist yet
 #    (the full first-time steps are in phase4/code/README.md, "On Sol, the first time")
@@ -89,7 +89,7 @@ bash h5fix_d15.sh merge
 # 4. back on the laptop: copy the run, then the corrected test
 rsync -a <sol>:~/phase4_experiment_sol/results/dev-20261211-h5fix phase4/results/
 run/.venv/bin/python phase4/scripts/h5_corrected_test_d15.py --fix-run phase4/results/dev-20261211-h5fix
-run/.venv/bin/python phase4/scripts/paper_numbers.py --served-figures <the served figures folder>
+run/.venv/bin/python phase4/scripts/paper_numbers.py --served-figures phase4/results/paper_figures_served
 ```
 
 Then append D15's outcome, dated, under its entry in `phase3_2/PREREGISTRATION.md`.
