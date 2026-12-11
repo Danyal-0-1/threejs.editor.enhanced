@@ -402,3 +402,63 @@ output is in `heldout-20261007a/analysis_addenda/phase4_fixes/`.
 - The repaired-site advantage of targeting is post hoc. It is a hypothesis for a preregistered
   follow-up with a repaired-site metric, not a finding.
 - The corrected Arm B accuracy is reported beside the frozen 9.6%, never instead of it.
+
+### D14 — 2026-12-10 — the Kaplan–Meier median in exact arithmetic (after the results)
+
+**What happened.** `kaplan_meier` (the frozen `p33/kstar.py`, and its Phase 4 copy) takes the
+median as the first event at which the survival curve S ≤ 1/2, and computed S as a product of
+floating-point factors. When S equals exactly 1/2 at an event, the product can come out as
+0.5000000000000001, and the median moves to the next event. Found with Phase 4's first served run
+(2026-10-23) and disclosed in `explanations/phase4/api_models_results_explained/08` §6.
+
+**Change.** S is computed in exact fractions in Phase 4's copy (`phase4/code/p4/analysis/kstar.py`,
+with a regression test); the frozen code is not edited. The registered medians were corrected
+post hoc by `phase4/scripts/km_median_d14.py`, outside the frozen code, from the run's exported
+site rows, with no model re-run. For each of the 84 groups (model × grammar × population) the
+script first reproduced the exported median and its bootstrap interval with the old arithmetic and
+the run's own bootstrap (all 84 reproduced exactly), then computed both in exact arithmetic. The
+output is in `heldout-20261007a/analysis_addenda/km_median_d14/`.
+
+**Effect.** In the registered `k*` endpoint (sites initially wrong), **14 of the 42 medians move**,
+by 0.02 to 1.56 examples (the largest: Llama-3.2-1B, `blk`, 6.86 → 5.30), and 7 of the 42
+intervals. No ALL_SITES median moves. No other number of the run changes.
+
+**Scientific consequence.** No verdict changes: the `k*` endpoint is a descriptive estimate with
+its interval. The corrected medians are the ones reported; the exported ones stay in the run's
+`csv/` and are listed beside the corrected ones in the addendum. The same correction applies to
+Phase 4's first served run (6 of 18 medians move;
+`phase4/results/dev-20261023a/analysis_addenda/km_median_d14/`), and every later run is exported
+with the exact computation.
+
+### D15 — 2026-12-10 — H5's targeted arm re-scored with each model's own repair (registered before the re-scored outcome)
+
+**What happened.** Found on 2026-10-28 (`explanations/research_in_depth/experiment_code.md` §11.6):
+the targeted arm's repaired lexicon was named `<lexicon>__h5_targeted_0` for every model and
+grammar family, so the cache kept only the last one prepared (Llama-3.2-1B-Instruct's, `dom`), and
+**84 of the 100 targeted cells were scored with another model's repair**. Their labels
+(`roles_changed`, `repaired_role`, `n_changed`) followed each cell's own intended roles. The random
+and global arms were not affected: their role sets depend only on the lexicon and the seed. So the
+registered H5 test, and D13's F2 and F4, compared a mixture of the designed comparison (16 cells)
+and an unintended one (84 cells).
+
+**Change, fixed here before any re-scored number is seen.**
+
+1. Each repair is named by its role set (`repair_tag` in `phase4/code/p4/experiments/h5.py`), so
+   two repairs share a name only if they are the same, and every scored repair has its own IR proof.
+   A regression test fails under the old naming.
+2. The 100 targeted cells of `heldout-20261007a` are scored again on Sol with the Phase 4 copy of
+   the pipeline: the same ten instruct checkpoints at their pinned revisions, the same environment,
+   sites, prompts and seeds, the targeted arm only (`h5.arms = ["targeted"]`). The arms are
+   re-derived from the run's own base-model Arm A rows, so the role sets are exactly the registered
+   ones.
+3. **Check of the re-run.** In the 16 cells where the intended and the scored roles agreed, the
+   re-scored margins must equal the registered ones (to the run's numerical precision). If they do
+   not, the re-run is not used, and H5 is reported as untested-as-designed.
+4. The registered test (§3, as implemented in D13 F2) is applied to the corrected targeted rows
+   with the registered random rows, each family separately; D13's repaired/control split (F4) is
+   recomputed the same way.
+5. Both are reported: the registered result, with this defect stated, and the corrected one. The
+   corrected test is post hoc in timing (the other arms' held-out outcomes are known), but its
+   specification is the registered one, written here before its outcome is observed.
+
+**Outcome.** Not yet observed. It is added below, dated, when the re-run is complete.

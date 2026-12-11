@@ -68,6 +68,18 @@ def remapped_roles(L: P.PhiMap) -> list[str]:
                   and L.spelling(t.id) != ident.spelling(t.id))
 
 
+def repair_tag(arm: str, seed: int, roles: list[str]) -> str:
+    """The name of a repaired lexicon: everything that decides its content (deviation D15).
+
+    Before D15 the tag was f"h5_{arm}_{seed}" alone. The targeted roles differ by model and by
+    grammar family, so every targeted repair of a lexicon got the same name, `repaired_phi`'s
+    cache kept only the last one prepared, and 84 of Phase 3.3's 100 targeted cells were scored
+    with another model's repair (explanations/research_in_depth/experiment_code.md section 11.6).
+    The role set is now part of the name, so two repairs share a name only if they are the same.
+    """
+    return f"h5_{arm}_{seed}_{CFG.sha256_json(sorted(roles))[:10]}"
+
+
 def repaired_phi(base_pid: str, roles: list[str], tag: str) -> P.PhiMap:
     src = P.load_candidate(REPAIR_SOURCE)
     blob = copy.deepcopy(_blob(base_pid))
@@ -149,7 +161,7 @@ def prepare(cfg, run_dir: str) -> dict:
                        if f == fam and l == lx and m == base}
                 for arm, sd, roles in define_arms(L, rbr, budget=budget,
                                                   seeds=list(cfg.seeds["h5_random"])):
-                    tag = f"h5_{arm}_{sd}"
+                    tag = repair_tag(arm, sd, roles)    # D15: the roles are in the name
                     L2 = repaired_phi(lx, roles, tag)
                     if (lx, tag) not in proofs:
                         proofs[(lx, tag)] = ir_proof(L, L2)
@@ -181,9 +193,14 @@ def _is_instruct(model: str) -> bool:
 def h5_cells(cfg, plan, model, revision):
     if not _CONTEXT:
         raise RuntimeError("call h5.prepare(cfg, run_dir) before enumerating H5 cells")
+    # `h5.arms` in the config scores only the arms named (D15's re-run scores "targeted" alone);
+    # without it, every arm is scored, as registered.
+    wanted = cfg.h5.get("arms")
     out = []
     for (fam, lx), sites in sorted(plan.sites.items()):
         for a in _CONTEXT["arms"].get(f"{fam}/{lx}/{model}", []):
+            if wanted is not None and a["arm"] not in wanted:
+                continue
             for ci, chunk in enumerate(PL.chunks(sites, cfg.chunk_size)):
                 fields = {"experiment": "h5", "config_hash": cfg.config_hash(),
                           "model": model, "revision": revision, "family": fam,

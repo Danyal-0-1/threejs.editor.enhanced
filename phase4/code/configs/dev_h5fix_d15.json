@@ -1,0 +1,107 @@
+{
+ "allow_exploratory": false,
+ "allow_non_a100": false,
+ "analysis": {
+  "B": 2000,
+  "alpha": 0.05,
+  "ece_bins": 10,
+  "min_clusters": 8,
+  "precision_at_k": [
+   10,
+   50
+  ],
+  "unit": "template"
+ },
+ "arm_a": {
+  "conditions": [
+   "rule",
+   "norule",
+   "norule_lenmatched"
+  ],
+  "program_nll": true
+ },
+ "armb": {
+  "do_sample": false,
+  "max_new_tokens": 192,
+  "n_demos": 4,
+  "num_beams": 1,
+  "template_limit": 0
+ },
+ "chunk_size": 64,
+ "dtype": "bfloat16",
+ "families": [
+  "dom",
+  "blk"
+ ],
+ "h5": {
+  "arms": [
+   "targeted"
+  ],
+  "budget": 3,
+  "low_risk_tolerance": 0.02
+ },
+ "lexicons": [
+  "d25s3",
+  "d50s3",
+  "d75s1a",
+  "d75s2a",
+  "d75s3a"
+ ],
+ "lm_head_fp32": true,
+ "models": [
+  "Qwen/Qwen2.5-Coder-0.5B",
+  "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "Qwen/Qwen2.5-Coder-1.5B",
+  "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "Qwen/Qwen2.5-Coder-3B",
+  "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "deepseek-ai/deepseek-coder-1.3b-base",
+  "deepseek-ai/deepseek-coder-1.3b-instruct",
+  "meta-llama/Llama-3.2-1B",
+  "meta-llama/Llama-3.2-1B-Instruct",
+  "bigcode/starcoder2-3b",
+  "Qwen/Qwen2.5-Coder-7B",
+  "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "Qwen/Qwen2.5-Coder-14B",
+  "Qwen/Qwen2.5-Coder-14B-Instruct",
+  "Qwen/Qwen2.5-Coder-32B",
+  "Qwen/Qwen2.5-Coder-32B-Instruct",
+  "deepseek-ai/deepseek-coder-33b-base",
+  "deepseek-ai/deepseek-coder-33b-instruct",
+  "Qwen/Qwen2.5-72B",
+  "Qwen/Qwen2.5-72B-Instruct"
+ ],
+ "note": "Deviation D15 (2026-12-10): H5's targeted arm of Phase 3.3's held-out run, scored again with each model's own repair. Exactly Phase 3.3's held-out config (models, families, lexicons, sites, seeds) except h5.arms = ['targeted']. The run's merged/arm_a.jsonl is Phase 3.3's held-out Arm A, copied in, so h5.prepare re-derives exactly the registered arms. Only the ten instruct models are submitted (array indices 1,3,5,7,9,12,14,16,18 on one GPU and 20 on two).",
+ "primary": {
+  "ladder": [
+   0,
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "paraphrases": [
+   "p0",
+   "p1",
+   "p2"
+  ],
+  "site_limit": 400
+ },
+ "run_id": "set-by-init",
+ "seeds": {
+  "bootstrap": 20261002,
+  "demo_order": 20261005,
+  "h5_random": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "power": 20261006
+ },
+ "site_limit": 0,
+ "stage": "set-by-init"
+}

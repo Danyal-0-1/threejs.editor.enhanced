@@ -52,6 +52,7 @@ underestimates k*.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from fractions import Fraction
 from typing import Sequence
 
 
@@ -123,10 +124,17 @@ class KMSummary:
 
 def kaplan_meier(times: Sequence[float], events: Sequence[bool],
                  *, population: str) -> KMSummary:
-    """Product-limit estimator. `times` for censored items = censoring time."""
+    """Product-limit estimator. `times` for censored items = censoring time.
+
+    S is kept as an exact fraction (deviation D14, 2026-12-10). The median is the first event
+    time at which S <= 1/2, and S is a product of fractions (n - d) / n: in floating point a
+    curve that reaches exactly 1/2 can come out as 0.5000000000000001, which moved the median to
+    the next event (14 of Phase 3.3's 42 held-out medians and 6 of Phase 4's first 18). The
+    curve is still returned as floats.
+    """
     data = sorted(zip(times, events), key=lambda te: (te[0], not te[1]))
     n_at_risk = len(data)
-    s = 1.0
+    s = Fraction(1)
     curve: list[tuple[float, float]] = [(0.0, 1.0)]
     median = None
     i = 0
@@ -140,13 +148,32 @@ def kaplan_meier(times: Sequence[float], events: Sequence[bool],
                 c += 1
             i += 1
         if d:
-            s *= (1 - d / n_at_risk)
-            curve.append((t, s))
-            if median is None and s <= 0.5:
+            s *= Fraction(n_at_risk - d, n_at_risk)
+            curve.append((t, float(s)))
+            if median is None and s <= Fraction(1, 2):
                 median = t
         n_at_risk -= d + c
     n_ev = sum(1 for e in events if e)
     return KMSummary(population, len(times), n_ev, len(times) - n_ev, median, curve)
+
+
+def kaplan_meier_median_pre_d14(times: Sequence[float], events: Sequence[bool]) -> float | None:
+    """The median as computed before D14, in floating point. Kept ONLY so that scripts can
+    reproduce the medians exported before the correction and check them against the files;
+    never use it for a new number."""
+    data = sorted(zip(times, events), key=lambda te: (te[0], not te[1]))
+    n_at_risk, s, i = len(data), 1.0, 0
+    while i < len(data):
+        t = data[i][0]
+        d = c = 0
+        while i < len(data) and data[i][0] == t:
+            d, c, i = d + bool(data[i][1]), c + (not data[i][1]), i + 1
+        if d:
+            s *= (1 - d / n_at_risk)
+            if s <= 0.5:
+                return t
+        n_at_risk -= d + c
+    return None
 
 
 def km_from_kstars(ks: Sequence[KStar], *, initially_wrong_only: bool) -> KMSummary:
