@@ -1,0 +1,5 @@
+[submodule "papers/acl2027"]
+	path = papers/acl2027
+	url = https://github.com/Danyal-0-1/3dom-acl2027-paper.git
+	branch = main
+	ignore = all
