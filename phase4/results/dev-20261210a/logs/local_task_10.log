@@ -1,0 +1,34 @@
+[2026-12-10T12:09:37-07:00] task 10: asu-rc/gpt-oss-120b
+[asu_api 12:12:04] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:12:26] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:14:53] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:15:21] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:17:01] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:17:16] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:17:40] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:17:41] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:22:31] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:22:45] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:24:14] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:27:34] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:27:41] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:29:20] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:32:48] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:33:00] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:35:03] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:35:11] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:39:34] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:39:59] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:41:52] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:46:42] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:46:47] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 12:47:31] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+arm_a: COMPLETE
+[2026-12-10T12:53:30-07:00] task 10: arm_a exit=0
+[asu_api 13:14:31] /completions: HTTP 500; retry 2/8 in 5 s
+[asu_api 13:17:47] /completions: HTTP 500; retry 2/8 in 5 s
+[asu_api 13:21:03] /completions: HTTP 500; retry 2/8 in 5 s
+primary: COMPLETE
+[2026-12-10T13:27:53-07:00] task 10: primary exit=0
+armb: COMPLETE
+[2026-12-10T13:57:45-07:00] task 10: armb exit=0

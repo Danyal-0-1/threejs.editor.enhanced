@@ -1,0 +1,11 @@
+asu-rc/llama4-maverick-17b: 895 texts counted (api-e9d6b9ee35456536)
+asu-rc/devstral2-123b: 895 texts counted (api-d969b69eed08138d)
+asu-rc/gpt-oss-120b: 895 texts counted (api-ef08fff3d1faf7ac)
+asu-rc/mistral-large-4: 895 texts counted (api-534d9aa8a7aa8f1b)
+asu-rc/muse-spark-open: 895 texts counted (api-e9d6b9ee35456536)
+asu-rc/beam-1-0: 895 texts counted (api-40c4f55acb581b43)
+asu-rc/inkling-small: 895 texts counted (api-ef08fff3d1faf7ac)
+asu-rc/hy4: 895 texts counted (api-62db8e108d8fcc59)
+asu-rc/minimax-m3: 895 texts counted (api-c2163c96e043f0a9)
+asu-rc/mimo-v2-6-pro: 895 texts counted (api-40c4f55acb581b43)
+fertility: 84 rows across 7 tokenizer(s) -> /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261210a/manifests/fertility.json

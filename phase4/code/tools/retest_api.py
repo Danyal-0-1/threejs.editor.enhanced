@@ -58,6 +58,8 @@ def main(argv=None) -> int:
     ap.add_argument("--n", type=int, default=300, help="sites per model")
     ap.add_argument("--seed", type=int, default=20261023)
     ap.add_argument("--root", default=None)
+    ap.add_argument("--exclude", nargs="*", default=[],
+                    help="served models to leave out, e.g. one whose scoring did not finish (2026-12-10)")
     a = ap.parse_args(argv)
     root = a.root or CFG.results_root()
     rd = os.path.join(root, a.run)
@@ -98,7 +100,7 @@ def main(argv=None) -> int:
         print(f"{m}: {len(sample)} sites re-scored", flush=True)
         return out
 
-    models = [x for x in cfg.models if R.is_api(x)]
+    models = [x for x in cfg.models if R.is_api(x) and x not in a.exclude]
     with cf.ThreadPoolExecutor(max_workers=len(models)) as ex:      # models side by side, sites in order
         out = [r for part in ex.map(one_model, models) for r in part]
     path = os.path.join(out_dir, f"retest_{day}.csv")

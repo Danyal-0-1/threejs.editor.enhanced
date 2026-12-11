@@ -1,0 +1,912 @@
+{
+ "probed_on": "2026-12-10",
+ "base_url": "https://openai.rc.asu.edu/v1",
+ "sentence": "The river ran slowly past the old mill, and the children watched the water carry leaves toward the bridge. When the bell rang, everyone walked home along the",
+ "pairs": [
+  [
+   " road",
+   " river"
+  ],
+  [
+   " path",
+   " bridge"
+  ],
+  [
+   " street",
+   " water"
+  ]
+ ],
+ "code_prompt": "def add(a, b):\n",
+ "skipped": [],
+ "notes": {
+  "beam-1-0": "",
+  "deepseek-v4-1-flash": "",
+  "devstral2-123b": "",
+  "gemma4-31b-it": "",
+  "glm-5-2": "",
+  "glm-5-3": "",
+  "glm-5-3-flash": "",
+  "glm-5-3-spec": "",
+  "gpt-oss-120b": "",
+  "granite41-30b": "",
+  "hemmingway-1-5": "",
+  "hy4": "",
+  "hy4-flash": "",
+  "inkling-small": "",
+  "kimi-k2-7-code": "",
+  "kimi-k3-1-pro": "",
+  "laguna-s-2-1": "",
+  "llama4-maverick-17b": "",
+  "llama4-scout-17b": "",
+  "mimo-v2-6-flash": "",
+  "mimo-v2-6-pro": "",
+  "minimax-m2-7": "",
+  "minimax-m3": "",
+  "minimax-m3-1-flash": "",
+  "mistral-large-4": "",
+  "muse-glimmer-30b": "",
+  "muse-spark-open": "",
+  "north-mini-code": "",
+  "olmo3-32b-instruct": "member of olmo3-32b",
+  "olmo3-32b-think": "member of olmo3-32b",
+  "olmo3-7b-instruct": "member of olmo3-7b",
+  "olmo3-7b-think": "member of olmo3-7b",
+  "ornith-1-5-35b-a3b": "",
+  "qwen-agentworld-35b-a3b": "",
+  "qwen3-235b-a22b-instruct-2507": "member of qwen3-235b-a22b",
+  "qwen3-235b-a22b-thinking-2507": "member of qwen3-235b-a22b",
+  "qwen3-30b-a3b-instruct-2507": "member of qwen3-30b-a3b",
+  "qwen3-30b-a3b-thinking-2507": "member of qwen3-30b-a3b",
+  "qwen3-coder-30b-a3b-instruct": "",
+  "qwen3-coder-next": "",
+  "qwen3-vl-32b-instruct": "member of qwen3-vl-32b",
+  "qwen3-vl-32b-thinking": "member of qwen3-vl-32b",
+  "qwen35-122b-a10b": "",
+  "qwen35-27b": "",
+  "qwen35-397b-a17b": "",
+  "qwen36-27b": "",
+  "qwen36-35b-a3b": "",
+  "qwen38-27b": "",
+  "ripple-65b-preview": "",
+  "trellis-2": ""
+ },
+ "results": {
+  "beam-1-0": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "beam-1-0",
+    "fingerprint": "vllm-0.28.1rc1.dev944+gced6857af-tp8-ep-8aa24f7f",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     2.2415828704833984,
+     7.965019583702087,
+     5.121596336364746
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": null,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": true
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "devstral2-123b": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "devstral2-123b",
+    "fingerprint": "vllm-0.26.0-tp4-03aca09a",
+    "special_tokens_added_by_default": 1
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     -0.8125,
+     2.9375,
+     0.6875
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": 4,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": true
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "glm-5-2": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "glm-5-2-mxfp4",
+    "fingerprint": "vllm-0.24.0-tp8-ep-47925532",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     -2.375,
+     7.5625,
+     0.75
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": 4,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": false
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "glm-5-3": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "glm-5-3-mxfp4",
+    "fingerprint": "vllm-0.24.0-tp8-ep-2ff40673",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     -3.125,
+     7.5,
+     1.125
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": 3,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": true
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "gpt-oss-120b": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "gpt-oss-120b",
+    "fingerprint": "vllm-0.26.0-tp2-ep-bb0b8bb2",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     1.75,
+     5.0625,
+     4.625
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": 4,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": false
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "hy4": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "hy4",
+    "fingerprint": "vllm-0.28.1rc1.dev944+gced6857af-tp8-db1bbf79",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     2.6064605712890625,
+     12.46697998046875,
+     3.6881465911865234
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": null,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    \"\"\"Return the sum of a and b.\"\"\"\n    return a + b\n\ndef subtract(a, b):\n   "
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": false
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "hy4-flash": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "hy4-flash",
+    "fingerprint": "vllm-0.28.1rc1.dev944+gced6857af-tp8-7a1ab75e",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     4.163324356079102,
+     7.618686676025391,
+     5.354448318481445
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": null,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": true
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "inkling-small": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "inkling-small",
+    "fingerprint": "vllm-0.28.1rc1.dev944+gced6857af-tp8-620895d4",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     -2.5625,
+     7.5,
+     -0.4375
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": 4,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef sub(a, b):\n    return a - b\n\ndef mul(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": false
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "kimi-k2-7-code": {
+   "prompt_logprobs": {
+    "status": 400,
+    "ok": false,
+    "error": "`prompt_logprobs` is not supported by model `kimi-k2-7-code`"
+   },
+   "margins": {
+    "ok": false,
+    "error": "no prompt log-probabilities"
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": true
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": false,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "kimi-k3-1-pro": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "kimi-k3-1-pro",
+    "fingerprint": "vllm-0.28.1rc1.dev944+gced6857af-tp8-pp4-1bf290ba",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": false,
+    "error": "connection failed: TimeoutError: The read operation timed out"
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": false
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": false,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "llama4-maverick-17b": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "llama4-maverick-17b",
+    "fingerprint": "vllm-0.26.0-tp8-e0772fe6",
+    "special_tokens_added_by_default": 1
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     -1.125,
+     3.0,
+     1.375
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": 3,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    print(f\"ADDING {a} + {b}\")\n    return a + b\n\ndef subtract(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": true
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "mimo-v2-6-flash": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "mimo-v2-6-flash",
+    "fingerprint": "vllm-0.28.1rc1.dev944+gced6857af-tp8-67558d72",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     3.5,
+     6.8125,
+     2.25
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": 4,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": true
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "mimo-v2-6-pro": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "mimo-v2-6-pro",
+    "fingerprint": "vllm-0.28.1rc1.dev944+gced6857af-tp8-a01bdaf7",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     1.75,
+     6.75,
+     5.625
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": 3,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": true
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "minimax-m3": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "minimax-m3-mxfp4",
+    "fingerprint": "vllm-0.26.0-tp8-ep-cfb608a2",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     0.75,
+     10.375,
+     3.125
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": 3,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": true
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "minimax-m3-1-flash": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "minimax-m3-1-flash",
+    "fingerprint": "vllm-0.28.1rc1.dev944+gced6857af-tp8-1c8754ed",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     -6.75,
+     -0.875,
+     -3.0
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": 3,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "          b:\n          b:\n          b:\n          b:\n          b:\n          b:\n  "
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": true
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "mistral-large-4": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "mistral-large-4",
+    "fingerprint": "vllm-0.28.1rc1.dev944+gced6857af-tp8-b9cb44a1",
+    "special_tokens_added_by_default": 1
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     6.596897125244141,
+     10.029765129089355,
+     3.9412479400634766
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": null,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": false
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "muse-spark-open": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "muse-spark-open",
+    "fingerprint": "vllm-0.28.1rc1.dev944+gced6857af-tp8-ep-e79ecb3e",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     1.3629746437072754,
+     5.120828628540039,
+     2.170504570007324
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": null,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": false
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  },
+  "qwen3-235b-a22b-instruct-2507": {
+   "prompt_logprobs": {
+    "status": 200,
+    "ok": true,
+    "n_tokens": 31,
+    "served": "qwen3-235b-a22b-instruct-2507",
+    "fingerprint": "vllm-0.26.0-tp4-c6bead50",
+    "special_tokens_added_by_default": 0
+   },
+   "margins": {
+    "ok": true,
+    "margins": [
+     3.25,
+     15.125,
+     1.4375
+    ],
+    "single_token": [
+     true,
+     true,
+     true
+    ],
+    "repeatable": true,
+    "resolution_log2": 4,
+    "ties": 0
+   },
+   "raw_generation": {
+    "status": 200,
+    "ok": true,
+    "deterministic": true,
+    "sample": "    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n"
+   },
+   "chat": {
+    "status": 200,
+    "ok": true,
+    "answered": true
+   },
+   "chat_logprobs": {
+    "status": 200,
+    "ok": true,
+    "top_k": 5
+   },
+   "serves": {
+    "arm_a": true,
+    "arm_b": true,
+    "chat": true,
+    "first_token_logprobs": true
+   }
+  }
+ }
+}

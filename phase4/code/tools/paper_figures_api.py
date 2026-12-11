@@ -2,6 +2,7 @@
 """paper_figures_api.py — figures and tables for Phase 4's served-model run, beside Phase 3.3.
 
     python3 tools/paper_figures_api.py --run dev-20261023a [--root DIR] [--phase3-3 DIR] [--out DIR]
+    python3 tools/paper_figures_api.py --run dev-20261023a dev-20261210a --out DIR   (several runs)
 
 Phase 4's first development run scored nine models served by the ASU RC API on exactly the cells
 of Phase 3.3's held-out run (both grammars x its five held-out lexicons, every site, the same
@@ -30,7 +31,25 @@ own export, and refuses on any mismatch.
 STATUS. Phase 4's numbers are DEVELOPMENT results: exploratory, because phase4/PREREGISTRATION.md
 was a draft when the run was made. Phase 3.3's are its registered held-out results.
 
-Output: <run>/analysis_addenda/paper_figures/ (nothing is written to csv/, plots/ or reports/).
+SEVERAL RUNS (2026-12-10). Phase 4's runs score different served models on the same cells, so
+`--run A B ...` draws them together as one "Phase 4" group (the second run, dev-20261210a, adds
+eleven frontier models).
+
+LEFT OUT. `--exclude M` leaves a served model out of everything (one whose scoring did not finish);
+`--exclude-ladder M --exclude-ladder-reason "..."` leaves it out of the ladder only (Figure 4,
+Tables 4 and 6), keeping its Arm A and Arm B: Muse Spark Open's deployment returned no
+log-probabilities for the first 1,024 tokens of any longer prompt, so its ladder could not be
+scored (2026-12-10). Every other served model must have scored the ladder on exactly Phase 3.3's
+400 sites at every rung, or the script refuses.
+
+KAPLAN-MEIER MEDIANS (deviation D14). A run exported before D14 has floating-point medians; its
+corrected medians and intervals are read from <run>/analysis_addenda/km_median_d14/ (made by
+phase4/scripts/km_median_d14.py, which first reproduces the exported ones), and the script refuses
+if that file is missing. A run exported after D14 is used as exported. Every median is then checked
+against an exact recomputation from the site rows.
+
+Output: <run>/analysis_addenda/paper_figures/ for one run; --out for several (nothing is written to
+csv/, plots/ or reports/).
 """
 
 from __future__ import annotations
@@ -87,6 +106,18 @@ FAM = {
     "qwen3.5": ("Qwen3.5", "#000000", "*"),
     "gemma-4": ("Gemma 4", "#F0E442", "v"),
     "deepseek-v4": ("DeepSeek-V4.1", "#D55E00", "X"),
+    # the frontier run, dev-20261210a (2026-12-10)
+    "llama-4": ("Llama 4", "#009E73", "<"),
+    "muse": ("Muse", "#009E73", ">"),
+    "mistral-large": ("Mistral Large", "#0072B2", "d"),    # not OLMo 3 Think's orange "d"
+    "devstral-2": ("Devstral 2", "#E69F00", "8"),
+    "gpt-oss": ("gpt-oss", "#56B4E9", "p"),
+    "glm-5": ("GLM-5", "#0072B2", "H"),
+    "minimax": ("MiniMax", "#CC79A7", "o"),
+    "mimo-v2": ("MiMo-V2", "#F0E442", "s"),
+    "hy4": ("Hy4", "#D55E00", "D"),
+    "beam": ("Beam", "#000000", "^"),
+    "inkling": ("Inkling", "#8C8C8C", "v"),
 }
 FAM_ORDER = list(FAM)
 SERVED_NAMES = {
@@ -99,6 +130,17 @@ SERVED_NAMES = {
     "qwen35-397b-a17b": "Qwen3.5 397B-A17B",
     "gemma4-31b-it": "Gemma 4 31B",
     "deepseek-v4-1-flash": "DeepSeek-V4.1-Flash",
+    "mistral-large-4": "Mistral Large 4",
+    "mimo-v2-6-pro": "MiMo-V2.6-Pro",
+    "muse-spark-open": "Muse Spark Open",
+    "hy4": "Hy4",
+    "glm-5-3": "GLM-5.3",
+    "beam-1-0": "Beam-1.0",
+    "minimax-m3": "MiniMax-M3",
+    "llama4-maverick-17b": "Llama 4 Maverick",
+    "inkling-small": "Inkling-Small",
+    "devstral2-123b": "Devstral 2 123B",
+    "gpt-oss-120b": "gpt-oss-120b",
 }
 
 plt.rcParams.update({
@@ -222,7 +264,7 @@ def rows_layout(items):
     """Rows top to bottom: a bold header per phase, then the models by family and size."""
     entries, prev = [], None
     for m in sorted(items, key=model_key):
-        head = "Phase 4: served by the ASU RC API" if served(m) else "Phase 3.3: run on Sol, fp32 head"
+        head = "Served models (exploratory)" if served(m) else "Local checkpoints (preregistered)"
         if head != prev:
             prev = head
             entries.append((head, None))
@@ -323,29 +365,72 @@ def write_table(out, name_, rows, cols, title, note=""):
 # ---------------------------------------------------------------------------
 
 class Run:
-    """The exported tables of one run, for the models kept."""
+    """The exported tables of one or several runs (on the same cells), for the models kept."""
 
-    def __init__(self, rd: str, keep_model, label: str):
-        self.rd, self.label = rd, label
+    def __init__(self, rd, keep_model, label: str, keep_ladder=lambda m: True):
+        self.rds = [rd] if isinstance(rd, str) else list(rd)
+        self.label = label
         self.inputs = {}
+        self.d14 = []                                     # runs whose medians came from the D14 addendum
         fields = ("model", "family", "lexicon", "template", "site_id", "stratum", "condition",
                   "m_seq", "tie", "n_tok_correct", "n_tok_competitor", "model_revision", "tokenizer_id")
         self.arm = [{k: r[k] for k in fields} for r in self.csv("arm_a_long")
                     if r["status"] == "ok" and keep_model(r["model"])]
         self.models = sorted({r["model"] for r in self.arm}, key=model_key)
         self.rule_effect = [r for r in self.csv("rule_effect") if keep_model(r["model"])]
-        self.kstar = [r for r in self.csv("kstar_survival") if keep_model(r.get("model", ""))]
+        # the ladder (k*, Figure 4, Tables 4 and 6): models left out of it alone (--exclude-ladder) drop here
+        self.kstar = [r for r in self.csv("kstar_survival", patch=self._d14)
+                      if keep_model(r.get("model", "")) and keep_ladder(r.get("model", ""))]
         self.gens = [r for r in self.csv("arm_b_generations") if keep_model(r["model"])]
         self.hurdle = [r for r in self.csv("arm_b_hurdle")
                        if r.get("record_type") == "hurdle" and keep_model(r["model"])]
-        self.ladder = [{k: r[k] for k in ("model", "family", "template", "rung", "m_seq")}
+        self.ladder = [{k: r[k] for k in ("model", "family", "template", "site_id", "rung", "m_seq")}
                        for r in self.csv("extinction_rung_long")
-                       if r["status"] == "ok" and r["kind"] == "ladder" and keep_model(r["model"])]
+                       if r["status"] == "ok" and r["kind"] == "ladder" and keep_model(r["model"])
+                       and keep_ladder(r["model"])]
 
-    def csv(self, name_):
-        p = os.path.join(self.rd, "csv", f"{name_}.csv")
-        self.inputs[f"{self.label}: csv/{name_}.csv"] = sha256_file(p) if os.path.exists(p) else "missing"
-        return read_csv(p)
+    def csv(self, name_, patch=None):
+        rows = []
+        for rd in self.rds:
+            p = os.path.join(rd, "csv", f"{name_}.csv")
+            tag = self.label if len(self.rds) == 1 else f"{self.label} {os.path.basename(rd)}"
+            self.inputs[f"{tag}: csv/{name_}.csv"] = sha256_file(p) if os.path.exists(p) else "missing"
+            got = read_csv(p)
+            rows += patch(rd, got) if patch else got
+        return rows
+
+    def _d14(self, rd, rows):
+        """D14: corrected medians for a run exported before the correction (see the docstring)."""
+        p = os.path.join(rd, "analysis_addenda", "km_median_d14", "km_medians_d14.csv")
+        summ = [r for r in rows if r.get("record_type") == "km_summary"]
+        sites = defaultdict(list)
+        for r in rows:
+            if r.get("record_type") == "site" and r.get("status") == "ok" and r.get("already_correct") == "False":
+                sites[(r["model"], r["family"])].append(r)
+        exact = all(_km_exact_matches(sites[(r["model"], r["family"])], r) for r in summ
+                    if r.get("population") == "INITIALLY_WRONG")
+        if exact:
+            return rows                                   # exported with D14's exact computation
+        if not os.path.exists(p):
+            die(f"{rd}: its Kaplan-Meier medians predate D14 and there is no {p}; run "
+                f"phase4/scripts/km_median_d14.py --run-dir {rd} first")
+        self.inputs[f"{self.label} {os.path.basename(rd)}: km_median_d14/km_medians_d14.csv"] = sha256_file(p)
+        fix = {(r["model"], r["family"], r["population"]): r for r in read_csv(p)}
+        for r in summ:
+            f = fix[(r["model"], r["family"], r["population"])]
+            if f["km_median_exported"] != r["km_median"]:
+                die(f"{rd}: the D14 addendum does not start from this export ({r['model']} {r['family']})")
+            r["km_median_exported"] = r["km_median"]
+            r["km_median"], r["ci_lo"], r["ci_hi"] = f["km_median_d14"], f["ci_lo_d14"], f["ci_hi_d14"]
+        self.d14.append(os.path.basename(rd))
+        return rows
+
+
+def _km_exact_matches(rows, summ) -> bool:
+    times = [float(r["top_rung"]) if r["censored"] == "True" else float(r["k_star"]) for r in rows]
+    m = kstar.kaplan_meier(times, [r["censored"] == "False" for r in rows], population="x").median
+    ref = num(summ["km_median"])
+    return (m is None and not math.isfinite(ref)) or (m is not None and abs(m - ref) < 1e-4)
 
 
 # ---------------------------------------------------------------------------
@@ -354,28 +439,77 @@ class Run:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--run", required=True)
+    ap.add_argument("--run", required=True, nargs="+", help="one or more Phase 4 runs on the same cells")
     ap.add_argument("--root", default=None, help="results root (default: P4_RESULTS_ROOT)")
     ap.add_argument("--phase3-3", default=PHASE3_3, help="Phase 3.3's held-out run folder")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--exclude", nargs="*", default=[],
+                    help="served models to leave out, e.g. one whose scoring did not finish (recorded in PROVENANCE.md)")
+    ap.add_argument("--exclude-ladder", nargs="*", default=[],
+                    help="served models left out of the ladder results only (Figure 4, Tables 4 and 6): one whose "
+                         "ladder could not be scored. Their Arm A and Arm B results stay")
+    ap.add_argument("--exclude-ladder-reason", default="",
+                    help="why (written to PROVENANCE.md and the Figure 4 caption)")
     a = ap.parse_args(argv)
+    if a.exclude_ladder and not a.exclude_ladder_reason:
+        die("--exclude-ladder needs --exclude-ladder-reason")
     root = a.root or CFG.results_root()
-    rd = os.path.join(root, a.run)
+    rds = [os.path.join(root, r) for r in a.run]
+    rd = rds[0]
+    if len(rds) > 1 and not a.out:
+        die("several runs: say where the figures go (--out DIR)")
     out = a.out or os.path.join(rd, "analysis_addenda", "paper_figures")
+    runs_label = ", ".join(a.run)
     os.makedirs(os.path.join(out, "tables"), exist_ok=True)
     made, checks, captions = [], [], {}
     book = PdfPages(os.path.join(out, "ALL_FIGURES.pdf"))
 
-    p4run = Run(rd, served, "Phase 4")
+    p4run = Run(rds, lambda m: served(m) and m not in a.exclude, "Phase 4",
+                keep_ladder=lambda m: m not in a.exclude_ladder)
     p33 = Run(a.phase3_3, lambda m: m in R.REGISTRY and S(m).kind == "instruct" and not served(m), "Phase 3.3")
     if not p4run.models:
         die(f"no served model has Arm A rows in {rd}")
-    cfg4 = json.load(open(os.path.join(rd, "manifests", "run_config.json")))["config"]
+    cfg4s = {os.path.basename(x): json.load(open(os.path.join(x, "manifests", "run_config.json")))["config"]
+             for x in rds}
     pp = os.path.join(root, "model_pins.json")
     pins = json.load(open(pp))["pins"] if os.path.exists(pp) else {}
     runs = (p33, p4run)
     models = sorted(p33.models + p4run.models, key=model_key)
 
+    # every served model must cover every site (a model whose scoring stopped part-way is refused,
+    # unless it is left out with --exclude)
+    for g in GRAMMARS:
+        full = {r["site_id"] for r in p33.arm if r["family"] == g}
+        for m_ in p4run.models:
+            got = {r["site_id"] for r in p4run.arm if r["model"] == m_ and r["family"] == g and r["condition"] == "rule"}
+            if got != full:
+                die(f"{m_} covers {len(got)} of {len(full)} {g} sites: finish its run, or leave it out with --exclude {m_}")
+    if a.exclude:
+        checks.append(f"left out on request (--exclude): {', '.join(a.exclude)}")
+    # every served model kept in the ladder must have scored the ladder on exactly Phase 3.3's sites,
+    # at every rung (a model whose ladder stopped part-way is refused, unless --exclude-ladder)
+    for x in a.exclude_ladder:
+        if x not in p4run.models:
+            die(f"--exclude-ladder {x}: not a served model of {runs_label}")
+    lad3 = defaultdict(set)
+    for r in p33.ladder:
+        lad3[(r["family"], int(r["rung"]))].add(r["site_id"])
+    lad4 = defaultdict(set)
+    for r in p4run.ladder:
+        lad4[(r["model"], r["family"], int(r["rung"]))].add(r["site_id"])
+    for m_ in p4run.models:
+        if m_ in a.exclude_ladder:
+            continue
+        for (g, k), want in lad3.items():
+            got = lad4.get((m_, g, k), set())
+            if got != want:
+                die(f"{m_}: its ladder covers {len(got)} of Phase 3.3's {len(want)} {g} sites at {k} examples: "
+                    f"finish it, or leave it out of the ladder with --exclude-ladder {m_}")
+    checks.append(f"every served model in the ladder scored Phase 3.3's ladder sites at every rung "
+                  f"({len({s for v in lad3.values() for s in v})} sites over both grammars)")
+    if a.exclude_ladder:
+        checks.append(f"left out of the ladder only (--exclude-ladder): {', '.join(a.exclude_ladder)}; "
+                      f"why: {a.exclude_ladder_reason}")
     # the same cells: both runs' sites per grammar must be identical
     for g in GRAMMARS:
         s3 = {r["site_id"] for r in p33.arm if r["family"] == g}
@@ -490,7 +624,7 @@ def main(argv=None) -> int:
                                        "pinned_utc"],
                 "Table 1. The models",
                 "Phase 3.3: its 10 instruct models (base models are not comparable: every served model is "
-                "post-trained). Phase 4: the nine served models, pinned to the deployment that answered. "
+                f"post-trained). Phase 4: the {len(p4run.models)} served models, pinned to the deployment that answered. "
                 "Sizes are total parameters; active_B is a mixture of experts' active parameters.")
 
     # =========================================================================
@@ -662,8 +796,9 @@ def main(argv=None) -> int:
         if not ((km.median is None and not math.isfinite(ref)) or
                 (km.median is not None and abs(km.median - ref) < 1e-4)):
             die(f"KM median {key}: {km.median} != exported {fr['km_median']}")
-    checks.append(f"Kaplan-Meier medians recomputed from the site rows equal each run's export in all "
-                  f"{len(kms)} model x grammar groups")
+    checks.append(f"Kaplan-Meier medians recomputed EXACTLY from the site rows equal each run's median in all "
+                  f"{len(kms)} model x grammar groups (as exported, or as corrected by D14 for "
+                  f"{', '.join(p33.d14 + p4run.d14) or 'no run'})")
     fig = plt.figure(figsize=(WIDE, max(h, 3.2)), layout="constrained")
     gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.25])
     ax = fig.add_subplot(gs[0])
@@ -682,6 +817,8 @@ def main(argv=None) -> int:
     style_rows(ax, ticks)
     clipped = []
     for m in models:
+        if m in a.exclude_ladder:
+            ax.text(0.55, yp[m], "not measured", fontsize=6, color="0.45", va="center", ha="left")
         for g in GRAMMARS:
             r = kms.get((m, g))
             if r is None:
@@ -712,12 +849,16 @@ def main(argv=None) -> int:
             r = kms.get((m, g), {})
             t4.append({"phase": "4" if served(m) else "3.3", "model": name(m), "grammar": g,
                        "initially_wrong": r.get("n", ""), "switched": r.get("n_events", ""),
-                       "never_switched": r.get("n_censored", ""), "km_median": r.get("km_median", ""),
+                       "never_switched": r.get("n_censored", ""),
+                       "km_median": "not measured" if m in a.exclude_ladder else r.get("km_median", ""),
                        "ci95": f"[{r.get('ci_lo', '')}, {r.get('ci_hi', '')}]" if r else ""})
+    not_measured = (f" Not measured: {', '.join(name(x) for x in a.exclude_ladder)} ({a.exclude_ladder_reason})."
+                    if a.exclude_ladder else "")
     write_table(out, "T4_adaptation", t4, ["phase", "model", "grammar", "initially_wrong", "switched",
                                            "never_switched", "km_median", "ci95"],
                 "Table 4. Worked examples to switch: Kaplan-Meier median over sites wrong with none",
-                "Exported by each run (csv/kstar_survival.csv). 'Never switched' = censored at 32 examples.")
+                "Exported by each run (csv/kstar_survival.csv). 'Never switched' = censored at 32 examples."
+                + not_measured)
     med4 = {g: [num(kms[(m, g)]["km_median"]) for m in p4run.models if (m, g) in kms] for g in GRAMMARS}
     med3 = {g: [num(kms[(m, g)]["km_median"]) for m in p33.models if (m, g) in kms] for g in GRAMMARS}
     captions["fig4_adaptation"] = (
@@ -728,9 +869,10 @@ def main(argv=None) -> int:
         f"intervals (each run's export). Phase 4 medians: dom {rng_text(med4['dom'])}, blk {rng_text(med4['blk'])} "
         f"examples; Phase 3.3: dom {rng_text(med3['dom'])}, blk {rng_text(med3['blk'])} (Table 4)."
         + (f" Medians below 0.5 are drawn at 0.5 ({', '.join(clipped)})." if clipped else "")
-        + " A rounding fault in the Kaplan–Meier code, inherited from Phase 3.3, can move a median to the "
-          "next switch when the survival curve is exactly 1/2 there (explanations/phase4/"
-          "api_models_results_explained/08, §6).")
+        + " Every median is computed in exact arithmetic (deviation D14), and checked against an exact "
+          "recomputation from the site rows."
+        + (f" {', '.join(name(x) for x in a.exclude_ladder)}: not measured ({a.exclude_ladder_reason}); "
+           "its Arm A and Arm B results are in the other figures." if a.exclude_ladder else ""))
 
     # =========================================================================
     # Figure 5: generation (Arm B)
@@ -861,14 +1003,14 @@ def main(argv=None) -> int:
             for k in RUNGS:
                 n_, v = lad[(m, g, k, "n")], lad[(m, g, k, "rev")]
                 pt, ci = ratio(v, n_, draws(tpl[g], f"{g}/ladder/{k}")) if n_.size and n_.sum() else (math.nan, (math.nan, math.nan))
-                row[f"k{k}"] = fci(pt, ci)
+                row[f"k{k}"] = "not measured" if m in a.exclude_ladder else fci(pt, ci)
             row["sites"] = int(lad[(m, g, 0, "n")].sum()) if lad[(m, g, 0, "n")].size else 0
             t6.append(row)
     write_table(out, "T6_ladder", t6, ["phase", "model", "grammar", "sites"] + [f"k{k}" for k in RUNGS],
                 "Table 6. Reversion at each number of worked examples (the ladder, with the token table)",
                 "The same 400 sites per model at every rung (k = examples in the prompt). 95% template-cluster "
                 "bootstrap, B = 2000 (stream `<grammar>/ladder/<k>`). Arm B shows the model 4 examples, so "
-                "compare its reversion given reach with k4.")
+                "compare its reversion given reach with k4." + not_measured)
 
     # =========================================================================
     # Figure A1: the served models' precision
@@ -931,13 +1073,17 @@ def main(argv=None) -> int:
     # =========================================================================
     order = ["fig1_reversion", "fig2_rule_effect", "fig3_scale", "fig4_adaptation", "fig5_generation",
              "figA1_precision"]
-    rt_dir = os.path.join(rd, "analysis_addenda", "retest")
-    rts = sorted(f for f in os.listdir(rt_dir) if f.startswith("retest_") and f.endswith(".csv")) \
-        if os.path.isdir(rt_dir) else []
+    rts, rt = [], []
+    for x in rds:                                   # the latest re-test of each run
+        rt_dir = os.path.join(x, "analysis_addenda", "retest")
+        got = sorted(f for f in os.listdir(rt_dir) if f.startswith("retest_") and f.endswith(".csv")) \
+            if os.path.isdir(rt_dir) else []
+        if got:
+            rp = os.path.join(rt_dir, got[-1])
+            p4run.inputs[f"Phase 4 {os.path.basename(x)}: analysis_addenda/retest/{got[-1]}"] = sha256_file(rp)
+            rts.append(f"{os.path.basename(x)}/{got[-1]}")
+            rt += [r for r in read_csv(rp) if r["note"] == ""]
     if rts:
-        rp = os.path.join(rt_dir, rts[-1])
-        p4run.inputs[f"Phase 4: analysis_addenda/retest/{rts[-1]}"] = sha256_file(rp)
-        rt = [r for r in read_csv(rp) if r["note"] == ""]
         stored = {(r["model"], r["family"], r["site_id"]): float(site[(r["model"], r["family"], r["site_id"])]["rule"])
                   for r in rt}
         for r in rt:                       # the export prints 6 significant digits
@@ -971,7 +1117,8 @@ def main(argv=None) -> int:
                         "sign_changed_within_0_1_nat": sum(1 for r in by[m] if r["sign_changed"] == "True"
                                                            and abs(float(r["m_run"])) < 0.1)})
         ax.set_xscale("log")
-        ax.set_xlim(1e-4, 30)
+        largest = max(float(r["max_abs_change"]) for r in tA2)
+        ax.set_xlim(1e-4, max(30.0, 1.6 * largest))      # every model's largest change stays on the axis
         ax.set_xlabel("|change in margin| on re-scoring (nats)")
         letter(ax, "a")
         ax = axes[1]
@@ -987,7 +1134,7 @@ def main(argv=None) -> int:
                                              "p95_abs_change", "max_abs_change", "sign_changed",
                                              "sign_changed_share", "sign_changed_within_0_1_nat"],
                     "Table A2. Re-scoring a random sample of Arm A sites (rule condition) through the API",
-                    f"From `analysis_addenda/retest/{rts[-1]}` (tools/retest_api.py): the same request to the "
+                    f"From the re-tests {', '.join(f'`{x}`' for x in rts)} (analysis_addenda/retest/, tools/retest_api.py): the same request to the "
                     "same pinned deployment, sent again. The changes come from the server: batching with other "
                     "users' requests, or differences the API does not show.")
         tot = sum(len(v) for v in by.values())
@@ -1008,7 +1155,7 @@ def main(argv=None) -> int:
     # =========================================================================
     book.close()
     with open(os.path.join(out, "CAPTIONS.md"), "w", encoding="utf-8") as fh:
-        fh.write(f"# Figures: Phase 4's served models beside Phase 3.3 ({a.run})\n\n"
+        fh.write(f"# Figures: Phase 4's served models beside Phase 3.3 ({runs_label})\n\n"
                  "Each figure is in PDF, SVG and 300-dpi PNG; `ALL_FIGURES.pdf` has them all. The numbers are in "
                  "`tables/`.\n\n**Status:** Phase 4's numbers are development results (exploratory): "
                  "`phase4/PREREGISTRATION.md` was a draft when the run was made. Phase 3.3's are its registered "
@@ -1016,10 +1163,14 @@ def main(argv=None) -> int:
         for k in order:
             fh.write(f"## {k}\n\n{captions[k]}\n\n")
     with open(os.path.join(out, "PROVENANCE.md"), "w", encoding="utf-8") as fh:
-        fh.write(f"# Provenance ({a.run})\n\n")
+        fh.write(f"# Provenance ({runs_label})\n\n")
         fh.write(f"- made: {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}\n")
         fh.write(f"- script: `phase4/code/tools/paper_figures_api.py` (sha256 {sha256_file(__file__)[:16]}…)\n")
-        fh.write(f"- Phase 4 run: `{rd}`; config hash {CFG.RunConfig.from_dict(cfg4).config_hash()[:12]}\n")
+        for k_, c_ in cfg4s.items():
+            fh.write(f"- Phase 4 run: `{k_}`; config hash {CFG.RunConfig.from_dict(c_).config_hash()[:12]}\n")
+        if p4run.d14 or p33.d14:
+            fh.write(f"- Kaplan-Meier medians and intervals corrected by deviation D14 (analysis_addenda/km_median_d14/) "
+                     f"for: {', '.join(p33.d14 + p4run.d14)}\n")
         fh.write(f"- Phase 3.3 run: `{a.phase3_3}` (instruct models only)\n")
         fh.write(f"- bootstrap: B = {B}, seed {SEED}, template clusters, Phase 3.3's streams "
                  "(`<grammar>/reversion/instruct`, `<grammar>/figure/arm_b`)\n\n")

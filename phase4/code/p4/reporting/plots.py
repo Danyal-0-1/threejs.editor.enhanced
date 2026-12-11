@@ -133,6 +133,8 @@ def margin_distributions(c: Ctx):
     for ax, (m, fam) in zip(axes[0], groups):
         for cond in sorted({r["condition"] for r in ok}):
             xs = [_f(r["m_seq"]) for r in ok if (r["model"], r["family"], r["condition"]) == (m, fam, cond)]
+            if not xs:      # a model stopped part-way has no rows in some conditions (2026-12-10)
+                continue
             ax.hist(xs, bins=30, alpha=0.5, label=f"{cond} (rev={sum(x < 0 for x in xs)/len(xs):.2f})")
         ax.axvline(0, color="k", lw=0.8)
         ax.set_title(f"{m.split('/')[-1]} / {fam}", fontsize=9)

@@ -89,13 +89,18 @@ def test_phase4s_split_holds_nothing_out_yet():
 PHASE4_DEV_API = {"asu-rc/olmo3-7b-instruct", "asu-rc/olmo3-32b-instruct", "asu-rc/olmo3-32b-think",
                   "asu-rc/qwen3-coder-30b-a3b-instruct", "asu-rc/gemma4-31b-it",
                   "asu-rc/deepseek-v4-1-flash", "asu-rc/qwen35-27b", "asu-rc/qwen35-122b-a10b",
-                  "asu-rc/qwen35-397b-a17b"}
+                  "asu-rc/qwen35-397b-a17b",
+                  # the eleven frontier models of the second development run (2026-12-10)
+                  "asu-rc/mistral-large-4", "asu-rc/mimo-v2-6-pro", "asu-rc/muse-spark-open",
+                  "asu-rc/hy4", "asu-rc/glm-5-3", "asu-rc/beam-1-0", "asu-rc/minimax-m3",
+                  "asu-rc/llama4-maverick-17b", "asu-rc/inkling-small", "asu-rc/devstral2-123b",
+                  "asu-rc/gpt-oss-120b"}
 
 
 def test_every_model_phase3_3_scored_is_development_and_an_unseen_model_is_not():
     with D.phase4_design():
         c = json.load(open(os.path.join(paths.CONFIGS, "phase3_3", "heldout.json")))
-        # Phase 3.3's 21 models, plus the nine served models of Phase 4's first development run
+        # Phase 3.3's 21 models, plus the served models of Phase 4's two development runs
         assert splits.DEV_MODELS == frozenset(c.get("config", c)["models"]) | PHASE4_DEV_API
         assert all(registry.is_api(m) and registry.spec(m).size_b <= splits.MAX_SIZE_B
                    for m in PHASE4_DEV_API)

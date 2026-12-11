@@ -1,0 +1,25 @@
+{
+ "tool": "phase4/code/tools/fertility_api.py",
+ "run": "dev-20261210a",
+ "started_utc": "2026-12-11T01:30:34+00:00",
+ "finished_utc": "2026-12-11T01:37:41+00:00",
+ "models": [
+  "asu-rc/mistral-large-4",
+  "asu-rc/mimo-v2-6-pro",
+  "asu-rc/muse-spark-open",
+  "asu-rc/hy4",
+  "asu-rc/beam-1-0",
+  "asu-rc/minimax-m3",
+  "asu-rc/llama4-maverick-17b",
+  "asu-rc/inkling-small",
+  "asu-rc/devstral2-123b",
+  "asu-rc/gpt-oss-120b"
+ ],
+ "excluded": [
+  "asu-rc/glm-5-3"
+ ],
+ "reason": "GLM-5.3's deployment answered 2 of 162 Arm A cells in nearly three hours; stopped 2026-12-10 and left out of every result",
+ "texts_per_model": 895,
+ "rows": 84,
+ "same_as": "run.py <stage> fertility for the models kept (fertility.compute, load_tokenizer)"
+}

@@ -7,6 +7,8 @@ A run config names its models, lexicons and grammar families, its site limits an
 |---|---|
 | [`smoke.json`](smoke.json) | **Phase 4's smoke test:** one model on one development cell (`dom` × `d50s1`). `sol/jobs/smoke.slurm` uses it |
 | [`dev_api.json`](dev_api.json) | **Phase 4's first development run** (2026-10-23, exploratory): nine models served by the ASU RC API, on exactly the cells of Phase 3.3's held-out run, with its settings and seeds |
+| [`dev_api_frontier.json`](dev_api_frontier.json) | **Phase 4's second development run** (2026-12-10, exploratory): eleven frontier models served by the ASU RC API (117B to about 1T parameters), on the same cells and settings as `dev_api.json`. GLM-5.3 was stopped (its deployment did not answer in time) |
+| [`dev_h5fix_d15.json`](dev_h5fix_d15.json) | **Deviation D15**: Phase 3.3's held-out config with `h5.arms = ["targeted"]`, to score H5's targeted arm again with each model's own repair. Run on Sol with `sol/h5fix_d15.sh` |
 | [`smoke_api.json`](smoke_api.json) | the smoke test of the API path: one served model on one development cell |
 | [`phase3_3/`](phase3_3/) | **Phase 3.3's four configs** (`dev`, `heldout`, `smoke`, `local_smoke`), kept as a record. The tests use them under Phase 3.3's design (`tests/phase3_3_design.py`). Under Phase 4's split, `heldout.json` is refused, because nothing is held out yet |
 | [`voyager/`](voyager/) | made by `tools/voyager_models.py`: the ASU RC API's model list and what each model can measure. On 2026-10-22: 52 models, of which 36 serve both arms (see [`../VOYAGER.md`](../VOYAGER.md)) |

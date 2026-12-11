@@ -1,7 +1,7 @@
 #!/bin/bash
 # run_api_local.sh — run a run's SERVED models on this machine, one process per model.
 #
-#   P4_RESULTS_ROOT=<results folder> P4_PY=<python> \
+#   [P4_ARRAY=i,j,...] [P4_NO_FERTILITY=1] P4_RESULTS_ROOT=<results folder> P4_PY=<python> \
 #     bash phase4/code/tools/run_api_local.sh <RUN_ID> [experiment ...]   (default: arm_a primary armb)
 #
 # For models served by the ASU RC LLM API (registry gpus=0): they need the network, not a GPU, so
@@ -25,7 +25,8 @@ CLI="$HERE/../run.py"
 LOG="$P4_RESULTS_ROOT/$RUN/logs"
 mkdir -p "$LOG"
 
-IDX="$("$PY" "$CLI" array-indices --run "$RUN" --gpus 0)"
+# P4_ARRAY=0,2,5 runs only those models (config indices), as sol/submit.sh allows (2026-12-10).
+IDX="${P4_ARRAY:-$("$PY" "$CLI" array-indices --run "$RUN" --gpus 0)}"
 [ -n "$IDX" ] || { echo "run_api_local.sh: no served model in $RUN" >&2; exit 2; }
 "$PY" "$CLI" "$STAGE" preflight --run "$RUN"
 
@@ -40,11 +41,13 @@ for i in ${IDX//,/ }; do
   ) > "$LOG/local_task_${i}.log" 2>&1 &
   pids+=($!)
 done
-(
-  if "$PY" "$CLI" "$STAGE" fertility --run "$RUN"; then r=0; else r=$?; fi
-  echo "[$(date -Is)] fertility exit=$r"
-) > "$LOG/local_fertility.log" 2>&1 &
-pids+=($!)
+if [ "${P4_NO_FERTILITY:-0}" != 1 ]; then     # P4_NO_FERTILITY=1 skips it (2026-12-10)
+  (
+    if "$PY" "$CLI" "$STAGE" fertility --run "$RUN"; then r=0; else r=$?; fi
+    echo "[$(date -Is)] fertility exit=$r"
+  ) > "$LOG/local_fertility.log" 2>&1 &
+  pids+=($!)
+fi
 echo "[$(date -Is)] started ${#pids[@]} processes (models: $IDX; and fertility); logs: $LOG/local_*.log"
 
 rc=0

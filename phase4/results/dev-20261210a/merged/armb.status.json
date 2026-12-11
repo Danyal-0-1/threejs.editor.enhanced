@@ -1,0 +1,33 @@
+{
+ "corrupt": [],
+ "done": 200,
+ "duplicates_dropped": 0,
+ "experiment": "armb",
+ "failed": [],
+ "missing": [
+  "armb_blk_d25s3_generate_0__2f2c276f5d7391de",
+  "armb_blk_d25s3_generate_1__ce2b41081042c520",
+  "armb_blk_d50s3_generate_0__91977bf9b49e6611",
+  "armb_blk_d50s3_generate_1__59c987967f34cea3",
+  "armb_blk_d75s1a_generate_0__98bb74121a663cf2",
+  "armb_blk_d75s1a_generate_1__f3ff58eeff9e65f7",
+  "armb_blk_d75s2a_generate_0__7cec9230d84264ce",
+  "armb_blk_d75s2a_generate_1__eaa244e66d00c4f5",
+  "armb_blk_d75s3a_generate_0__594d39f08f9d4105",
+  "armb_blk_d75s3a_generate_1__f445e8d39d464e16",
+  "armb_dom_d25s3_generate_0__5d313bbffc88c35c",
+  "armb_dom_d25s3_generate_1__a181b1c43d5824de",
+  "armb_dom_d50s3_generate_0__2e688ea4d85bb0dd",
+  "armb_dom_d50s3_generate_1__5681420867dd98f7",
+  "armb_dom_d75s1a_generate_0__93309bb7997a7b93",
+  "armb_dom_d75s1a_generate_1__7f95f870668794ee",
+  "armb_dom_d75s2a_generate_0__789d4358864e6ab5",
+  "armb_dom_d75s2a_generate_1__c4a7f431486053a8",
+  "armb_dom_d75s3a_generate_0__378518f4ead81803",
+  "armb_dom_d75s3a_generate_1__198c6e91c4c1243a"
+ ],
+ "n_expected_cells": 220,
+ "n_rows": 7800,
+ "sha256": "512c285516fcc594bace04454167b6173e9c85e2e68ff241ed38bf4a30477d90",
+ "status": "PARTIAL"
+}

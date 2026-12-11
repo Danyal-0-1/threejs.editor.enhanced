@@ -46,6 +46,8 @@ material included, and its results have been read:
 - the 21 models listed in `phase4/code/p4/governance/splits.py` (`DEV_MODELS`);
 - since 2026-10-23, nine served models, scored on Phase 3.3's held-out cells in the development run
   `dev-20261023a` (§9). They are development models too.
+- since 2026-12-10, eleven more served models (the frontier run `dev-20261210a`, same cells;
+  `splits.py` records them, and raises the size ceiling to 1000B). They are development models too.
 
 **Held out: to be registered.** Options include:
 

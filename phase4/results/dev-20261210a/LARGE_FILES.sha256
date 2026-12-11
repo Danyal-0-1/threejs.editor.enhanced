@@ -1,0 +1,4 @@
+# sha256 of the files over GitHub's 100 MB limit, stored here gzipped (gzip -9 -n).
+# Restore and verify: bash ../restore_large_files.sh dev-20261210a
+bf49e56fda11c2dd58fe997c08bd238a2c30730d21ea6e7f757e839ad61247c1  merged/arm_a.jsonl
+535699b43110284913b3469a1afeea8b3f7f9101a3ac3a644bda4920a23d029d  merged/arm_a.jsonl.gz

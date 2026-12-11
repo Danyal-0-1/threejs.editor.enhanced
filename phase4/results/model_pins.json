@@ -3,6 +3,16 @@
  "hf_root": "/scratch/mesquite/hf",
  "pairing_problems": [],
  "pins": {
+  "asu-rc/beam-1-0": {
+   "api_model": "beam-1-0",
+   "base_url": "https://openai.rc.asu.edu/v1",
+   "pinned_utc": "2026-12-10T16:16:39+00:00",
+   "quantization": "fp8",
+   "revision": "beam-1-0@vllm-0.28.1rc1.dev944+gced6857af-tp8-ep-8aa24f7f",
+   "serving": "api",
+   "source": "the ASU RC LLM API deployment that answered",
+   "tokenizer_id": "api-40c4f55acb581b43"
+  },
   "asu-rc/deepseek-v4-1-flash": {
    "api_model": "deepseek-v4-1-flash",
    "base_url": "https://openai.rc.asu.edu/v1",
@@ -13,6 +23,16 @@
    "source": "the ASU RC LLM API deployment that answered",
    "tokenizer_id": "api-1f62b89657270241"
   },
+  "asu-rc/devstral2-123b": {
+   "api_model": "devstral2-123b",
+   "base_url": "https://openai.rc.asu.edu/v1",
+   "pinned_utc": "2026-12-10T16:16:39+00:00",
+   "quantization": "fp8",
+   "revision": "devstral2-123b@vllm-0.26.0-tp4-03aca09a",
+   "serving": "api",
+   "source": "the ASU RC LLM API deployment that answered",
+   "tokenizer_id": "api-d969b69eed08138d"
+  },
   "asu-rc/gemma4-31b-it": {
    "api_model": "gemma4-31b-it",
    "base_url": "https://openai.rc.asu.edu/v1",
@@ -22,6 +42,96 @@
    "serving": "api",
    "source": "the ASU RC LLM API deployment that answered",
    "tokenizer_id": "api-8d6e58ef2e8bdb6c"
+  },
+  "asu-rc/glm-5-3": {
+   "api_model": "glm-5-3",
+   "base_url": "https://openai.rc.asu.edu/v1",
+   "pinned_utc": "2026-12-10T16:17:21+00:00",
+   "quantization": "mxfp4",
+   "revision": "glm-5-3-mxfp4@vllm-0.24.0-tp8-ep-2ff40673",
+   "serving": "api",
+   "source": "the ASU RC LLM API deployment that answered",
+   "tokenizer_id": "api-8e8cc3968b99e84a"
+  },
+  "asu-rc/gpt-oss-120b": {
+   "api_model": "gpt-oss-120b",
+   "base_url": "https://openai.rc.asu.edu/v1",
+   "pinned_utc": "2026-12-10T16:17:21+00:00",
+   "quantization": "mxfp4",
+   "revision": "gpt-oss-120b@vllm-0.26.0-tp2-ep-bb0b8bb2",
+   "serving": "api",
+   "source": "the ASU RC LLM API deployment that answered",
+   "tokenizer_id": "api-ef08fff3d1faf7ac"
+  },
+  "asu-rc/hy4": {
+   "api_model": "hy4",
+   "base_url": "https://openai.rc.asu.edu/v1",
+   "pinned_utc": "2026-12-10T16:17:22+00:00",
+   "quantization": "mxfp4",
+   "revision": "hy4@vllm-0.28.1rc1.dev944+gced6857af-tp8-db1bbf79",
+   "serving": "api",
+   "source": "the ASU RC LLM API deployment that answered",
+   "tokenizer_id": "api-62db8e108d8fcc59"
+  },
+  "asu-rc/inkling-small": {
+   "api_model": "inkling-small",
+   "base_url": "https://openai.rc.asu.edu/v1",
+   "pinned_utc": "2026-12-10T16:17:23+00:00",
+   "quantization": "bf16",
+   "revision": "inkling-small@vllm-0.28.1rc1.dev944+gced6857af-tp8-620895d4",
+   "serving": "api",
+   "source": "the ASU RC LLM API deployment that answered",
+   "tokenizer_id": "api-ef08fff3d1faf7ac"
+  },
+  "asu-rc/llama4-maverick-17b": {
+   "api_model": "llama4-maverick-17b",
+   "base_url": "https://openai.rc.asu.edu/v1",
+   "pinned_utc": "2026-12-10T16:17:23+00:00",
+   "quantization": "fp8",
+   "revision": "llama4-maverick-17b@vllm-0.26.0-tp8-e0772fe6",
+   "serving": "api",
+   "source": "the ASU RC LLM API deployment that answered",
+   "tokenizer_id": "api-e9d6b9ee35456536"
+  },
+  "asu-rc/mimo-v2-6-pro": {
+   "api_model": "mimo-v2-6-pro",
+   "base_url": "https://openai.rc.asu.edu/v1",
+   "pinned_utc": "2026-12-10T16:17:23+00:00",
+   "quantization": "mxfp4",
+   "revision": "mimo-v2-6-pro@vllm-0.28.1rc1.dev944+gced6857af-tp8-a01bdaf7",
+   "serving": "api",
+   "source": "the ASU RC LLM API deployment that answered",
+   "tokenizer_id": "api-40c4f55acb581b43"
+  },
+  "asu-rc/minimax-m3": {
+   "api_model": "minimax-m3",
+   "base_url": "https://openai.rc.asu.edu/v1",
+   "pinned_utc": "2026-12-10T16:17:24+00:00",
+   "quantization": "mxfp4",
+   "revision": "minimax-m3-mxfp4@vllm-0.26.0-tp8-ep-cfb608a2",
+   "serving": "api",
+   "source": "the ASU RC LLM API deployment that answered",
+   "tokenizer_id": "api-c2163c96e043f0a9"
+  },
+  "asu-rc/mistral-large-4": {
+   "api_model": "mistral-large-4",
+   "base_url": "https://openai.rc.asu.edu/v1",
+   "pinned_utc": "2026-12-10T16:17:25+00:00",
+   "quantization": "mxfp4",
+   "revision": "mistral-large-4@vllm-0.28.1rc1.dev944+gced6857af-tp8-b9cb44a1",
+   "serving": "api",
+   "source": "the ASU RC LLM API deployment that answered",
+   "tokenizer_id": "api-534d9aa8a7aa8f1b"
+  },
+  "asu-rc/muse-spark-open": {
+   "api_model": "muse-spark-open",
+   "base_url": "https://openai.rc.asu.edu/v1",
+   "pinned_utc": "2026-12-10T16:17:25+00:00",
+   "quantization": "mxfp4",
+   "revision": "muse-spark-open@vllm-0.28.1rc1.dev944+gced6857af-tp8-ep-e79ecb3e",
+   "serving": "api",
+   "source": "the ASU RC LLM API deployment that answered",
+   "tokenizer_id": "api-e9d6b9ee35456536"
   },
   "asu-rc/olmo3-32b-instruct": {
    "api_model": "olmo3-32b-instruct",

@@ -28,6 +28,16 @@ held-out material instead (new lexicons or a new grammar family). MAX_SIZE_B is 
 Phase 3.3's 72B (D10) to 600B, total parameters, so that the largest of them (deepseek-v4-1-flash,
 about 550B) is allowed; D10's ceiling was a GPU limit, and served models need no GPU.
 
+----------------------------------------------------------------------------
+PHASE 4'S SECOND DEVELOPMENT MODELS (2026-12-10)
+----------------------------------------------------------------------------
+Eleven frontier models served by the ASU RC API join DEV_MODELS for Phase 4's second
+development run, dev-20261210a (exploratory, like the first: the preregistration is still a
+draft), on the same cells as dev-20261023a. They are the largest model of each lab the API
+serves that can serve both arms (list and probe of 2026-12-10). MAX_SIZE_B is raised from 600B
+to 1000B, total parameters, for the two largest (mistral-large-4 and mimo-v2-6-pro, about 1T
+each). The same cost applies: none of them can be a held-out model later.
+
 Phase 3.3's own split (with deviations D1, D2 and D10) is kept as a record in
 tests/phase3_3_design.py, which the tests use to check this machinery against known facts.
 """
@@ -79,14 +89,27 @@ DEV_MODELS = frozenset({                              # the 21 models Phase 3.3 
     "asu-rc/qwen35-27b",
     "asu-rc/qwen35-122b-a10b",
     "asu-rc/qwen35-397b-a17b",
+}) | frozenset({                                      # Phase 4's second development models (2026-12-10)
+    "asu-rc/mistral-large-4",
+    "asu-rc/mimo-v2-6-pro",
+    "asu-rc/muse-spark-open",
+    "asu-rc/hy4",
+    "asu-rc/glm-5-3",
+    "asu-rc/beam-1-0",
+    "asu-rc/minimax-m3",
+    "asu-rc/llama4-maverick-17b",
+    "asu-rc/inkling-small",
+    "asu-rc/devstral2-123b",
+    "asu-rc/gpt-oss-120b",
 })
 
 CONTAMINATED_FAMILIES: dict[str, str] = {}             # nothing is claimed held-out, so nothing is contaminated
 PREVIOUSLY_OBSERVED_MODELS: dict[str, str] = {}        # every observed model is development now
 APPROVED_NEW_FAMILIES: frozenset[str] = frozenset()   # none approved; none invented
 KNOWN_FAMILIES = frozenset({"dom", "blk"})
-# Phase 4's ceiling (2026-10-23): 600B total parameters. Phase 3.3's was 72B (deviation D10).
-MAX_SIZE_B = 600.0
+# Phase 4's ceiling: 600B total parameters from 2026-10-23, 1000B from 2026-12-10 (the second
+# development run). Phase 3.3's was 72B (deviation D10).
+MAX_SIZE_B = 1000.0
 
 
 class SplitViolation(PermissionError):

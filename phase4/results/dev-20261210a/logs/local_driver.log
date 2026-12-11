@@ -1,0 +1,20 @@
+  [WARN] scheduler              not inside Slurm (local run)
+  [WARN] gpu                    no GPU needed: every model of this task is served by the ASU RC LLM API
+  [PASS] results_space          540.1 GiB free at /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261210a (need 2.0)
+  [PASS] hf_cache_space         540.1 GiB free at / (need 5.0)
+  [PASS] output_writable        /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261210a
+  [PASS] model:asu-rc/mistral-large-4 served mistral-large-4@vllm-0.28.1rc1.dev944+gced6857af-tp8-b9cb44a1 pinned mistral-large-4@vllm-0.28.1rc1.dev944+gced6857af-tp8-b9cb44a1
+  [PASS] model:asu-rc/mimo-v2-6-pro served mimo-v2-6-pro@vllm-0.28.1rc1.dev944+gced6857af-tp8-a01bdaf7 pinned mimo-v2-6-pro@vllm-0.28.1rc1.dev944+gced6857af-tp8-a01bdaf7
+  [PASS] model:asu-rc/muse-spark-open served muse-spark-open@vllm-0.28.1rc1.dev944+gced6857af-tp8-ep-e79ecb3e pinned muse-spark-open@vllm-0.28.1rc1.dev944+gced6857af-tp8-ep-e79ecb3e
+  [PASS] model:asu-rc/hy4       served hy4@vllm-0.28.1rc1.dev944+gced6857af-tp8-db1bbf79 pinned hy4@vllm-0.28.1rc1.dev944+gced6857af-tp8-db1bbf79
+  [PASS] model:asu-rc/glm-5-3   served glm-5-3-mxfp4@vllm-0.24.0-tp8-ep-2ff40673 pinned glm-5-3-mxfp4@vllm-0.24.0-tp8-ep-2ff40673
+  [PASS] model:asu-rc/beam-1-0  served beam-1-0@vllm-0.28.1rc1.dev944+gced6857af-tp8-ep-8aa24f7f pinned beam-1-0@vllm-0.28.1rc1.dev944+gced6857af-tp8-ep-8aa24f7f
+  [PASS] model:asu-rc/minimax-m3 served minimax-m3-mxfp4@vllm-0.26.0-tp8-ep-cfb608a2 pinned minimax-m3-mxfp4@vllm-0.26.0-tp8-ep-cfb608a2
+  [PASS] model:asu-rc/llama4-maverick-17b served llama4-maverick-17b@vllm-0.26.0-tp8-e0772fe6 pinned llama4-maverick-17b@vllm-0.26.0-tp8-e0772fe6
+  [PASS] model:asu-rc/inkling-small served inkling-small@vllm-0.28.1rc1.dev944+gced6857af-tp8-620895d4 pinned inkling-small@vllm-0.28.1rc1.dev944+gced6857af-tp8-620895d4
+  [PASS] model:asu-rc/devstral2-123b served devstral2-123b@vllm-0.26.0-tp4-03aca09a pinned devstral2-123b@vllm-0.26.0-tp4-03aca09a
+  [PASS] model:asu-rc/gpt-oss-120b served gpt-oss-120b@vllm-0.26.0-tp2-ep-bb0b8bb2 pinned gpt-oss-120b@vllm-0.26.0-tp2-ep-bb0b8bb2
+  [WARN] materials              first job in this run; hashes recorded now
+  [PASS] split_permission       110 cells allowed for stage dev: ['DEVELOPMENT']
+preflight OK -> /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261210a/manifests/preflight_2026-12-10T161820+0000.json
+[2026-12-10T09:18:22-07:00] started 12 processes (models: 0,1,2,3,4,5,6,7,8,9,10; and fertility); logs: /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261210a/logs/local_*.log

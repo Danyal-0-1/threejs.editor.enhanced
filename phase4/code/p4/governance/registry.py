@@ -128,6 +128,12 @@ _API_SPECS: list[ModelSpec] = [
     _api("glm-5-3-flash", "glm-5", 320.0, "xlarge", "fp8", 18.0),
     _api("beam-1-0", "beam", 501.0, "xlarge", "fp8", 23.0),
     _api("deepseek-v4-1-flash", "deepseek-v4", 550.0, "xlarge", "mxfp4"),
+    # Added 2026-12-10, from that day's list and probe (configs/voyager/*_2026-12-10.*): three
+    # frontier models new to the API that serve both arms. Kimi K3.1 Pro and Kimi K2.7 Code are
+    # not added: they serve Arm B only (no prompt log-probabilities), as laguna-s-2-1 does.
+    _api("mistral-large-4", "mistral-large", 1000.0, "xlarge", "mxfp4", 52.0),
+    _api("mimo-v2-6-pro", "mimo-v2", 1000.0, "xlarge", "mxfp4", 42.0),
+    _api("hy4", "hy4", 770.0, "xlarge", "mxfp4", 49.0),
 ]
 
 REGISTRY: dict[str, ModelSpec] = {m.id: m for m in _SPECS + _API_SPECS}
