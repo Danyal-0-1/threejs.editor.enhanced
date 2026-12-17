@@ -48,6 +48,10 @@ material included, and its results have been read:
   `dev-20261023a` (§9). They are development models too.
 - since 2026-12-10, eleven more served models (the frontier run `dev-20261210a`, same cells;
   `splits.py` records them, and raises the size ceiling to 1000B). They are development models too.
+- since 2026-12-15, twelve more served models (the third development run `dev-20261215a`, same
+  cells: a smaller model of a lab already scored, both sizes of two labs, and the instruct and
+  thinking members of the same Qwen3 weights; `splits.py` records them). They are development
+  models too.
 
 **Held out: to be registered.** Options include:
 

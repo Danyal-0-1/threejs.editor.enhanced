@@ -12,15 +12,30 @@ prompts, settings and seeds). This script puts the two side by side. It reads on
   * Phase 3.3's held-out run's csv/, restricted to its instruct models: every served model is
     post-trained, so those are the comparable kind.
 
-It draws, one message per figure, with panel letters, every model named on its axis, and no
-numbers inside the plots (they are in tables/, CSV + Markdown):
+It draws, one message per figure, at the size the paper prints them (ACL: a column is 7.7 cm wide,
+the text block 16.0 cm), with panel letters, two colour-blind-safe groups (local checkpoints,
+preregistered: blue circles; served models, exploratory: vermillion squares), and no
+numbers or per-model labels inside the plots. Every per-model number is in a table instead
+(tables/: CSV + Markdown, and LaTeX for the paper):
 
-  fig1_reversion    how often each model prefers the familiar spelling, with the table and without
-  fig2_rule_effect  how much the table moves the margin, against both controls
-  fig3_scale        reversion with the table against total parameters, one line per family ladder
-  fig4_adaptation   how many worked examples it takes to switch
-  fig5_generation   free generation (Arm B): reaching a site, and reverting there
-  figA1_precision   the served models' rounded scores: ties and margins next to zero
+  fig_scale         (text width)   reversion with the token table against total parameters; grey lines
+                                   join the sizes of one family
+  fig_table_effect  (column)       reversion without the table, with a length-matched filler, and with
+                                   the table: one thin line per model, a thick line per group's median
+  fig_examples      (column)       reversion at 0-32 worked examples (the ladder), the same way
+  fig_generation    (column)       free generation (Arm B): sites reached against the familiar spelling
+                                   at the sites reached, one point per model
+
+  LaTeX (tables/*.tex, the tabular only; the paper keeps the captions): tab1_models (the groups),
+  tab2_h4 (Phase 3.3's H4), tab3_adaptation (Phase 3.3's Kaplan-Meier medians), tab5_pairs (smaller
+  vs larger model of one lab, instruct vs thinking: paired intervals), tabE1_all_models, tabF1-F4
+  (every model: reversion, rule effect, worked examples, generation), tabG1_served_checks (ties and
+  the re-scored sample). The CSV tables T1-T6, TA1 and TA2 keep their format (paper_numbers.py
+  reads them); T7_pairs is new.
+
+  REDESIGN (2026-12-15). Until then the script drew one row per model (fig1-fig5, figA1-figA2,
+  6.5 inches wide): at 29 and more models those figures were too tall for a page and unreadable
+  at column width. The per-model detail moved into the tables, and the figures show the patterns.
 
 Intervals are 95% percentile template-cluster bootstraps with the registered settings (B = 2000,
 seed 20261002), drawn exactly as Phase 3.3's paper_figures.py draws them (the same streams), so
@@ -36,10 +51,10 @@ SEVERAL RUNS (2026-12-10). Phase 4's runs score different served models on the s
 eleven frontier models).
 
 LEFT OUT. `--exclude M` leaves a served model out of everything (one whose scoring did not finish);
-`--exclude-ladder M --exclude-ladder-reason "..."` leaves it out of the ladder only (Figure 4,
-Tables 4 and 6), keeping its Arm A and Arm B: Muse Spark Open's deployment returned no
-log-probabilities for the first 1,024 tokens of any longer prompt, so its ladder could not be
-scored (2026-12-10). Every other served model must have scored the ladder on exactly Phase 3.3's
+`--exclude-ladder M [M ...] --exclude-ladder-reason "..." ["..." ...]` leaves models out of the
+ladder only (Figure 4, Tables 4 and 6), keeping their Arm A and Arm B, with one reason for all or
+one reason each: Muse Spark Open's deployment returned no log-probabilities for the first 1,024
+tokens of any longer prompt, so its ladder could not be scored (2026-12-10). Every other served model must have scored the ladder on exactly Phase 3.3's
 400 sites at every rung, or the script refuses.
 
 KAPLAN-MEIER MEDIANS (deviation D14). A run exported before D14 has floating-point medians; its
@@ -62,6 +77,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 from collections import defaultdict
 
@@ -78,6 +94,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.ticker import MultipleLocator  # noqa: E402
 
 import p4  # noqa: E402,F401
 from p4.analysis import kstar  # noqa: E402
@@ -93,6 +110,15 @@ GOFF = {"dom": 0.17, "blk": -0.17}  # dom above blk on a shared row
 CONDS = ("rule", "norule", "norule_lenmatched")
 RUNGS = [0, 1, 2, 4, 8, 16, 32]
 WIDE = 6.5
+# The paper's sizes (2026-12-15): ACL's column is 7.7 cm wide and its text block 16.0 cm. Figures are
+# drawn at the size they are printed, so 7-pt type stays 7 pt (included at \columnwidth or \textwidth).
+COL, FULL = 7.7 / 2.54, 16.0 / 2.54
+# Two groups, two colours (Okabe-Ito blue and vermillion; the dataviz palette validator passes them for
+# colour-blind separation, contrast and lightness), each with its own marker as a second cue.
+C33, C4, NEUTRAL = "#0072B2", "#D55E00", "#A6A6A6"
+MK33, MK4 = "o", "s"
+LAB33 = "local checkpoints (preregistered)"
+LAB4 = "served models (exploratory)"
 PHASE3_3 = os.path.join(REPO, "phase3_3", "sol_results", "heldout-20261007a")
 
 # registry family -> (display name, Okabe-Ito colour, marker). Phase 3.3's colours are its figures'.
@@ -118,6 +144,11 @@ FAM = {
     "hy4": ("Hy4", "#D55E00", "D"),
     "beam": ("Beam", "#000000", "^"),
     "inkling": ("Inkling", "#8C8C8C", "v"),
+    # the third run, dev-20261215a (2026-12-15); colours and markers are no longer drawn per family
+    "qwen3": ("Qwen3", "#56B4E9", "o"),
+    "inkling-2": ("Inkling 2", "#8C8C8C", "v"),
+    "qwen4": ("Qwen4", "#56B4E9", "o"),
+    "starcoder2": ("StarCoder2", "#000000", "o"),   # Phase 3.3's base-only model (the models table)
 }
 FAM_ORDER = list(FAM)
 SERVED_NAMES = {
@@ -141,11 +172,25 @@ SERVED_NAMES = {
     "inkling-small": "Inkling-Small",
     "devstral2-123b": "Devstral 2 123B",
     "gpt-oss-120b": "gpt-oss-120b",
+    "glm-5-2": "GLM-5.2",
+    "glm-5-3-flash": "GLM-5.3-Flash",
+    "hy4-flash": "Hy4-Flash",
+    "mimo-v2-6-flash": "MiMo-V2.6-Flash",
+    "llama4-scout-17b": "Llama 4 Scout",
+    "inkling2-mini": "Inkling 2 Mini",
+    "inkling2-small": "Inkling 2 Small",
+    "qwen3-30b-a3b-instruct-2507": "Qwen3 30B-A3B Instruct",
+    "qwen3-30b-a3b-thinking-2507": "Qwen3 30B-A3B Thinking",
+    "qwen3-235b-a22b-instruct-2507": "Qwen3 235B-A22B Instruct",
+    "qwen3-235b-a22b-thinking-2507": "Qwen3 235B-A22B Thinking",
+    "qwen4-35b-a3b": "Qwen4 35B-A3B",
 }
 
 plt.rcParams.update({
-    "font.size": 7.5, "axes.titlesize": 7.5, "axes.labelsize": 7.5, "xtick.labelsize": 7,
-    "ytick.labelsize": 7, "legend.fontsize": 7, "axes.spines.top": False, "axes.spines.right": False,
+    "font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "Nimbus Sans", "DejaVu Sans"],
+    "font.size": 7, "axes.titlesize": 7.5, "axes.labelsize": 7, "xtick.labelsize": 6.5,
+    "ytick.labelsize": 6.5, "legend.fontsize": 6.5, "legend.handletextpad": 0.4, "legend.columnspacing": 1.2,
+    "lines.solid_capstyle": "round", "axes.spines.top": False, "axes.spines.right": False,
     "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "axes.grid": True,
     "grid.color": "0.9", "grid.linewidth": 0.5, "axes.axisbelow": True, "savefig.dpi": 300,
     "pdf.fonttype": 42, "svg.fonttype": "none", "legend.frameon": False,
@@ -448,11 +493,24 @@ def main(argv=None) -> int:
     ap.add_argument("--exclude-ladder", nargs="*", default=[],
                     help="served models left out of the ladder results only (Figure 4, Tables 4 and 6): one whose "
                          "ladder could not be scored. Their Arm A and Arm B results stay")
-    ap.add_argument("--exclude-ladder-reason", default="",
-                    help="why (written to PROVENANCE.md and the Figure 4 caption)")
+    ap.add_argument("--exclude-ladder-reason", nargs="+", default=[],
+                    help="why (written to PROVENANCE.md, the captions and the table notes): one reason for "
+                         "all of them, or one per model in the order of --exclude-ladder")
     a = ap.parse_args(argv)
     if a.exclude_ladder and not a.exclude_ladder_reason:
         die("--exclude-ladder needs --exclude-ladder-reason")
+    if len(a.exclude_ladder_reason) not in (0, 1, len(a.exclude_ladder)):
+        die(f"--exclude-ladder-reason: give one reason, or one for each of the {len(a.exclude_ladder)} models")
+    why_ladder = {m: a.exclude_ladder_reason[0 if len(a.exclude_ladder_reason) == 1 else i]
+                  for i, m in enumerate(a.exclude_ladder)}
+
+    def ladder_left_out(show):
+        """The models left out of the ladder, each with its reason: 'A (why)', 'A (why a); B (why b)',
+        or 'A, B (why)' when they share one."""
+        by_why = defaultdict(list)
+        for m in a.exclude_ladder:
+            by_why[why_ladder[m]].append(show(m))
+        return "; ".join(f"{', '.join(ms)} ({w})" for w, ms in by_why.items())
     root = a.root or CFG.results_root()
     rds = [os.path.join(root, r) for r in a.run]
     rd = rds[0]
@@ -508,8 +566,7 @@ def main(argv=None) -> int:
     checks.append(f"every served model in the ladder scored Phase 3.3's ladder sites at every rung "
                   f"({len({s for v in lad3.values() for s in v})} sites over both grammars)")
     if a.exclude_ladder:
-        checks.append(f"left out of the ladder only (--exclude-ladder): {', '.join(a.exclude_ladder)}; "
-                      f"why: {a.exclude_ladder_reason}")
+        checks.append(f"left out of the ladder only (--exclude-ladder): {ladder_left_out(lambda m: m)}")
     # the same cells: both runs' sites per grammar must be identical
     for g in GRAMMARS:
         s3 = {r["site_id"] for r in p33.arm if r["family"] == g}
@@ -628,30 +685,9 @@ def main(argv=None) -> int:
                 "Sizes are total parameters; active_B is a mixture of experts' active parameters.")
 
     # =========================================================================
-    # Figure 1: reversion with and without the table
+    # Tables 2 and 3 (CSV): reversion and the rule effect, per model (their format is unchanged:
+    # phase4/scripts/paper_numbers.py reads them)
     # =========================================================================
-    yp, ticks = rows_layout(models)
-    h = 0.17 * len(ticks) + 1.0
-    fig, axes = plt.subplots(1, 2, figsize=(WIDE, h), layout="constrained", sharey=True)
-    for k, g in enumerate(GRAMMARS):
-        ax = axes[k]
-        style_rows(ax, ticks, labels=k == 0)
-        for m in models:
-            y = yp[m]
-            pt, (lo, hi) = rate[(m, g, "rule")]
-            hbar(ax, y, lo, hi, "black")
-            dot(ax, pt, y, "o", "black", ms=3.8)
-            dot(ax, rate[(m, g, "norule")][0], y, "o", "0.45", "white", ms=3.6, mew=0.8)
-            dot(ax, rate[(m, g, "norule_lenmatched")][0], y, "|", "0.45", ms=5, mew=1.0)
-        ax.set_xlim(0, 1)
-        ax.grid(axis="x", visible=True)
-        ax.set_xlabel("reversion (share of sites)")
-        letter(ax, "ab"[k], GLABEL[g])
-    fig.legend(handles=[handle("with the token table (95% CI)", ls="-"),
-                        handle("without the table", "o", "0.45", "white", ms=3.6),
-                        handle("length-matched control", "|", "0.45", ms=5)],
-               loc="outside lower center", ncol=3)
-    save(fig, out, "fig1_reversion", made, book)
     t2 = []
     for m in models:
         for g in GRAMMARS:
@@ -668,40 +704,6 @@ def main(argv=None) -> int:
                 "A tie (M = 0) is not a reversion, as in Phase 3.3. 95% template-cluster bootstrap, B = 2000.")
     r4 = {g: [rate[(m, g, "rule")][0] for m in p4run.models] for g in GRAMMARS}
     r3 = {g: [rate[(m, g, "rule")][0] for m in p33.models] for g in GRAMMARS}
-    captions["fig1_reversion"] = (
-        "**The served models, like Phase 3.3's, often prefer the familiar spelling even with the token table "
-        "in the prompt.** Each row is a model; Phase 3.3's instruct models (top) and Phase 4's served models "
-        "(bottom) were scored on the same sites with the same prompts. (a) dom, (b) blk grammar. Filled "
-        "circles: share of decision sites where the familiar spelling scores higher than the correct one "
-        "(M < 0) with the token table, with 95% template-cluster bootstrap intervals; open circles: without "
-        "the table; bars: the length-matched control. With the table, Phase 4: dom "
-        f"{rng_text(r4['dom'])}, blk {rng_text(r4['blk'])}; Phase 3.3: dom {rng_text(r3['dom'])}, blk "
-        f"{rng_text(r3['blk'])} (Table 2). Phase 4's numbers are development results (exploratory).")
-
-    # =========================================================================
-    # Figure 2: the rule effect
-    # =========================================================================
-    fig, axes = plt.subplots(1, 2, figsize=(WIDE, h), layout="constrained", sharey=True)
-    lo_x = min(min(effect[(m, g, c)][1][0] for m in models for g in GRAMMARS for c in ("norule", "norule_lenmatched")), 0)
-    hi_x = max(effect[(m, g, c)][1][1] for m in models for g in GRAMMARS for c in ("norule", "norule_lenmatched"))
-    for k, g in enumerate(GRAMMARS):
-        ax = axes[k]
-        style_rows(ax, ticks, labels=k == 0)
-        ax.axvline(0, color="0.55", lw=0.6, ls=":", zorder=1)
-        for m in models:
-            y = yp[m]
-            for ctl, off, face in (("norule", 0.17, "black"), ("norule_lenmatched", -0.17, "white")):
-                pt, (lo, hi) = effect[(m, g, ctl)]
-                hbar(ax, y + off, lo, hi, "black", lw=0.8)
-                dot(ax, pt, y + off, "o", "black", face, ms=3.4, mew=0.8)
-        ax.set_xlim(lo_x - 0.2, hi_x + 0.2)
-        ax.grid(axis="x", visible=True)
-        ax.set_xlabel("change in margin from the table (nats)")
-        letter(ax, "ab"[k], GLABEL[g])
-    fig.legend(handles=[handle("table − no table (95% CI)", "o", "black", ls="-", ms=3.4),
-                        handle("table − length-matched control", "o", "black", "white", ls="-", ms=3.4)],
-               loc="outside lower center", ncol=2)
-    save(fig, out, "fig2_rule_effect", made, book)
     t3 = []
     for m in models:
         for g in GRAMMARS:
@@ -715,69 +717,127 @@ def main(argv=None) -> int:
                 "Table 3. Rule effect: M(table) − M(control), the mean over lexicons of each lexicon's mean",
                 "Positive = the table moves the margin toward the correct spelling. 95% template-cluster "
                 "bootstrap (the same resample applied to every lexicon), B = 2000.")
-    e4 = {g: [effect[(m, g, "norule")][0] for m in p4run.models] for g in GRAMMARS}
-    pos4 = sum(1 for m in p4run.models for g in GRAMMARS if effect[(m, g, "norule")][1][0] > 0)
-    captions["fig2_rule_effect"] = (
-        "**The token table moves every served model's margins toward the correct spelling, but not far "
-        "enough to remove reversion.** Mean change in the margin M when the token table is added, (a) dom, "
-        "(b) blk: against the prompt without the table (filled) and against a length-matched control (open), "
-        "with 95% template-cluster bootstrap intervals. Phase 4, against no table: dom "
-        f"{rng_text(e4['dom'])}, blk {rng_text(e4['blk'])} nats; the interval excludes zero (positive) in "
-        f"{pos4} of {2 * len(p4run.models)} served model × grammar groups (Table 3).")
+    e_all = {g: [effect[(m, g, "norule")][0] for m in models] for g in GRAMMARS}
+    pos_all = sum(1 for m in models for g in GRAMMARS if effect[(m, g, "norule")][1][0] > 0)
+
+    def style(m):
+        return (C4, MK4) if served(m) else (C33, MK33)
+
+    def prng(vals):
+        v = [x for x in vals if math.isfinite(x)]
+        return f"{100 * min(v):.0f}–{100 * max(v):.0f}%" if v else "–"
+
+    def group_handles(line=False):
+        return [Line2D([], [], color=c, marker=mk, ls="-" if line else "none", lw=1.6, mfc=c, mec="white",
+                       mew=0.4, ms=4.2, label=lab) for c, mk, lab in ((C33, MK33, LAB33), (C4, MK4, LAB4))]
+
+    def panel(ax, ch, desc=""):
+        ax.set_title(ch, loc="left", fontweight="bold", fontsize=8)
+        if desc:
+            ax.set_title(desc, loc="center", fontsize=7)
+
+    def median_of(ms, f):
+        v = [f(m) for m in ms]
+        v = [x for x in v if math.isfinite(x)]
+        return float(np.median(v)) if v else math.nan
+
+    groups = ((p33.models, C33, MK33), (p4run.models, C4, MK4))
 
     # =========================================================================
-    # Figure 3: scale
+    # Figure "scale" (text width): reversion with the token table against total parameters
     # =========================================================================
-    fig, axes = plt.subplots(1, 2, figsize=(WIDE, 2.9), layout="constrained", sharey=True)
-    ladders = defaultdict(list)
+    def variant(m):
+        return "think" if "think" in (S(m).api_model or "") else "instruct"
+
+    fam_lines = defaultdict(list)
     for m in models:
-        s = S(m)
-        lad = (s.family, "think" in (s.api_model or ""))
-        ladders[lad].append(m)
+        fam_lines[(S(m).family, variant(m), served(m))].append(m)
+    fam_lines = [sorted(v, key=lambda m: S(m).size_b) for v in fam_lines.values()
+                 if len({S(m).size_b for m in v}) > 1]
+    vals = [100 * v for m in models for g in GRAMMARS for v in rate[(m, g, "rule")][1] if math.isfinite(v)]
+    ylo, yhi = 5 * math.floor(min(vals) / 5), 5 * math.ceil(max(vals) / 5)
+    fig, axes = plt.subplots(1, 2, figsize=(FULL, 2.45), layout="constrained", sharey=True)
     for k, g in enumerate(GRAMMARS):
         ax = axes[k]
-        for (fam, think), ms in ladders.items():
-            ms = sorted(ms, key=lambda m: S(m).size_b)
-            col, mk = FAM[fam][1], ("d" if think else FAM[fam][2])     # OLMo 3 Think: a thin diamond
-            xs = [S(m).size_b for m in ms]
-            ys = [rate[(m, g, "rule")][0] for m in ms]
-            if len(ms) > 1:
-                ax.plot(xs, ys, color=col if col != "#F0E442" else "#B8AC00", lw=0.9,
-                        ls="--" if think else "-", zorder=2)
-            for m, x, y_ in zip(ms, xs, ys):
-                lo, hi = rate[(m, g, "rule")][1]
-                ax.plot([x, x], [lo, hi], color="0.6", lw=0.6, zorder=1)
-                moe = S(m).active_b is not None
-                dot(ax, x, y_, mk, col, "white" if moe else col, ms=5 if mk == "*" else 4, mew=0.9,
-                    edge=edge_of(fam))
+        for ms_ in fam_lines:
+            ax.plot([S(m).size_b for m in ms_], [100 * rate[(m, g, "rule")][0] for m in ms_],
+                    color=NEUTRAL, lw=0.8, zorder=1)
+        for m in models:
+            col, mk = style(m)
+            pt, (lo, hi) = rate[(m, g, "rule")]
+            x = S(m).size_b
+            ax.plot([x, x], [100 * lo, 100 * hi], color=col, lw=0.6, alpha=0.5, zorder=2)
+            ax.plot(x, 100 * pt, marker=mk, ms=4.4 if mk == "o" else 4.0, mfc=col, mec="white", mew=0.5,
+                    ls="none", zorder=3)
         ax.set_xscale("log")
-        ax.set_xlim(0.35, 1200)
+        ax.set_xlim(0.33, 1600)
         ax.set_xticks([0.5, 1, 3, 10, 30, 100, 300, 1000])
-        ax.set_xticklabels(["0.5", "1", "3", "10", "30", "100", "300", "1000"])
+        ax.set_xticklabels(["0.5B", "1B", "3B", "10B", "30B", "100B", "300B", "1T"])
         ax.minorticks_off()
-        ax.set_ylim(0, 1)
-        ax.set_xlabel("total parameters (billions, log scale)")
-        if k == 0:
-            ax.set_ylabel("reversion with the table")
-        letter(ax, "ab"[k], GLABEL[g])
-    fams = [f for f in FAM_ORDER if any(S(m).family == f for m in models)]
-    hs = [handle(FAM[f][0], FAM[f][2], FAM[f][1], ms=5 if FAM[f][2] == "*" else 4, edge=edge_of(f))
-          for f in fams]
-    hs += [handle("OLMo 3 32B Think", "d", FAM["olmo-3"][1], ms=4),
-           handle("mixture of experts (open)", "o", "0.3", "white", ms=4)]
-    fig.legend(handles=hs, loc="outside lower center", ncol=4)
-    save(fig, out, "fig3_scale", made, book)
-    captions["fig3_scale"] = (
-        "**Size alone does not remove reversion.** Reversion with the token table against total parameters "
-        "(log scale), (a) dom, (b) blk; every instruct model of both phases, coloured by family, with 95% "
-        "template-cluster bootstrap intervals (grey). Lines join one family's sizes: Qwen2.5-Coder "
-        "0.5–32B and Qwen2.5 72B (Phase 3.3), Qwen3.5 27B, 122B and 397B and OLMo 3 7B and 32B (Phase 4). "
-        "Open markers: mixtures of experts, plotted at total parameters (active parameters are in Table 1). "
-        "Sizes are not randomized; these are associations, and Phase 4's served models also differ in "
-        "precision (Table 1).")
+        ax.set_ylim(ylo, yhi)
+        ax.yaxis.set_major_locator(MultipleLocator(5))
+        ax.set_xlabel("total parameters (log scale)")
+        panel(ax, "ab"[k], GLABEL[g])
+    axes[0].set_ylabel("sites reverting with the token table (%)")
+    fig.legend(handles=group_handles() + [Line2D([], [], color=NEUTRAL, lw=0.8, label="sizes of one model family")],
+               loc="outside upper center", ncol=3)
+    save(fig, out, "fig_scale", made, book)
+    pairs_drawn = "; ".join(" → ".join(f"{name(m)}" for m in ms_) for ms_ in fam_lines)
+    captions["fig_scale"] = (
+        "**Larger models revert as often as small ones.** Share of decision sites where the familiar spelling "
+        "scores higher than the correct one (M < 0) with the token table in the prompt, against total parameters "
+        f"(log scale), for all {len(models)} post-trained (instruct or thinking) models: {len(p33.models)} local instruct checkpoints scored with an fp32 "
+        f"output layer (preregistered, blue circles) and {len(p4run.models)} served models scored through an API "
+        "(exploratory, vermillion squares). (a) dom, (b) blk grammar. Vertical bars: 95% template-cluster bootstrap intervals. Grey lines "
+        "join the sizes of one model family (the same post-training variant). With the table: "
+        f"local dom {prng(r3['dom'])}, blk {prng(r3['blk'])}; served dom {prng(r4['dom'])}, "
+        f"blk {prng(r4['blk'])} (Table F1). Mixtures of experts are plotted at their total parameters "
+        "(active parameters: Table E1). Sizes were not assigned at random, so this is an association; the "
+        "served models also differ in precision and serving (Appendix G).")
+    checks.append(f"figure 'scale': {len(fam_lines)} family lines drawn ({pairs_drawn})")
 
     # =========================================================================
-    # Figure 4: adaptation (worked examples)
+    # Figure "table effect" (column width): reversion under the three prompts, one line per model
+    # =========================================================================
+    SLOPE = ("norule", "norule_lenmatched", "rule")
+    fig, axes = plt.subplots(1, 2, figsize=(COL, 2.3), layout="constrained", sharey=True)
+    vals = [100 * rate[(m, g, c)][0] for m in models for g in GRAMMARS for c in SLOPE]
+    for k, g in enumerate(GRAMMARS):
+        ax = axes[k]
+        for m in models:
+            col, _ = style(m)
+            ax.plot(range(3), [100 * rate[(m, g, c)][0] for c in SLOPE], color=col, lw=0.45, alpha=0.35, zorder=2)
+        for ms_, col, mk in groups:
+            ax.plot(range(3), [100 * median_of(ms_, lambda m: rate[(m, g, c)][0]) for c in SLOPE],
+                    color=col, lw=1.6, marker=mk, ms=3.8, mfc=col, mec="white", mew=0.4, zorder=4)
+        ax.set_xticks(range(3))
+        ax.set_xticklabels(["no\ntable", "length-\nmatched", "token\ntable"])
+        ax.set_xlim(-0.3, 2.3)
+        ax.set_ylim(5 * math.floor(min(vals) / 5), 5 * math.ceil(max(vals) / 5))
+        ax.yaxis.set_major_locator(MultipleLocator(5))
+        ax.grid(axis="x", visible=False)
+        panel(ax, "ab"[k], GLABEL[g])
+    axes[0].set_ylabel("sites reverting (%)")
+    fig.legend(handles=[Line2D([], [], color=C33, marker=MK33, lw=1.6, ms=3.8, mec="white", mew=0.4,
+                               label="local checkpoints"),
+                        Line2D([], [], color=C4, marker=MK4, lw=1.6, ms=3.8, mec="white", mew=0.4,
+                               label="served models")], loc="outside upper center", ncol=2)
+    save(fig, out, "fig_table_effect", made, book)
+    med_drop = {g: median_of(models, lambda m: rate[(m, g, "norule")][0] - rate[(m, g, "rule")][0]) for g in GRAMMARS}
+    down = {g: sum(1 for m in models if rate[(m, g, "rule")][0] < rate[(m, g, "norule")][0]) for g in GRAMMARS}
+    captions["fig_table_effect"] = (
+        "**The token table lowers reversion in almost every model, but only a little.** Share of sites reverting "
+        "(M < 0) without the table, with a length-matched filler of the same length, and with the token table; "
+        f"(a) dom, (b) blk. Thin lines: one model each ({len(models)}); thick lines: the median model of each group "
+        "(blue: local checkpoints, preregistered; vermillion: served models, exploratory). The table lowers reversion in "
+        f"{down['dom']} of {len(models)} models for dom and {down['blk']} for blk; the median drop is "
+        f"{100 * med_drop['dom']:.1f} points (dom) and {100 * med_drop['blk']:.1f} (blk). A filler of the same "
+        "length does not lower it, so the drop comes from the table's content. In the registered metric (the mean change in M), "
+        f"the table's effect is {rng_text(e_all['dom'])} nats for dom and {rng_text(e_all['blk'])} for blk, with "
+        f"an interval above zero in {pos_all} of {2 * len(models)} model × grammar groups (Table F2).")
+
+    # =========================================================================
+    # Kaplan-Meier medians (the registered endpoint k*): exact checks, then Table 4 (CSV)
     # =========================================================================
     def te(rs):
         return ([float(r["top_rung"]) if r["censored"] == "True" else float(r["k_star"]) for r in rs],
@@ -799,50 +859,6 @@ def main(argv=None) -> int:
     checks.append(f"Kaplan-Meier medians recomputed EXACTLY from the site rows equal each run's median in all "
                   f"{len(kms)} model x grammar groups (as exported, or as corrected by D14 for "
                   f"{', '.join(p33.d14 + p4run.d14) or 'no run'})")
-    fig = plt.figure(figsize=(WIDE, max(h, 3.2)), layout="constrained")
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.25])
-    ax = fig.add_subplot(gs[0])
-    for g in GRAMMARS:
-        for run, ls in ((p33, ":"), (p4run, "-")):
-            allr = [r for m in run.models for r in sites_k[(m, g)]]
-            km = kstar.kaplan_meier(*te(allr), population="INITIALLY_WRONG")
-            ax.step([t for t, _ in km.curve] + [32], [s for _, s in km.curve] + [km.curve[-1][1]],
-                    where="post", color=GCOL[g], lw=1.4, ls=ls)
-    rung_axis(ax)
-    ax.set_ylim(0, 1.02)
-    ax.set_xlabel("worked examples in the prompt")
-    ax.set_ylabel("share of initially wrong sites\nnot yet switched")
-    letter(ax, "a")
-    ax = fig.add_subplot(gs[1])
-    style_rows(ax, ticks)
-    clipped = []
-    for m in models:
-        if m in a.exclude_ladder:
-            ax.text(0.55, yp[m], "not measured", fontsize=6, color="0.45", va="center", ha="left")
-        for g in GRAMMARS:
-            r = kms.get((m, g))
-            if r is None:
-                continue
-            if 0 <= num(r["km_median"]) < 0.5:
-                clipped.append(f"{name(m)} {g}")
-            med, lo, hi = num(r["km_median"]), num(r["ci_lo"]), num(r["ci_hi"])
-            y = yp[m] + GOFF[g]
-            if math.isfinite(med):
-                hbar(ax, y, lo if math.isfinite(lo) else med, hi if math.isfinite(hi) else 32, GCOL[g], lw=0.8)
-                if not math.isfinite(hi):
-                    dot(ax, 32, y, ">", GCOL[g], ms=3)
-                dot(ax, max(med, 0.5), y, "o", GCOL[g], GFACE[g], ms=3.4, mew=0.8)
-            else:
-                dot(ax, 32, y, ">", GCOL[g], GFACE[g], ms=3.4, mew=0.8)
-    log2_axis(ax, 0.5, 32)
-    ax.set_xlim(0.45, 36)
-    ax.grid(axis="x", visible=True)
-    ax.set_xlabel("median examples to switch (95% CI)")
-    letter(ax, "b")
-    fig.legend(handles=grammar_handles() + [handle("Phase 3.3, pooled (a)", None, "0.3", ls=":"),
-                                            handle("Phase 4, pooled (a)", None, "0.3", ls="-")],
-               loc="outside lower center", ncol=4)
-    save(fig, out, "fig4_adaptation", made, book)
     t4 = []
     for m in models:
         for g in GRAMMARS:
@@ -852,8 +868,7 @@ def main(argv=None) -> int:
                        "never_switched": r.get("n_censored", ""),
                        "km_median": "not measured" if m in a.exclude_ladder else r.get("km_median", ""),
                        "ci95": f"[{r.get('ci_lo', '')}, {r.get('ci_hi', '')}]" if r else ""})
-    not_measured = (f" Not measured: {', '.join(name(x) for x in a.exclude_ladder)} ({a.exclude_ladder_reason})."
-                    if a.exclude_ladder else "")
+    not_measured = f" Not measured: {ladder_left_out(name)}." if a.exclude_ladder else ""
     write_table(out, "T4_adaptation", t4, ["phase", "model", "grammar", "initially_wrong", "switched",
                                            "never_switched", "km_median", "ci95"],
                 "Table 4. Worked examples to switch: Kaplan-Meier median over sites wrong with none",
@@ -861,21 +876,78 @@ def main(argv=None) -> int:
                 + not_measured)
     med4 = {g: [num(kms[(m, g)]["km_median"]) for m in p4run.models if (m, g) in kms] for g in GRAMMARS}
     med3 = {g: [num(kms[(m, g)]["km_median"]) for m in p33.models if (m, g) in kms] for g in GRAMMARS}
-    captions["fig4_adaptation"] = (
-        "**Worked examples switch the served models' wrong sites as they switched Phase 3.3's.** Sites wrong "
-        "with zero examples (M < 0), given 0–32 leak-free worked examples in the target lexicon. (a) "
-        "Kaplan–Meier share not yet switched, pooled over each phase's models (dotted: Phase 3.3; solid: "
-        "Phase 4); black dom, grey blk. (b) Kaplan–Meier median per model with 95% template-cluster bootstrap "
-        f"intervals (each run's export). Phase 4 medians: dom {rng_text(med4['dom'])}, blk {rng_text(med4['blk'])} "
-        f"examples; Phase 3.3: dom {rng_text(med3['dom'])}, blk {rng_text(med3['blk'])} (Table 4)."
-        + (f" Medians below 0.5 are drawn at 0.5 ({', '.join(clipped)})." if clipped else "")
-        + " Every median is computed in exact arithmetic (deviation D14), and checked against an exact "
-          "recomputation from the site rows."
-        + (f" {', '.join(name(x) for x in a.exclude_ladder)}: not measured ({a.exclude_ladder_reason}); "
-           "its Arm A and Arm B results are in the other figures." if a.exclude_ladder else ""))
 
     # =========================================================================
-    # Figure 5: generation (Arm B)
+    # Table 6 (CSV) and Figure "examples" (column width): reversion at each number of worked examples
+    # =========================================================================
+    lad = defaultdict(lambda: np.zeros(0))
+    for run in runs:
+        for r in run.ladder:
+            g, i = r["family"], tix[r["family"]][r["template"]]
+            for what, v in (("n", 1), ("rev", float(r["m_seq"]) < 0)):
+                key = (r["model"], g, int(r["rung"]), what)
+                if not lad[key].size:
+                    lad[key] = np.zeros(len(tpl[g]))
+                lad[key][i] += v
+    lrate = {}
+    for m in models:
+        for g in GRAMMARS:
+            for k in RUNGS:
+                n_, v = lad[(m, g, k, "n")], lad[(m, g, k, "rev")]
+                lrate[(m, g, k)] = (ratio(v, n_, draws(tpl[g], f"{g}/ladder/{k}")) if n_.size and n_.sum()
+                                    else (math.nan, (math.nan, math.nan)))
+    t6 = []
+    for m in models:
+        for g in GRAMMARS:
+            row = {"phase": "4" if served(m) else "3.3", "model": name(m), "grammar": g}
+            for k in RUNGS:
+                row[f"k{k}"] = "not measured" if m in a.exclude_ladder else fci(*lrate[(m, g, k)])
+            row["sites"] = int(lad[(m, g, 0, "n")].sum()) if lad[(m, g, 0, "n")].size else 0
+            t6.append(row)
+    write_table(out, "T6_ladder", t6, ["phase", "model", "grammar", "sites"] + [f"k{k}" for k in RUNGS],
+                "Table 6. Reversion at each number of worked examples (the ladder, with the token table)",
+                "The same 400 sites per model at every rung (k = examples in the prompt). 95% template-cluster "
+                "bootstrap, B = 2000 (stream `<grammar>/ladder/<k>`). Arm B shows the model 4 examples, so "
+                "compare its reversion given reach with k4." + not_measured)
+    lad_models = [m for m in models if m not in a.exclude_ladder and math.isfinite(lrate[(m, "dom", 0)][0])]
+    fig, axes = plt.subplots(1, 2, figsize=(COL, 2.3), layout="constrained", sharey=True)
+    for k_, g in enumerate(GRAMMARS):
+        ax = axes[k_]
+        for m in lad_models:
+            col, _ = style(m)
+            ax.plot(RUNGS, [100 * lrate[(m, g, k)][0] for k in RUNGS], color=col, lw=0.45, alpha=0.35, zorder=2)
+        for ms_, col, mk in groups:
+            sel = [m for m in ms_ if m in lad_models]
+            ax.plot(RUNGS, [100 * median_of(sel, lambda m: lrate[(m, g, k)][0]) for k in RUNGS], color=col,
+                    lw=1.6, marker=mk, ms=3.4, mfc=col, mec="white", mew=0.4, zorder=4)
+        rung_axis(ax)
+        ax.set_ylim(0, None)
+        panel(ax, "ab"[k_], GLABEL[g])
+    fig.supxlabel("worked examples in the prompt", fontsize=7)
+    axes[0].set_ylabel("sites reverting (%)")
+    fig.legend(handles=[Line2D([], [], color=C33, marker=MK33, lw=1.6, ms=3.4, mec="white", mew=0.4,
+                               label="local checkpoints"),
+                        Line2D([], [], color=C4, marker=MK4, lw=1.6, ms=3.4, mec="white", mew=0.4,
+                               label="served models")], loc="outside upper center", ncol=2)
+    save(fig, out, "fig_examples", made, book)
+    at = {(g, k): median_of(lad_models, lambda m: lrate[(m, g, k)][0]) for g in GRAMMARS for k in (0, 32)}
+    clipped = [f"{name(m)} {g}" for m in models for g in GRAMMARS
+               if (m, g) in kms and 0 <= num(kms[(m, g)]["km_median"]) < 0.5]
+    captions["fig_examples"] = (
+        "**Worked examples lower reversion steadily, but 32 do not remove it.** Share of the same 400 sites per "
+        "model reverting (M < 0) with the token table and 0, 1, 2, 4, 8, 16 or 32 leak-free worked examples in "
+        f"the target lexicon; (a) dom, (b) blk. Thin lines: one model each ({len(lad_models)}); thick lines: the "
+        "median model of each group (blue: local checkpoints, preregistered; vermillion: served models, exploratory). The "
+        f"median model goes from {100 * at[('dom', 0)]:.0f}% to {100 * at[('dom', 32)]:.0f}% (dom) and from "
+        f"{100 * at[('blk', 0)]:.0f}% to {100 * at[('blk', 32)]:.0f}% (blk). The registered endpoint, the "
+        "Kaplan–Meier median number of examples until a site first switches, is in Table 3 (local checkpoints) and "
+        f"Table F3 (all models): local dom {rng_text(med3['dom'], 1)}, blk {rng_text(med3['blk'], 1)}; "
+        f"served dom {rng_text(med4['dom'], 1)}, blk {rng_text(med4['blk'], 1)} examples, computed in exact "
+        "arithmetic (deviation D14)."
+        + (f" Not measured: {ladder_left_out(name)}." if a.exclude_ladder else ""))
+
+    # =========================================================================
+    # Arm B: checks against each run's hurdle table, Table 5 (CSV), Figure "generation" (column width)
     # =========================================================================
     gacc: dict[tuple, np.ndarray] = {}
     progs = defaultdict(lambda: defaultdict(int))
@@ -918,27 +990,6 @@ def main(argv=None) -> int:
             W = draws(tpl[g], f"{g}/figure/arm_b")
             hb[(m, g, "reach")] = ratio(gacc[(m, g, "reached")], gacc[(m, g, "sites")], W)
             hb[(m, g, "revert")] = ratio(gacc[(m, g, "reverted")], gacc[(m, g, "reached")], W)
-    yi, iticks = rows_layout(gen_models)
-    hb_h = 0.17 * len(iticks) + 1.0
-    fig, axes = plt.subplots(1, 2, figsize=(WIDE, hb_h), layout="constrained", sharey=True)
-    for k, (what, xl) in enumerate((("reach", "share of decision sites reached"),
-                                    ("revert", "familiar spelling, given reached"))):
-        ax = axes[k]
-        style_rows(ax, iticks, labels=k == 0)
-        for m in gen_models:
-            for g in GRAMMARS:
-                pt, (lo, hi) = hb[(m, g, what)]
-                if not math.isfinite(pt):
-                    continue
-                y = yi[m] + GOFF[g]
-                hbar(ax, y, lo, hi, GCOL[g], lw=0.8)
-                dot(ax, pt, y, "o", GCOL[g], GFACE[g], ms=3.4, mew=0.8)
-        ax.set_xlim(0, 1)
-        ax.grid(axis="x", visible=True)
-        ax.set_xlabel(xl)
-        letter(ax, "ab"[k])
-    fig.legend(handles=grammar_handles(), loc="outside lower center", ncol=2)
-    save(fig, out, "fig5_generation", made, book)
     t5 = []
     for m in gen_models:
         for g in GRAMMARS:
@@ -957,6 +1008,35 @@ def main(argv=None) -> int:
                 "Table 5. Free generation (Arm B): greedy programs from a natural-language request",
                 "Reach and reversion given reach are separate rates, never multiplied. 95% template-cluster "
                 "bootstrap, B = 2000. empty_outputs: the model ended its turn at once (counted as lexicon failures).")
+    FEW = 50
+    fig, axes = plt.subplots(1, 2, figsize=(COL, 2.35), layout="constrained", sharey=True)
+    xmax = max(100 * hb[(m, g, "reach")][0] for m in gen_models for g in GRAMMARS)
+    ymax = max((100 * hb[(m, g, "revert")][0] for m in gen_models for g in GRAMMARS
+                if gacc[(m, g, "reached")].sum()), default=50)
+    unreached = sorted({name(m) for m in gen_models for g in GRAMMARS if gacc[(m, g, "reached")].sum() == 0})
+    for k_, g in enumerate(GRAMMARS):
+        ax = axes[k_]
+        for m in gen_models:
+            n_r = gacc[(m, g, "reached")].sum()
+            if not n_r:
+                continue
+            col, mk = style(m)
+            few = n_r < FEW
+            y = 100 * hb[(m, g, "revert")][0]
+            ax.plot(100 * hb[(m, g, "reach")][0], y, marker=mk, ms=4.0 if mk == "o" else 3.6, ls="none",
+                    mfc="white" if few else col, mec=col if few else "white", mew=0.7 if few else 0.5,
+                    zorder=2 if few else 3)
+        ax.set_xlim(0, 10 * math.ceil(xmax / 10))
+        ax.set_ylim(0, 10 * math.ceil(ymax / 10))
+        panel(ax, "ab"[k_], GLABEL[g])
+    fig.supxlabel("decision sites reached (%)", fontsize=7)
+    axes[0].set_ylabel("familiar spelling at\nthe sites reached (%)")
+    fig.legend(handles=group_handles() +
+               [Line2D([], [], marker="o", ls="none", mfc="white", mec="0.35", mew=0.7, ms=4.0,
+                       label=f"fewer than {FEW} sites reached")],
+               labels=["local checkpoints", "served models", f"fewer than {FEW} sites reached (open)"],
+               loc="outside upper center", ncol=2)
+    save(fig, out, "fig_generation", made, book)
     tot = {ph: {k: sum(gacc[(m, g, k)].sum() for m in gen_models if served(m) == (ph == "4") for g in GRAMMARS)
                 for k in ("sites", "reached", "reverted")} for ph in ("3.3", "4")}
     corr = {ph: (sum(progs[(m, g)]["VALID_CORRECT"] for m in gen_models if served(m) == (ph == "4") for g in GRAMMARS),
@@ -966,54 +1046,26 @@ def main(argv=None) -> int:
     def share(x, n):
         return f"{int(x)}/{int(n)} ({x / n:.1%})" if n else "–"
 
-    empty = sorted(((sum(progs[(m, g)]["empty"] for g in GRAMMARS) / sum(progs[(m, g)]["n"] for g in GRAMMARS), m)
-                    for m in gen_models if served(m)), reverse=True)
-    empty_text = "; ".join(f"{name(m)} {v:.0%}" for v, m in empty if v >= 0.05)
-
-    captions["fig5_generation"] = (
-        "**In free generation the served models reach more decision sites than Phase 3.3's, and write the "
-        "familiar spelling less often at them, with large differences between models.** Greedy generation from a natural-language request, with the token table "
-        "and four worked examples in the prompt; each row is an instruct model of either phase. (a) Share of "
+    unparsed = sorted(((sum(progs[(m, g)]["PARSE_FAIL"] + progs[(m, g)]["LEX_FAIL"] for g in GRAMMARS)
+                        / sum(progs[(m, g)]["n"] for g in GRAMMARS), m) for m in gen_models if served(m)), reverse=True)
+    unparsed_text = "; ".join(f"{name(m)} {v:.0%}" for v, m in unparsed if v >= 0.5)
+    captions["fig_generation"] = (
+        "**In free generation, models that reach a decision site mostly write the new spelling there, with large "
+        "differences between models.** Greedy generation from a natural-language request, with the token table "
+        f"and four worked examples in the prompt; one point per model and grammar, (a) dom, (b) blk. x: share of "
         "decision sites the program reaches (the generated text equals the target up to the site, after "
-        "whitespace normalization). (b) Share of reached sites where the model writes the familiar spelling. "
-        "95% template-cluster bootstrap intervals; the two rates are never multiplied. Phase 4: reach "
-        f"{share(tot['4']['reached'], tot['4']['sites'])}, reversion given reach "
-        f"{share(tot['4']['reverted'], tot['4']['reached'])}, correct programs {share(*corr['4'])}; Phase 3.3: "
-        f"reach {share(tot['3.3']['reached'], tot['3.3']['sites'])}, reversion given reach "
-        f"{share(tot['3.3']['reverted'], tot['3.3']['reached'])}, correct programs {share(*corr['3.3'])} (Table 5)."
-        + (f" Some served models ended their turn at once, writing nothing (share of generations: {empty_text}); "
-           "Phase 3.3's models never did." if empty_text else ""))
+        "whitespace normalization); y: share of the reached sites where the model writes the familiar spelling. "
+        f"Open markers: fewer than {FEW} sites reached, where the share is unstable. The two rates are never "
+        f"multiplied. Local checkpoints: reach {share(tot['3.3']['reached'], tot['3.3']['sites'])}, familiar given "
+        f"reached {share(tot['3.3']['reverted'], tot['3.3']['reached'])}; served: reach "
+        f"{share(tot['4']['reached'], tot['4']['sites'])}, familiar given reached "
+        f"{share(tot['4']['reverted'], tot['4']['reached'])} (Table F4)."
+        + (f" Not drawn (no site reached): {', '.join(unreached)}." if unreached else "")
+        + (f" Served models whose outputs were mostly not a valid program (reasoning text written first, or an "
+           f"empty reply): {unparsed_text}." if unparsed_text else ""))
 
     # =========================================================================
-    # Table 6: reversion at each rung of the ladder (the same 400 sites per model)
-    # =========================================================================
-    lad = defaultdict(lambda: np.zeros(0))
-    for run in runs:
-        for r in run.ladder:
-            g, i = r["family"], tix[r["family"]][r["template"]]
-            for what, v in (("n", 1), ("rev", float(r["m_seq"]) < 0)):
-                key = (r["model"], g, int(r["rung"]), what)
-                if not lad[key].size:
-                    lad[key] = np.zeros(len(tpl[g]))
-                lad[key][i] += v
-    t6 = []
-    for m in models:
-        for g in GRAMMARS:
-            row = {"phase": "4" if served(m) else "3.3", "model": name(m), "grammar": g}
-            for k in RUNGS:
-                n_, v = lad[(m, g, k, "n")], lad[(m, g, k, "rev")]
-                pt, ci = ratio(v, n_, draws(tpl[g], f"{g}/ladder/{k}")) if n_.size and n_.sum() else (math.nan, (math.nan, math.nan))
-                row[f"k{k}"] = "not measured" if m in a.exclude_ladder else fci(pt, ci)
-            row["sites"] = int(lad[(m, g, 0, "n")].sum()) if lad[(m, g, 0, "n")].size else 0
-            t6.append(row)
-    write_table(out, "T6_ladder", t6, ["phase", "model", "grammar", "sites"] + [f"k{k}" for k in RUNGS],
-                "Table 6. Reversion at each number of worked examples (the ladder, with the token table)",
-                "The same 400 sites per model at every rung (k = examples in the prompt). 95% template-cluster "
-                "bootstrap, B = 2000 (stream `<grammar>/ladder/<k>`). Arm B shows the model 4 examples, so "
-                "compare its reversion given reach with k4." + not_measured)
-
-    # =========================================================================
-    # Figure A1: the served models' precision
+    # Table A1 (CSV): the served models' precision
     # =========================================================================
     grid = defaultdict(lambda: [0, 0])
     for (m, g, sid, cond), one in single.items():
@@ -1021,22 +1073,6 @@ def main(argv=None) -> int:
             v = site[(m, g, sid)][cond]
             grid[m][0] += 1
             grid[m][1] += abs(v * 32 - round(v * 32)) < 1e-6
-    fig, axes = plt.subplots(1, 2, figsize=(WIDE, h), layout="constrained", sharey=True)
-    for k, (what, xl) in enumerate((("tie", "ties: margins exactly zero (share)"),
-                                    ("near", "margins within 1/8 nat of zero (share)"))):
-        ax = axes[k]
-        style_rows(ax, ticks, labels=k == 0)
-        for m in models:
-            for g in GRAMMARS:
-                n_ = acc[(m, g, "rule", "n")].sum()
-                v = acc[(m, g, "rule", what)].sum() / n_ if n_ else math.nan
-                dot(ax, v, yp[m] + GOFF[g], "o", GCOL[g], GFACE[g], ms=3.4, mew=0.8)
-        ax.set_xlim(0, None)
-        ax.grid(axis="x", visible=True)
-        ax.set_xlabel(xl)
-        letter(ax, "ab"[k])
-    fig.legend(handles=grammar_handles(), loc="outside lower center", ncol=2)
-    save(fig, out, "figA1_precision", made, book)
     tA = []
     for m in models:
         n_ = sum(acc[(m, g, c, "n")].sum() for g in GRAMMARS for c in CONDS)
@@ -1056,24 +1092,12 @@ def main(argv=None) -> int:
                 "multiple of 1/32 nat. A margin is a difference of two log-probabilities from two requests: when "
                 "the server rounds its scores and both requests are computed alike, it lands on the grid; batching "
                 "with other requests moves it off (Table A2). By chance alone the share would be about 0.")
-    ties4 = sum(int(r["ties"]) for r in tA if r["phase"] == "4")
-    n4 = sum(int(r["arm_a_margins"]) for r in tA if r["phase"] == "4")
-    gtext = ", ".join(f"{r['model']} {num(r['share_on_1_32_grid']):.2f}" for r in
-                      sorted((r for r in tA if r["phase"] == "4"), key=lambda r: -num(r["share_on_1_32_grid"])))
-    captions["figA1_precision"] = (
-        "**Rounded scores give the served models exact ties, but do not crowd their margins near zero.** For "
-        "every model, with the token table: (a) the share of margins that are exactly zero (a tie: neither "
-        "spelling preferred), (b) the share within 1/8 nat of zero, where a rounded score can carry the wrong "
-        f"sign. Phase 3.3 computed its output layer in fp32 and had no ties. Phase 4: {ties4} ties in {n4} Arm A "
-        "margins (all three conditions). Share of single-token margins on the 1/32-nat grid of rounded (bf16) "
-        f"scores: {gtext} (Table A1). A tie is not counted as a reversion.")
 
     # =========================================================================
-    # Figure A2: re-scoring a sample (tools/retest_api.py), if it has been run
+    # Table A2 (CSV): re-scoring a sample (tools/retest_api.py), for the runs that have one
     # =========================================================================
-    order = ["fig1_reversion", "fig2_rule_effect", "fig3_scale", "fig4_adaptation", "fig5_generation",
-             "figA1_precision"]
-    rts, rt = [], []
+    order = ["fig_scale", "fig_table_effect", "fig_examples", "fig_generation"]
+    rts, rt, tA2 = [], [], []
     for x in rds:                                   # the latest re-test of each run
         rt_dir = os.path.join(x, "analysis_addenda", "retest")
         got = sorted(f for f in os.listdir(rt_dir) if f.startswith("retest_") and f.endswith(".csv")) \
@@ -1082,7 +1106,8 @@ def main(argv=None) -> int:
             rp = os.path.join(rt_dir, got[-1])
             p4run.inputs[f"Phase 4 {os.path.basename(x)}: analysis_addenda/retest/{got[-1]}"] = sha256_file(rp)
             rts.append(f"{os.path.basename(x)}/{got[-1]}")
-            rt += [r for r in read_csv(rp) if r["note"] == ""]
+            rt += [r for r in read_csv(rp) if r["note"] == "" and r["model"] not in a.exclude]
+    retest = {}
     if rts:
         stored = {(r["model"], r["family"], r["site_id"]): float(site[(r["model"], r["family"], r["site_id"])]["rule"])
                   for r in rt}
@@ -1094,42 +1119,19 @@ def main(argv=None) -> int:
         by = defaultdict(list)
         for r in rt:
             by[r["model"]].append(r)
-        rmodels = sorted(by, key=model_key)
-        yr, rticks = rows_layout(rmodels)
-        fig, axes = plt.subplots(1, 2, figsize=(WIDE, 0.17 * len(rticks) + 1.1), layout="constrained", sharey=True)
-        ax = axes[0]
-        style_rows(ax, rticks)
-        tA2 = []
-        for m in rmodels:
+        for m in sorted(by, key=model_key):
             ch = sorted(abs(float(r["change"])) for r in by[m])
             med = float(np.percentile(ch, 50))
             p95 = float(np.percentile(ch, 95))
-            hbar(ax, yr[m], max(med, 1e-4), max(p95, 1e-4), "black")
-            dot(ax, max(med, 1e-4), yr[m], "o", "black", ms=3.6)
-            dot(ax, max(ch[-1], 1e-4), yr[m], "|", "0.45", ms=5, mew=1.0)
             flips = sum(r["sign_changed"] == "True" for r in by[m])
             same = sum(r["same_bits"] == "True" for r in by[m])
-            dot(axes[1], flips / len(by[m]), yr[m], "o", "black", ms=3.6)
+            retest[m] = (len(by[m]), same, flips, ch[-1])
             tA2.append({"model": name(m), "sites": len(by[m]), "same_to_the_bit": same,
                         "median_abs_change": f"{med:.4f}", "p95_abs_change": f"{p95:.4f}",
                         "max_abs_change": f"{ch[-1]:.4f}", "sign_changed": flips,
                         "sign_changed_share": f"{flips / len(by[m]):.4f}",
                         "sign_changed_within_0_1_nat": sum(1 for r in by[m] if r["sign_changed"] == "True"
                                                            and abs(float(r["m_run"])) < 0.1)})
-        ax.set_xscale("log")
-        largest = max(float(r["max_abs_change"]) for r in tA2)
-        ax.set_xlim(1e-4, max(30.0, 1.6 * largest))      # every model's largest change stays on the axis
-        ax.set_xlabel("|change in margin| on re-scoring (nats)")
-        letter(ax, "a")
-        ax = axes[1]
-        style_rows(ax, rticks, labels=False)
-        ax.set_xlim(0, None)
-        ax.grid(axis="x", visible=True)
-        ax.set_xlabel("sites whose margin changed sign (share)")
-        letter(ax, "b")
-        fig.legend(handles=[handle("median, to the 95th percentile", ls="-", ms=3.6),
-                            handle("largest", "|", "0.45", ms=5)], loc="outside lower center", ncol=2)
-        save(fig, out, "figA2_retest", made, book)
         write_table(out, "TA2_retest", tA2, ["model", "sites", "same_to_the_bit", "median_abs_change",
                                              "p95_abs_change", "max_abs_change", "sign_changed",
                                              "sign_changed_share", "sign_changed_within_0_1_nat"],
@@ -1137,31 +1139,385 @@ def main(argv=None) -> int:
                     f"From the re-tests {', '.join(f'`{x}`' for x in rts)} (analysis_addenda/retest/, tools/retest_api.py): the same request to the "
                     "same pinned deployment, sent again. The changes come from the server: batching with other "
                     "users' requests, or differences the API does not show.")
-        tot = sum(len(v) for v in by.values())
-        flips_all = sum(int(r["sign_changed"]) for r in tA2)
-        captions["figA2_retest"] = (
-            "**The same request does not always return the same margin.** A fixed random sample of Arm A sites "
-            "(with the token table) per served model was scored again, by the same pinned deployment, after the "
-            "run. (a) Absolute change in the margin: median to 95th percentile, and the largest (log scale; "
-            "changes of 0 are drawn at 10⁻⁴). (b) Share of sites whose margin changed sign, which flips the "
-            f"site between reverted and not. Overall {flips_all} of {tot} re-scored sites changed sign "
-            "(Table A2). Every answer came from the pinned deployment, so the variation is on the server's "
-            "side: batching with other users' requests changes the arithmetic order, and for some deployments "
-            "the changes are far larger than one rounding step.")
-        order.append("figA2_retest")
+    no_retest = [name(m) for m in p4run.models if m not in retest]
+    if no_retest:
+        checks.append(f"no re-test for: {', '.join(no_retest)}")
+
+    # =========================================================================
+    # Table 7 (CSV): pairs of one lab or one set of weights (smaller vs larger; instruct vs thinking)
+    # =========================================================================
+    PAIRS = [  # (kind, label, first, second): the change is second minus first
+        ("size", "Qwen2.5-Coder (ladder ends)", "Qwen/Qwen2.5-Coder-0.5B-Instruct", "Qwen/Qwen2.5-Coder-32B-Instruct"),
+        ("size", "DeepSeek-Coder", "deepseek-ai/deepseek-coder-1.3b-instruct", "deepseek-ai/deepseek-coder-33b-instruct"),
+        ("size", "OLMo 3 Instruct", "asu-rc/olmo3-7b-instruct", "asu-rc/olmo3-32b-instruct"),
+        ("size", "Qwen3.5", "asu-rc/qwen35-27b", "asu-rc/qwen35-397b-a17b"),
+        ("size", "Qwen3 Instruct", "asu-rc/qwen3-30b-a3b-instruct-2507", "asu-rc/qwen3-235b-a22b-instruct-2507"),
+        ("size", "Qwen3 Thinking", "asu-rc/qwen3-30b-a3b-thinking-2507", "asu-rc/qwen3-235b-a22b-thinking-2507"),
+        ("size", "Inkling 2", "asu-rc/inkling2-mini", "asu-rc/inkling2-small"),
+        ("size", "Llama 4", "asu-rc/llama4-scout-17b", "asu-rc/llama4-maverick-17b"),
+        ("size", "Hy4", "asu-rc/hy4-flash", "asu-rc/hy4"),
+        ("size", "MiMo-V2.6", "asu-rc/mimo-v2-6-flash", "asu-rc/mimo-v2-6-pro"),
+        ("size", "GLM (5.3-Flash vs 5.2)", "asu-rc/glm-5-3-flash", "asu-rc/glm-5-2"),
+        ("thinking", "OLMo 3 32B", "asu-rc/olmo3-32b-instruct", "asu-rc/olmo3-32b-think"),
+        ("thinking", "Qwen3 30B-A3B", "asu-rc/qwen3-30b-a3b-instruct-2507", "asu-rc/qwen3-30b-a3b-thinking-2507"),
+        ("thinking", "Qwen3 235B-A22B", "asu-rc/qwen3-235b-a22b-instruct-2507", "asu-rc/qwen3-235b-a22b-thinking-2507"),
+    ]
+    pair_rows = []
+    for kind, label, m1, m2 in PAIRS:
+        if m1 not in models or m2 not in models:
+            continue
+        row = {"kind": kind, "pair": label, "first": name(m1), "second": name(m2),
+               "first_B": f"{S(m1).size_b:g}", "second_B": f"{S(m2).size_b:g}"}
+        for g in GRAMMARS:
+            W = W_rev(g)                           # the same template resample for both: a paired interval
+            b1 = (W @ acc[(m1, g, "rule", "rev")]) / (W @ acc[(m1, g, "rule", "n")])
+            b2 = (W @ acc[(m2, g, "rule", "rev")]) / (W @ acc[(m2, g, "rule", "n")])
+            d = rate[(m2, g, "rule")][0] - rate[(m1, g, "rule")][0]
+            lo, hi = interval(b2 - b1)
+            row[f"{g}_change"] = fmt(d, 4)
+            row[f"{g}_ci95"] = f"[{lo:+.4f}, {hi:+.4f}]"
+            row[f"{g}_excludes_zero"] = str(lo > 0 or hi < 0)
+        pair_rows.append(row)
+    write_table(out, "T7_pairs", pair_rows,
+                ["kind", "pair", "first", "second", "first_B", "second_B", "dom_change", "dom_ci95",
+                 "dom_excludes_zero", "blk_change", "blk_ci95", "blk_excludes_zero"],
+                "Table 7. Pairs from one lab: the change in reversion (with the token table), second minus first",
+                "kind = size: a smaller and a larger model of one family (one post-training variant); kind = "
+                "thinking: the instruct and the thinking model of the same weights. Change = reversion(second) − "
+                "reversion(first), as a share of sites; 95% paired template-cluster bootstrap (the same resample "
+                "for both models, stream `<grammar>/reversion/instruct`), B = 2000. Exploratory.")
+    n_sig = sum(r[f"{g}_excludes_zero"] == "True" for r in pair_rows for g in GRAMMARS)
+    checks.append(f"pairs: {len(pair_rows)} drawn from one lab or one set of weights; {n_sig} of "
+                  f"{2 * len(pair_rows)} pair x grammar changes have an interval that excludes zero")
+
+    # =========================================================================
+    # LaTeX tables for the paper (tables/*.tex: the tabular only; captions live in the paper)
+    # =========================================================================
+    def tx(s_):
+        return str(s_).replace("&", r"\&").replace("%", r"\%").replace("_", r"\_").replace("#", r"\#")
+
+    def tname(m):
+        """A model's name in the LaTeX tables: a local checkpoint without its ' Instruct' or ' base' (its
+        group, or Table E1's Kind column, says which), so the tables fit the page; a served model in full."""
+        return tx(name(m) if served(m) else re.sub(r" (Instruct|base)$", "", name(m)))
+
+    def p1(x):
+        return "--" if not math.isfinite(x) else f"{100 * x:.1f}"
+
+    def pci(pt, lohi):
+        if not math.isfinite(pt):
+            return "--"
+        return f"{100 * pt:.1f} {{\\scriptsize[{100 * lohi[0]:.1f}, {100 * lohi[1]:.1f}]}}"
+
+    def sgn(x, d=2):
+        return f"${x:+.{d}f}$"
+
+    def nci(pt, lohi, d=2):
+        if not math.isfinite(pt):
+            return "--"
+        return f"{sgn(pt, d)} {{\\scriptsize[{sgn(lohi[0], d)}, {sgn(lohi[1], d)}]}}"
+
+    def kmtxt(m, g):
+        if m in a.exclude_ladder:
+            return "n/m"
+        r = kms.get((m, g))
+        if not r:
+            return "--"
+        med, lo, hi = num(r["km_median"]), num(r["ci_lo"]), num(r["ci_hi"])
+        if not math.isfinite(med):
+            return "$>$32"
+        hi_t = f"{hi:.1f}" if math.isfinite(hi) else "$>$32"
+        return f"{med:.1f} {{\\scriptsize[{lo:.1f}, {hi_t}]}}"
+
+    def never(m, g):
+        r = kms.get((m, g))
+        if m in a.exclude_ladder or not r or not int(r.get("n") or 0):
+            return "--"
+        return f"{100 * int(r['n_censored']) / int(r['n']):.0f}"
+
+    GROUPS = (("Local checkpoints (preregistered)", lambda m: not served(m)),
+              ("Served models (exploratory)", served))
+
+    def grouped(ms):
+        res = []
+        for title, keep in GROUPS:
+            sel = sorted((m for m in ms if keep(m)), key=lambda m: (S(m).size_b, name(m)))
+            if sel:
+                res.append((title, sel))
+        return res
+
+    tex_made = []
+
+    def write_tex(name_, colspec, header, groups_rows, note, tabcolsep=None, foot=None):
+        ncol = header[-1].count("&") - header[-1].count("\\&") + 1
+        L = [f"% {name_}.tex: generated by phase4/code/tools/paper_figures_api.py from {runs_label}"
+             " and Phase 3.3's held-out run;", "% do not edit by hand (re-run the script). " + note]
+        if tabcolsep:
+            L.append(f"\\setlength{{\\tabcolsep}}{{{tabcolsep}}}")
+        L += [f"\\begin{{tabular}}{{{colspec}}}", "\\toprule"] + header + ["\\midrule"]
+        for k_, (title, rows_) in enumerate(groups_rows):
+            if title:
+                L.append(f"\\multicolumn{{{ncol}}}{{@{{}}l}}{{\\textit{{{title}}}}} \\\\")
+            L += ["  " + " & ".join(r_) + " \\\\" for r_ in rows_]
+            if k_ < len(groups_rows) - 1:
+                L.append("\\midrule")
+        L += ["\\bottomrule"]
+        if foot:    # one short line under the table (a symbol's meaning), in the table's own width
+            L.append(f"\\multicolumn{{{ncol}}}{{@{{}}l}}{{\\scriptsize {foot}}} \\\\")
+        L += ["\\end{tabular}", ""]
+        text = "\n".join(L)
+        if any(w in text for w in ("asu-rc", "ASU", "Voyager", "Sol ")):
+            die(f"{name_}.tex would name the inference service")
+        with open(os.path.join(out, "tables", f"{name_}.tex"), "w", encoding="utf-8") as fh:
+            fh.write(text)
+        tex_made.append(name_)
+
+    two = ("\\cmidrule(lr){{{a}-{b}}}\\cmidrule(lr){{{c}-{d}}}")
+    # F1: reversion per model
+    write_tex("tabF1_reversion", "@{}lrccc ccc@{}",
+              [" & & \\multicolumn{3}{c}{\\dom} & \\multicolumn{3}{c}{\\blk} \\\\",
+               two.format(a=3, b=5, c=6, d=8),
+               "Model & Size (B) & Table {\\scriptsize[95\\% CI]} & None & Filler & Table {\\scriptsize[95\\% CI]} & None & Filler \\\\"],
+              [(t, [[tname(m), f"{S(m).size_b:g}"] + [x for g in GRAMMARS for x in
+                    (pci(*rate[(m, g, "rule")]), p1(rate[(m, g, "norule")][0]), p1(rate[(m, g, "norule_lenmatched")][0]))]
+                    for m in ms]) for t, ms in grouped(models)],
+              "Sites reverting (%): with the token table, without it, and with a length-matched filler.",
+              tabcolsep="4pt")
+    # F2: rule effect per model
+    write_tex("tabF2_rule_effect", "@{}lrcc cc@{}",
+              [" & & \\multicolumn{2}{c}{\\dom} & \\multicolumn{2}{c}{\\blk} \\\\",
+               two.format(a=3, b=4, c=5, d=6),
+               "Model & Size (B) & vs.\\ none & vs.\\ filler & vs.\\ none & vs.\\ filler \\\\"],
+              [(t, [[tname(m), f"{S(m).size_b:g}"] + [nci(*effect[(m, g, c)]) for g in GRAMMARS
+                                                         for c in ("norule", "norule_lenmatched")]
+                    for m in ms]) for t, ms in grouped(models)],
+              "Mean change in the margin M (nats) when the token table is added, with 95% CIs.",
+              tabcolsep="2.5pt")     # four CI columns and the longest served names: 2.5pt keeps it within 16 cm
+    # F3: worked examples per model (all) and Table 3 (the open-weight models, main text)
+    write_tex("tabF3_adaptation", "@{}lrcc cc@{}",
+              [" & & \\multicolumn{2}{c}{\\dom} & \\multicolumn{2}{c}{\\blk} \\\\",
+               two.format(a=3, b=4, c=5, d=6),
+               "Model & Size (B) & Median {\\scriptsize[95\\% CI]} & Never (\\%) & Median {\\scriptsize[95\\% CI]} & Never (\\%) \\\\"],
+              [(t, [[tname(m), f"{S(m).size_b:g}", kmtxt(m, "dom"), never(m, "dom"), kmtxt(m, "blk"), never(m, "blk")]
+                    for m in ms]) for t, ms in grouped(models)],
+              "Kaplan-Meier median worked examples until a site first switches (exact, D14); Never = censored "
+              "at 32 examples; n/m = not measured.", tabcolsep="4pt")
+    # Table 3 is one column wide: the medians only (the share never switched is in Table F3)
+    write_tex("tab3_adaptation", "@{}lcc@{}",
+              [" & \\multicolumn{2}{c}{Median examples {\\scriptsize[95\\% CI]}} \\\\",
+               "\\cmidrule(lr){2-3}",
+               "Model & \\dom & \\blk \\\\"],
+              [(None, [[tname(m), kmtxt(m, "dom"), kmtxt(m, "blk")]
+                       for m in sorted(p33.models, key=lambda m: (S(m).size_b, name(m)))])],
+              "Phase 3.3's instruct models (preregistered): Kaplan-Meier median worked examples until a site "
+              "first switches (exact, D14). One column wide; the share never switched is in Table F3.",
+              tabcolsep="4pt")
+
+    # F4: free generation per model
+    def gshare(m, g, what):
+        p = progs[(m, g)]
+        if what == "valid":
+            return p1((p["VALID_WRONG"] + p["VALID_VACUOUS"] + p["VALID_CORRECT"]) / p["n"]) if p["n"] else "--"
+        if what == "correct":
+            return p1(p["VALID_CORRECT"] / p["n"]) if p["n"] else "--"
+        if what == "reach":
+            return p1(hb[(m, g, "reach")][0])
+        return p1(hb[(m, g, "revert")][0]) if gacc[(m, g, "reached")].sum() else "--"
+
+    write_tex("tabF4_generation", "@{}lrcccc cccc@{}",
+              [" & & \\multicolumn{4}{c}{\\dom} & \\multicolumn{4}{c}{\\blk} \\\\",
+               two.format(a=3, b=6, c=7, d=10),
+               "Model & Size (B) & Valid & Correct & Reach & Familiar & Valid & Correct & Reach & Familiar \\\\"],
+              [(t, [[tname(m), f"{S(m).size_b:g}"] + [gshare(m, g, w) for g in GRAMMARS
+                                                         for w in ("valid", "correct", "reach", "familiar")]
+                    for m in ms]) for t, ms in grouped(gen_models)],
+              "Free generation (%): programs valid in the language; correct; decision sites reached; familiar "
+              "spelling at the sites reached.", tabcolsep="4pt")
+
+    # G1: the served models' measurement (precision, re-test)
+    def g1row(m):
+        r = next(x for x in tA if x["model"] == name(m))
+        s_ = S(m)
+        n_, same, flips, mx = retest.get(m, (0, 0, 0, math.nan))
+        return [tx(name(m)), tx(s_.quantization or "--"), f"{100 * num(r['tie_share']):.1f}",
+                f"{100 * num(r['within_share']):.1f}",
+                f"{same}/{n_}" if n_ else "--", f"{flips}" if n_ else "--",
+                f"{mx:.2f}" if n_ else "--"]
+
+    write_tex("tabG1_served_checks", "@{}llcc ccc@{}",
+              [" & & \\multicolumn{2}{c}{Margins (\\%)} & \\multicolumn{3}{c}{Re-scored sample} \\\\",
+               two.format(a=3, b=4, c=5, d=7),
+               "Model & Weights & Ties & $|\\margin|<\\frac{1}{8}$ & Identical & Sign flips & Max $|\\Delta\\margin|$ \\\\"],
+              [(None, [g1row(m) for m in sorted(p4run.models, key=lambda m: (S(m).size_b, name(m)))])],
+              "Served models: exact ties and margins within 1/8 nat of zero (all Arm A margins); the re-scored "
+              "sample (same request, same pinned deployment).", tabcolsep="4pt")
+
+    # Table 5 (main text): pairs
+    def dci(r_, g):
+        lo, hi = nums_(r_[f"{g}_ci95"])
+        return (f"${100 * num(r_[f'{g}_change']):+.1f}$ {{\\scriptsize[${100 * lo:+.1f}$, ${100 * hi:+.1f}$]}}"
+                + ("$^{*}$" if r_[f"{g}_excludes_zero"] == "True" else ""))
+
+    def nums_(s_):
+        return [float(x) for x in s_.strip("[]").split(",")]
+
+    def short_size(b):
+        b = float(b)
+        return f"{b / 1000:g}T" if b >= 1000 else f"{b:g}B"
+
+    def comparison(r_):
+        if r_["kind"] == "thinking":
+            return "instruct $\\to$ thinking"
+        return f"{short_size(r_['first_B'])} $\\to$ {short_size(r_['second_B'])}"
+
+    write_tex("tab5_pairs", "@{}ll cc@{}",
+              ["Family & Change & \\dom & \\blk \\\\"],
+              [(title, [[tx(r_["pair"]), comparison(r_), dci(r_, "dom"), dci(r_, "blk")]
+                        for r_ in pair_rows if r_["kind"] == kind])
+               for kind, title in (("size", "Smaller to larger, one lab"),
+                                   ("thinking", "Instruct to thinking, the same weights")) if
+               any(r_["kind"] == kind for r_ in pair_rows)],
+              "Change in sites reverting with the token table (percentage points), with paired 95% CIs; "
+              "* = the interval excludes zero.", tabcolsep="3.5pt")
+
+    # E1: every model, local (with the base models) and served
+    cfg33 = json.load(open(os.path.join(a.phase3_3, "manifests", "run_config.json")))["config"]
+
+    def kind_of(m):
+        s_ = S(m)
+        return s_.kind if not served(m) else ("thinking" if variant(m) == "think" else "instruct")
+
+    # (the group heading says preregistered or exploratory; a dagger marks a model without a ladder result)
+    e1 = [m for m in cfg33["models"]] + list(p4run.models)
+    rows_e1 = []
+    for title, keep in GROUPS:
+        sel = sorted((m for m in e1 if keep(m)), key=lambda m: (S(m).size_b, name(m)))
+        rows_e1.append((title, [[tname(m) + ("$^{\\dagger}$" if m in a.exclude_ladder else ""),
+                                 tx(FAM[S(m).family][0]), kind_of(m), f"{S(m).size_b:g}",
+                                 "--" if S(m).active_b is None else f"{S(m).active_b:g}",
+                                 "bf16, fp32 head" if not served(m) else tx(S(m).quantization or "--")]
+                                for m in sel]))
+    left_out = [name(x) for x in a.exclude]
+    write_tex("tabE1_all_models", "@{}lllrrl@{}",
+              ["Model & Family & Kind & Total (B) & Active (B) & Weights \\\\"], rows_e1,
+              "Every model scored. Left out of every result: " + (", ".join(left_out) or "none")
+              + " (see the run records). Set it at \\footnotesize on a page of its own (table*[p]).",
+              tabcolsep="4pt",
+              foot=("$^{\\dagger}$ No worked-example (ladder) result: see Appendix G." if a.exclude_ladder else None))
+
+    # Table 1 (main text): the model groups
+    def span(ms):
+        z = sorted(S(m).size_b for m in ms)
+        f = (lambda b: f"{b / 1000:g}T" if b >= 1000 else f"{b:g}")
+        return f"{f(z[0])}--{f(z[-1])}"
+
+    def famlist(ms):
+        seen = []
+        for m in sorted(ms, key=lambda m: S(m).size_b):
+            f = FAM[S(m).family][0]
+            if f not in seen:
+                seen.append(f)
+        return ", ".join(seen)
+
+    p33_all = list(cfg33["models"])
+    run_groups = []
+    for x in rds:
+        cfg_ = json.load(open(os.path.join(x, "manifests", "run_config.json")))["config"]
+        ms = [m for m in cfg_["models"] if m in p4run.models]
+        if ms:
+            run_groups.append(ms)
+    labels = {0: "Served: mid-size", 1: "Served: largest per lab", 2: "Served: pairs"}
+    t1_rows = [["Local checkpoints", tx(famlist(p33_all)), f"{len(p33_all)}", span(p33_all)]]
+    for i_, ms in enumerate(run_groups):
+        t1_rows.append([labels.get(i_, f"Served: run {i_ + 1}"), tx(famlist(ms)), f"{len(ms)}", span(ms)])
+    write_tex("tab1_models", "@{}p{1.75cm}p{2.9cm}rl@{}",
+              ["Group & Families & Models & Size (B) \\\\"], [(None, t1_rows)],
+              f"The model groups (every model: Table E1). One column wide. The local models are "
+              f"{sum(1 for m in p33_all if S(m).kind == 'instruct')} instruct and "
+              f"{sum(1 for m in p33_all if S(m).kind == 'base')} base checkpoints.", tabcolsep="3pt")
+
+    # Table 2 (main text): H4, from Phase 3.3's own tables (its registered held-out results)
+    h4p = os.path.join(a.phase3_3, "analysis_addenda", "paper_figures", "tables", "T2_h4.csv")
+    cfp = os.path.join(a.phase3_3, "analysis_addenda", "exploratory", "cross_family_h4_summary.csv")
+    if os.path.exists(h4p) and os.path.exists(cfp):
+        p33.inputs["Phase 3.3: paper_figures/tables/T2_h4.csv"] = sha256_file(h4p)
+        p33.inputs["Phase 3.3: exploratory/cross_family_h4_summary.csv"] = sha256_file(cfp)
+        cons = {(r["grammar"], r["instruct model"].lower()): r["own − consensus [95% CI]"] for r in read_csv(cfp)}
+
+        def ci3(s_, d=2, sign=True):
+            v = [float(x.replace("−", "-")) for x in re.findall(r"[-+−]?\d+\.\d+", s_)]
+            f = (lambda z: f"${z:+.{d}f}$") if sign else (lambda z: f"{z:.{d}f}")
+            return f"{f(v[0])} {{\\scriptsize[{f(v[1])}, {f(v[2])}]}}"
+
+        by_base = {m.split("/")[-1].lower(): m for m in R.REGISTRY}
+        h4_in = []
+        for r in read_csv(h4p):
+            base = r["pair"].lower()
+            inst = base[:-5] + "-instruct" if base.endswith("-base") else base + "-instruct"
+            c = cons.get((r["grammar"], inst))
+            if c is None or inst not in by_base:
+                die(f"H4 table: no instruct model or inheritance row for {r['pair']} {r['grammar']}")
+            h4_in.append((by_base[inst], r, c))
+        h4_in.sort(key=lambda z: (S(z[0]).size_b, name(z[0]), GRAMMARS.index(z[1]["grammar"])))
+        h4_rows, prev = [], None
+        for m_i, r, c in h4_in:
+            pair_txt = tx(name(m_i).replace(" Instruct", ""))
+            h4_rows.append([pair_txt if m_i != prev else "", f"\\{r['grammar']}",
+                            ci3(r["AUROC [95% CI]"], sign=False), ci3(r["Δ vs identity (C1)"]),
+                            ci3(r["Δ vs length (C2)"]), ci3(c)])
+            prev = m_i
+        write_tex("tab2_h4", "@{}ll cccc@{}",
+                  ["Pair & & AUROC & $\\Delta$ identity (C1) & $\\Delta$ length (C2) & Own $-$ consensus \\\\"],
+                  [(None, h4_rows)],
+                  "H4 (confirmatory, Phase 3.3): AUROC of the base model's margin for where the instruct twin "
+                  "reverts, its gains over the registered baselines, and own base minus the other-lineage "
+                  "consensus (exploratory).", tabcolsep="3pt")
+    checks.append(f"LaTeX tables written: {', '.join(tex_made)} (none names the inference service)")
 
     # =========================================================================
     # captions, provenance
     # =========================================================================
     book.close()
     with open(os.path.join(out, "CAPTIONS.md"), "w", encoding="utf-8") as fh:
-        fh.write(f"# Figures: Phase 4's served models beside Phase 3.3 ({runs_label})\n\n"
+        fh.write(f"# Figure captions ({runs_label}, with Phase 3.3's held-out run)\n\n"
                  "Each figure is in PDF, SVG and 300-dpi PNG; `ALL_FIGURES.pdf` has them all. The numbers are in "
                  "`tables/`.\n\n**Status:** Phase 4's numbers are development results (exploratory): "
                  "`phase4/PREREGISTRATION.md` was a draft when the run was made. Phase 3.3's are its registered "
                  "held-out results, on the same cells.\n\n")
         for k in order:
             fh.write(f"## {k}\n\n{captions[k]}\n\n")
+    where = {"fig_scale": "Section 5, *Scale does not cure it* (`figure*`, text width)",
+             "fig_table_effect": "Section 5, *Models revert even with the token table* (column width)",
+             "fig_examples": "Section 5, *Worked examples switch sites* (column width)",
+             "fig_generation": "Section 5, *In free generation* (column width)"}
+    tex_where = {"tab1_models": "Section 4, Table 1 (column width)", "tab2_h4": "Section 5, Table 2 (`table*`)",
+                 "tab3_adaptation": "Section 5, Table 3 (column width)",
+                 "tab5_pairs": "Section 5, served models, Table 5 (`table*`)",
+                 "tabE1_all_models": "Appendix E", "tabF1_reversion": "Appendix F", "tabF2_rule_effect": "Appendix F",
+                 "tabF3_adaptation": "Appendix F", "tabF4_generation": "Appendix F",
+                 "tabG1_served_checks": "Appendix G"}
+    with open(os.path.join(out, "README.md"), "w", encoding="utf-8") as fh:
+        fh.write(f"# The paper's results ({runs_label}, with Phase 3.3's held-out run)\n\n"
+                 "Everything the paper shows from the experiments, made by "
+                 "`phase4/code/tools/paper_figures_api.py` and copied into `papers/acl2027/` by "
+                 "`phase4/scripts/finalize_paper_results.sh`. Do not edit these files: re-run the script.\n\n"
+                 f"**Models:** {len(p33.models)} instruct local checkpoints (Phase 3.3, preregistered) and {len(p4run.models)} served models (Phase 4, exploratory)"
+                 + (f"; left out of every result: {', '.join(name(x) for x in a.exclude)}" if a.exclude else "")
+                 + (f"; left out of the worked-example results only: {', '.join(name(x) for x in a.exclude_ladder)}"
+                    if a.exclude_ladder else "") + ".\n\n"
+                 "## Figures (PDF for the paper; PNG and SVG to look at; captions in `CAPTIONS.md`)\n\n"
+                 "Drawn at the size the paper prints them, so their 7-pt type stays 7 pt. No numbers inside: "
+                 "they are in the tables.\n\n| file | where in the paper |\n|---|---|\n")
+        for k in order:
+            fh.write(f"| `{k}.pdf` | {where.get(k, '')} |\n")
+        fh.write("\n## LaTeX tables (`tables/*.tex`: the tabular only; the caption stays in the paper)\n\n"
+                 "| file | where in the paper |\n|---|---|\n")
+        for k in tex_made:
+            fh.write(f"| `tables/{k}.tex` | {tex_where.get(k, '')} |\n")
+        fh.write("\n## Numbers\n\n- `tables/*.csv` and `*.md`: every number, with its interval (T1-T7, TA1, TA2).\n"
+                 "- `papers/acl2027/preamble/numbers.tex`: the numbers the text states, as LaTeX commands "
+                 "(`phase4/scripts/paper_numbers.py` reads T1-T4 from here).\n"
+                 "- `PROVENANCE.md`: the inputs (sha256), and every check the script made before drawing.\n")
     with open(os.path.join(out, "PROVENANCE.md"), "w", encoding="utf-8") as fh:
         fh.write(f"# Provenance ({runs_label})\n\n")
         fh.write(f"- made: {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}\n")

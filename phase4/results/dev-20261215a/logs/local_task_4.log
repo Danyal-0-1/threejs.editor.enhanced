@@ -1,0 +1,28 @@
+[2026-12-15T08:59:52-07:00] task 4: asu-rc/llama4-scout-17b
+[asu_api 09:01:23] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:01:24] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:01:48] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:01:52] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:03:15] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:03:18] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:05:06] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:05:11] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:06:58] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:07:00] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:08:49] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:08:55] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:10:06] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:10:07] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:11:31] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:11:34] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:13:18] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:13:23] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:15:13] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:15:14] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+arm_a: COMPLETE
+[2026-12-15T09:17:08-07:00] task 4: arm_a exit=0
+[asu_api 09:26:16] /completions: HTTP 503; retry 2/8 in 5 s
+primary: COMPLETE
+[2026-12-15T09:26:47-07:00] task 4: primary exit=0
+armb: COMPLETE
+[2026-12-15T09:46:32-07:00] task 4: armb exit=0

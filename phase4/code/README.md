@@ -369,7 +369,9 @@ only.
 
 `dev-20261023a` scored nine served models on exactly Phase 3.3's held-out cells (results:
 [`../results/`](../results/README.md); explained in
-[`explanations/phase4/api_models_results_explained/`](../../explanations/phase4/api_models_results_explained/00_complete_results.md)).
+[`explanations/phase4/research_in_depth/`](../../explanations/phase4/research_in_depth/experiment_results.md), where
+the served-model explanations were merged on 2026-12-17; the originals are in
+[`archive/phase4_api_models_results_explained/`](../../archive/phase4_api_models_results_explained/00_complete_results.md)).
 What it added to the code:
 
 | what | where |
@@ -388,10 +390,12 @@ What it added to the code:
 **After these changes:** 240 tests passed, 0 failed, 0 blocked; `tools/verify_copy.py`: 0
 problems; `tools/compare_with_phase3_3.py --real-dev`: 36 of 36 and 19 of 19 CSVs identical.
 
-**Found, not fixed:** a rounding fault in the Kaplan–Meier median (`p4/analysis/kstar.py`,
+**Found, not fixed (then):** a rounding fault in the Kaplan–Meier median (`p4/analysis/kstar.py`,
 inherited from Phase 3.3's frozen code) moves some medians to the next event when the survival
-curve is exactly 1/2. Fixing it changes registered Phase 3.3 numbers, so it needs a dated
-deviation first: [`explanations/phase4/api_models_results_explained/08`](../../explanations/phase4/api_models_results_explained/08_issues_and_superseded_numbers.md#6-found-not-fixed-a-rounding-fault-in-the-kaplan-meier-median), §6.
+curve is exactly 1/2. Fixing it changes registered Phase 3.3 numbers, so it needed a dated
+deviation first: [`archive/phase4_api_models_results_explained/08`](../../archive/phase4_api_models_results_explained/08_issues_and_superseded_numbers.md#6-found-not-fixed-a-rounding-fault-in-the-kaplan-meier-median), §6.
+**Fixed on 2026-12-10 by deviation D14**
+([`explanations/phase4/research_in_depth/experiment_code.md` §13.2](../../explanations/phase4/research_in_depth/experiment_code.md#132-kaplan_meier)).
 
 ---
 

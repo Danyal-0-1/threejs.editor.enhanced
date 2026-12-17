@@ -11,7 +11,7 @@
 `validate` says INCOMPLETE for exactly those two; the figure script refuses any other gap.
 Exploratory, like `dev-20261023a`: the Phase 4 preregistration is still a draft.
 
-**Results:** [`explanations/phase4/api_models_results_explained/09_frontier_run_results.md`](../../../explanations/phase4/api_models_results_explained/09_frontier_run_results.md)
+**Results:** [`explanations/phase4/api_models_results_explained/09_frontier_run_results.md`](../../../archive/phase4_api_models_results_explained/09_frontier_run_results.md)
 (every number, with both served runs together); figures and tables in
 [`../paper_figures_served/`](../paper_figures_served/) (open `CAPTIONS.md` first).
 
@@ -80,7 +80,7 @@ the 1000B ceiling before the launch.
 
 **The re-test found one deployment that is not repeatable:** Mistral Large 4's (37 of 300 margins
 changed sign, by up to 43.7 nats). Its numbers are kept and flagged; see
-[`09 §8`](../../../explanations/phase4/api_models_results_explained/09_frontier_run_results.md#8-precision-rounding-ties-and-re-scoring).
+[`09 §8`](../../../archive/phase4_api_models_results_explained/09_frontier_run_results.md#8-precision-rounding-ties-and-re-scoring).
 
 **Stored gzipped:** `merged/arm_a.jsonl` is over GitHub's 100 MB limit (see
 [`../README.md`](../README.md), "Files stored gzipped").

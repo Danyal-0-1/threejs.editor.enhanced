@@ -14,7 +14,7 @@ order the code permits.
 >
 > - **Results:** start with [`explanations/phase3_3/heldout_results_explained/00_complete_results.md`](../../explanations/phase3_3/heldout_results_explained/00_complete_results.md).
 >   The same folder has theory, math, the pipeline, a retype plan, the mental image, and the
->   paper plan ([`06`](../../explanations/phase3_3/heldout_results_explained/06_publishability_and_paper.md)).
+>   paper plan ([`06`](../../explanations/phase4/writing/phase3_3_06_publishability_and_paper.md)).
 > - **Held-out run `heldout-20261007a`:** 21 models.
 >   - Arm A 190,890 rows, extinction 84,000, Arm B 7,800 generations, H5 212,100 rows.
 >   - 0 failed cells; `validate` VALID; 40.8 A100 GPU-hours.
@@ -28,7 +28,7 @@ order the code permits.
 >   its `CAPTIONS.md`), made by [`scripts/paper_figures.py`](scripts/paper_figures.py) (§12). The 12
 >   figures in `plots/` are the frozen pipeline's diagnostics, not paper figures.
 > - **The paper's conclusion, how strong each claim is, and where to submit:**
->   [`explanations/phase3_3/heldout_results_explained/09`](../../explanations/phase3_3/heldout_results_explained/09_conclusions_claim_strength_and_venues.md).
+>   [`explanations/phase3_3/heldout_results_explained/09`](../../explanations/phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md).
 >   The human-behaviour and brain picture is in [`10`](../../explanations/phase3_3/heldout_results_explained/10_humans_and_the_brain.md).
 >   Its three exploratory checks (inheritance, role ordering, wobble size) are made by
 >   [`scripts/exploratory_checks.py`](scripts/exploratory_checks.py) and labelled post hoc.

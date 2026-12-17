@@ -1,0 +1,212 @@
+[2026-12-16T08:56:05-07:00] finalize_paper_results.sh (systemd-inhibit: idle sleep blocked)
+== 0. fertility of dev-20261215a (the served tokenizers; skipped during the run)
+== 1. merge and export dev-20261215a
+merge arm_a    COMPLETE  rows=109080 done=1944/1944 missing=0 failed=0 corrupt=0 dup_dropped=0
+merge primary  COMPLETE  rows= 48000 done=480/480 missing=0 failed=0 corrupt=0 dup_dropped=0
+merge armb     COMPLETE  rows=  9360 done=240/240 missing=0 failed=0 corrupt=0 dup_dropped=0
+/home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/code/p4/reporting/plots.py:486: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  axes[0].legend(fontsize=6.5, loc="lower right")
+/home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/code/p4/reporting/plots.py:487: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  axes[1].legend(fontsize=6.5, loc="lower right")
+export: 19 CSVs, 24 plot files, 10 reports -> /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261215a
+merge arm_a    COMPLETE  rows=109080 done=1944/1944 missing=0 failed=0 corrupt=0 dup_dropped=0
+merge primary  COMPLETE  rows= 48000 done=480/480 missing=0 failed=0 corrupt=0 dup_dropped=0
+merge armb     COMPLETE  rows=  9360 done=240/240 missing=0 failed=0 corrupt=0 dup_dropped=0
+VALID: every expected cell is done and verified
+== 2. re-score a sample of every served model of dev-20261215a (the same pinned deployments)
+asu-rc/llama4-scout-17b: 300 sites re-scored
+[asu_api 09:24:35] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:24:35] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+asu-rc/qwen3-30b-a3b-thinking-2507: 300 sites re-scored
+asu-rc/qwen3-30b-a3b-instruct-2507: 300 sites re-scored
+asu-rc/inkling2-mini: 300 sites re-scored
+asu-rc/qwen4-35b-a3b: 300 sites re-scored
+asu-rc/mimo-v2-6-flash: 300 sites re-scored
+[asu_api 09:26:14] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:26:14] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+asu-rc/qwen3-235b-a22b-thinking-2507: 300 sites re-scored
+[asu_api 09:26:29] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+asu-rc/qwen3-235b-a22b-instruct-2507: 300 sites re-scored
+[asu_api 09:27:29] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:27:29] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:27:50] /completions: no answer (TimeoutError); retry 2/8 in 5 s
+[asu_api 09:28:12] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:28:12] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:29:51] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:30:25] /completions: no answer (TimeoutError); retry 3/8 in 10 s
+[asu_api 09:32:17] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:32:17] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:33:06] /completions: no answer (TimeoutError); retry 4/8 in 20 s
+[asu_api 09:33:21] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:33:21] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+asu-rc/hy4-flash: 300 sites re-scored
+[asu_api 09:33:48] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:33:48] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:34:16] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s[asu_api 09:34:16] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+
+[asu_api 09:34:16] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:34:16] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:34:33] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:34:33] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+asu-rc/glm-5-3-flash: 300 sites re-scored
+[asu_api 09:36:15] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:36:23] /completions: no answer (TimeoutError); retry 3/8 in 10 s
+[asu_api 09:37:04] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:37:04] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:38:09] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:38:09] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:38:45] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s[asu_api 09:38:45] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+
+[asu_api 09:39:11] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s[asu_api 09:39:11] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+
+[asu_api 09:39:39] /completions: no answer (TimeoutError); retry 3/8 in 10 s
+[asu_api 09:40:17] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:40:17] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:40:30] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:40:52] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:40:52] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:41:31] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:41:31] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:41:55] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:41:55] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:41:59] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:42:10] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:42:45] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:43:35] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:43:35] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:44:58] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s[asu_api 09:44:58] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+
+[asu_api 09:45:41] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:47:04] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:47:04] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+asu-rc/glm-5-2: 300 sites re-scored
+[asu_api 09:47:48] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:49:12] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:49:12] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:51:26] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:51:26] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:52:02] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:52:02] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:54:19] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:55:26] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:57:28] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:59:30] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:02:00] /completions: no answer (TimeoutError); retry 2/8 in 5 s
+[asu_api 10:02:00] /completions: no answer (TimeoutError); retry 2/8 in 5 s
+[asu_api 10:02:06] /completions: no answer (TimeoutError); retry 3/8 in 10 s
+[asu_api 10:04:36] /completions: no answer (TimeoutError); retry 3/8 in 10 s
+[asu_api 10:06:03] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:06:03] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:07:18] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:08:54] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s[asu_api 10:08:54] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+
+[asu_api 10:13:32] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:15:32] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:15:32] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:16:30] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:16:30] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:18:24] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s[asu_api 10:18:24] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+
+[asu_api 10:19:44] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:22:14] /completions: no answer (TimeoutError); retry 2/8 in 5 s[asu_api 10:22:14] /completions: no answer (TimeoutError); retry 2/8 in 5 s
+
+[asu_api 10:22:19] /completions: no answer (TimeoutError); retry 3/8 in 10 s
+[asu_api 10:24:49] /completions: no answer (TimeoutError); retry 3/8 in 10 s[asu_api 10:24:49] /completions: no answer (TimeoutError); retry 3/8 in 10 s
+
+[asu_api 10:27:29] /completions: no answer (TimeoutError); retry 4/8 in 20 s
+[asu_api 10:28:10] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:28:10] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:30:09] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:30:09] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:30:31] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:30:31] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+asu-rc/inkling2-small: 300 sites re-scored
+# Re-scoring a sample of dev-20261215a's Arm A sites (2026-12-16)
+
+300 sites of the `rule` condition per served model, drawn with seed 20261023 (`random.Random(f'{seed}/{model}')`), rebuilt by the pipeline and scored again by the same pinned deployment. Rows: `retest_2026-12-16.csv`.
+
+| model | sites | same to the bit | median abs. change | 95th pct | max | sign changed | of those within 0.1 nat |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| asu-rc/glm-5-2 | 300 | 300 | 0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| asu-rc/glm-5-3-flash | 300 | 298 | 0.0000 | 0.0000 | 0.3717 | 0 | 0 |
+| asu-rc/hy4-flash | 300 | 297 | 0.0000 | 0.0000 | 0.0347 | 0 | 0 |
+| asu-rc/mimo-v2-6-flash | 300 | 300 | 0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| asu-rc/llama4-scout-17b | 300 | 300 | 0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| asu-rc/inkling2-small | 300 | 296 | 0.0000 | 0.0000 | 0.2548 | 0 | 0 |
+| asu-rc/inkling2-mini | 300 | 300 | 0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| asu-rc/qwen3-235b-a22b-instruct-2507 | 300 | 77 | 0.1138 | 0.7768 | 1.7993 | 18 | 6 |
+| asu-rc/qwen3-235b-a22b-thinking-2507 | 300 | 66 | 0.1246 | 0.4858 | 0.8943 | 12 | 4 |
+| asu-rc/qwen3-30b-a3b-instruct-2507 | 300 | 276 | 0.0000 | 0.0991 | 0.7500 | 1 | 0 |
+| asu-rc/qwen3-30b-a3b-thinking-2507 | 300 | 248 | 0.0000 | 0.1250 | 0.6250 | 2 | 1 |
+| asu-rc/qwen4-35b-a3b | 300 | 300 | 0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+== 3. figures and tables: Phase 3.3's instruct models and every served model of dev-20261023a dev-20261210a dev-20261215a
+4 figures, 14 tables -> phase4/results/paper_final
+  check: left out on request (--exclude): asu-rc/glm-5-3
+  check: every served model in the ladder scored Phase 3.3's ladder sites at every rung (400 sites over both grammars)
+  check: left out of the ladder only (--exclude-ladder): asu-rc/muse-spark-open (its deployment returned no log-probabilities for the first 1,024 tokens of any longer prompt, so the ladder's prompts (up to 32 worked examples) could not be scored)
+  check: both runs scored the same 1515 dom and 1515 blk sites, on 80 and 80 templates and the lexicons d25s3, d50s3, d75s1a, d75s2a, d75s3a
+  check: Phase 3.3: the per-lexicon mean rule effect equals the export in all 200 model x grammar x lexicon x control cells, and the reversion counts and rates in all 400 model x grammar x lexicon x role cells
+  check: Phase 4: the per-lexicon mean rule effect equals the export in all 620 model x grammar x lexicon x control cells, and the reversion counts and rates in all 1240 model x grammar x lexicon x role cells
+  check: figure 'scale': 11 family lines drawn (Qwen2.5-Coder 0.5B Instruct → Qwen2.5-Coder 1.5B Instruct → Qwen2.5-Coder 3B Instruct → Qwen2.5-Coder 7B Instruct → Qwen2.5-Coder 14B Instruct → Qwen2.5-Coder 32B Instruct; DeepSeek-Coder 1.3B Instruct → DeepSeek-Coder 33B Instruct; OLMo 3 7B Instruct → OLMo 3 32B Instruct; Qwen3.5 27B → Qwen3.5 122B-A10B → Qwen3.5 397B-A17B; Llama 4 Scout → Llama 4 Maverick; GLM-5.3-Flash → GLM-5.2; MiMo-V2.6-Flash → MiMo-V2.6-Pro; Hy4-Flash → Hy4; Qwen3 30B-A3B Instruct → Qwen3 235B-A22B Instruct; Qwen3 30B-A3B Thinking → Qwen3 235B-A22B Thinking; Inkling 2 Mini → Inkling 2 Small)
+  check: Kaplan-Meier medians recomputed EXACTLY from the site rows equal each run's median in all 80 model x grammar groups (as exported, or as corrected by D14 for heldout-20261007a, dev-20261023a)
+  check: Arm B site, reach, reversion, correct-program and parse-failure counts equal each run's hurdle table for all 82 model x grammar groups
+  check: every one of the 9300 re-scored sites' 'run' margins is the run's exported margin
+  check: pairs: 14 drawn from one lab or one set of weights; 3 of 28 pair x grammar changes have an interval that excludes zero
+  check: LaTeX tables written: tabF1_reversion, tabF2_rule_effect, tabF3_adaptation, tab3_adaptation, tabF4_generation, tabG1_served_checks, tab5_pairs, tabE1_all_models, tab1_models, tab2_h4 (none names the inference service)
+== 4. the paper's numbers (preamble/numbers.tex)
+51 commands -> /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/papers/acl2027/preamble/numbers.tex
+  \NumCheckpoints                 21
+  \NumPairs                       10
+  \NumSitesPerGrammar             1{,}515
+  \RevWithTableRange              0.400--0.558
+  \RevWithTablePctRange           40--56\%
+  \RevWithoutTablePctRange        46--66\%
+  \TableLowersRev                 41 of 42
+  \RuleEffectRange                +0.16 to +0.60
+  \RuleEffectLexiconsPositive     263 of 420
+  \HfourAurocRange                0.76--0.96
+  \HfourGroupsMet                 20 of 20
+  \HfourDeltaIdentityRange        +0.26--+0.46
+  \HfourDeltaLengthRange          +0.14--+0.49
+  \HfourBeatsRoleLevel            20 of 20
+  \HfourBeatsRoleLevelCI          16 of 20
+  \OwnMinusConsensusRange         +0.12 to +0.35
+  \OwnMinusConsensusMedian        +0.21
+  \OwnMinusConsensusPositive      20 of 20
+  \ConsensusShareMedian           46\%
+  \ScaleSlopeRevBlk               -0.013 [-0.044, +0.017]
+  \ScaleSlopeAurocBlk             -0.037 [-0.066, -0.009]
+  \ScaleSlopeRevDom               -0.014 [-0.044, +0.017]
+  \ScaleSlopeAurocDom             -0.081 [-0.111, -0.050]
+  \KmMedianRangeDom               1.4--4.5
+  \KmMedianRangeBlk               3.2--11.6
+  \KmCensoredPct                  18\%
+  \KmMediansMovedByDfourteen      14 of 42
+  \FirstSwitchMedianDom           1.65
+  \LastingSwitchMedianDom         4
+  \FirstSwitchMedianBlk           2.97
+  \LastingSwitchMedianBlk         16
+  \FirstSwitchMedianPooled        2.06
+  \LastingSwitchMedianPooled      8
+  \RelapsePct                     31\%
+  \GenReachPct                    13.5\%
+  \GenRevertGivenReachPct         19.8\%
+  \CompleteRespellBeforePct       47.7\%
+  \CompleteRespellAfterPct        15.5\%
+  \CompleteRespellSilentAfter     0
+  \HfiveRegisteredDom             -0.77 [-1.96, +0.40]
+  \HfiveRegisteredBlk             -0.04 [-1.19, +1.12]
+  \HfiveCorrectedDom              \todo{D15 re-run pending}
+  \HfiveCorrectedBlk              \todo{D15 re-run pending}
+  \NumServed                      31
+  \ServedSizeRange                7B--1T
+  \NumServedFamilies              19
+  \ServedRevWithTablePctRange     40--52\%
+  \ServedRuleEffectRange          +0.17 to +1.35
+  \ServedRuleEffectPositive       59 of 62
+  \ServedKmMedianRangeDom         1.1--8.0
+  \ServedKmMedianRangeBlk         1.9--15.3
+== 5. the figures and tables into the paper
+== 6. anonymity of everything copied into the paper
+done. Results: phase4/results/paper_final (start with phase4/results/paper_final/README.md and CAPTIONS.md). Paper: commit and push papers/acl2027.
+[2026-12-16T10:31:20-07:00] finalize exit=0

@@ -231,7 +231,7 @@ result. Most of it is layout. About 100 lines carry statistics, and those are wo
 formatting.
 
 **The exploratory companion.** [`scripts/exploratory_checks.py`](../../../phase3_2/sol/scripts/exploratory_checks.py)
-(346 lines) makes the three post hoc checks in [09 §3](09_conclusions_claim_strength_and_venues.md).
+(346 lines) makes the three post hoc checks in [09 §3](../../phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md).
 Two parts are worth reading:
 
 - the cross-family block, [134–210](../../../phase3_2/sol/scripts/exploratory_checks.py#L134). Its invariant: the

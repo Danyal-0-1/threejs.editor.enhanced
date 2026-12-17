@@ -38,6 +38,18 @@ serves that can serve both arms (list and probe of 2026-12-10). MAX_SIZE_B is ra
 to 1000B, total parameters, for the two largest (mistral-large-4 and mimo-v2-6-pro, about 1T
 each). The same cost applies: none of them can be a held-out model later.
 
+----------------------------------------------------------------------------
+PHASE 4'S THIRD DEVELOPMENT MODELS (2026-12-15)
+----------------------------------------------------------------------------
+Twelve served models join DEV_MODELS for Phase 4's third development run, dev-20261215a
+(exploratory, like the first two), on the same cells. They were chosen to add comparisons rather
+than rows (list and probe of 2026-12-15): a smaller model of a lab already scored (Hy4-Flash,
+MiMo-V2.6-Flash, Llama 4 Scout, GLM-5.3-Flash beside GLM-5.2, which answered that day where
+GLM-5.3 did not); both sizes of a lab new to the run (Inkling 2 Mini and Small; Qwen3 30B-A3B
+and 235B-A22B); the instruct and thinking members of the same Qwen3 weights; and the newest Qwen
+(Qwen4 35B-A3B). The size ceiling stays at 1000B. The same cost applies: none of them can be a
+held-out model later.
+
 Phase 3.3's own split (with deviations D1, D2 and D10) is kept as a record in
 tests/phase3_3_design.py, which the tests use to check this machinery against known facts.
 """
@@ -101,6 +113,19 @@ DEV_MODELS = frozenset({                              # the 21 models Phase 3.3 
     "asu-rc/inkling-small",
     "asu-rc/devstral2-123b",
     "asu-rc/gpt-oss-120b",
+}) | frozenset({                                      # Phase 4's third development models (2026-12-15)
+    "asu-rc/glm-5-2",
+    "asu-rc/glm-5-3-flash",
+    "asu-rc/hy4-flash",
+    "asu-rc/mimo-v2-6-flash",
+    "asu-rc/llama4-scout-17b",
+    "asu-rc/inkling2-mini",
+    "asu-rc/inkling2-small",
+    "asu-rc/qwen3-30b-a3b-instruct-2507",
+    "asu-rc/qwen3-30b-a3b-thinking-2507",
+    "asu-rc/qwen3-235b-a22b-instruct-2507",
+    "asu-rc/qwen3-235b-a22b-thinking-2507",
+    "asu-rc/qwen4-35b-a3b",
 })
 
 CONTAMINATED_FAMILIES: dict[str, str] = {}             # nothing is claimed held-out, so nothing is contaminated

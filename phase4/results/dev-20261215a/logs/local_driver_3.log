@@ -1,0 +1,22 @@
+  [WARN] scheduler              not inside Slurm (local run)
+  [WARN] gpu                    no GPU needed: every model of this task is served by the ASU RC LLM API
+  [PASS] results_space          539.6 GiB free at /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261215a (need 2.0)
+  [PASS] hf_cache_space         539.6 GiB free at / (need 5.0)
+  [PASS] output_writable        /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261215a
+  [PASS] model:asu-rc/glm-5-2   served glm-5-2-mxfp4@vllm-0.24.0-tp8-ep-47925532 pinned glm-5-2-mxfp4@vllm-0.24.0-tp8-ep-47925532
+  [PASS] model:asu-rc/glm-5-3-flash served glm-5-3-flash@vllm-0.26.0-tp8-ep-bace338f pinned glm-5-3-flash@vllm-0.26.0-tp8-ep-bace338f
+  [PASS] model:asu-rc/hy4-flash served hy4-flash@vllm-0.28.1rc1.dev944+gced6857af-tp8-7a1ab75e pinned hy4-flash@vllm-0.28.1rc1.dev944+gced6857af-tp8-7a1ab75e
+  [PASS] model:asu-rc/mimo-v2-6-flash served mimo-v2-6-flash@vllm-0.28.1rc1.dev944+gced6857af-tp8-67558d72 pinned mimo-v2-6-flash@vllm-0.28.1rc1.dev944+gced6857af-tp8-67558d72
+  [PASS] model:asu-rc/llama4-scout-17b served llama4-scout-17b@vllm-0.26.0-tp4-8564d540 pinned llama4-scout-17b@vllm-0.26.0-tp4-8564d540
+  [PASS] model:asu-rc/inkling2-small served inkling2-small@vllm-0.28.1rc1.dev944+gced6857af-tp8-ccd2e708 pinned inkling2-small@vllm-0.28.1rc1.dev944+gced6857af-tp8-ccd2e708
+  [PASS] model:asu-rc/inkling2-mini served inkling2-mini@vllm-0.28.1rc1.dev944+gced6857af-tp4-c06802ab pinned inkling2-mini@vllm-0.28.1rc1.dev944+gced6857af-tp4-c06802ab
+  [PASS] model:asu-rc/qwen3-235b-a22b-instruct-2507 served qwen3-235b-a22b-instruct-2507@vllm-0.26.0-tp4-c6bead50 pinned qwen3-235b-a22b-instruct-2507@vllm-0.26.0-tp4-c6bead50
+  [PASS] model:asu-rc/qwen3-235b-a22b-thinking-2507 served qwen3-235b-a22b-thinking-2507@vllm-0.26.0-tp4-f917f154 pinned qwen3-235b-a22b-thinking-2507@vllm-0.26.0-tp4-f917f154
+  [PASS] model:asu-rc/qwen3-30b-a3b-instruct-2507 served qwen3-30b-a3b-instruct-2507@vllm-0.26.0-f562c4cb pinned qwen3-30b-a3b-instruct-2507@vllm-0.26.0-f562c4cb
+  [PASS] model:asu-rc/qwen3-30b-a3b-thinking-2507 served qwen3-30b-a3b-thinking-2507@vllm-0.26.0-a6798255 pinned qwen3-30b-a3b-thinking-2507@vllm-0.26.0-a6798255
+  [PASS] model:asu-rc/qwen4-35b-a3b served qwen4-35b-a3b@vllm-0.28.1rc1.dev944+gced6857af-tp2-ep-662ad9d9 pinned qwen4-35b-a3b@vllm-0.28.1rc1.dev944+gced6857af-tp2-ep-662ad9d9
+  [WARN] materials              first job in this run; hashes recorded now
+  [PASS] split_permission       120 cells allowed for stage dev: ['DEVELOPMENT']
+preflight OK -> /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261215a/manifests/preflight_2026-12-15T155950+0000.json
+[2026-12-15T08:59:53-07:00] started 4 processes (models: 0,5,7,8; and fertility); logs: /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261215a/logs/local_*.log
+[2026-12-15T15:48:53-07:00] all processes finished; check the logs, then: /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/run/.venv/bin/python /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/code/tools/../run.py dev analyze --run dev-20261215a

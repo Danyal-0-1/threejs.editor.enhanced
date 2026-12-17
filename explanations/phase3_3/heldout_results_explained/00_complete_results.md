@@ -29,10 +29,10 @@
 | [03 code and pipeline](03_code_and_pipeline.md) | how the run was executed, stage by stage, with real dumps |
 | [04 retyping plan](04_retyping_plan.md) | which analysis code to retype to understand the results |
 | [05 mental image](05_mental_image.md) | the whole result as one picture |
-| [06 publishability and paper](06_publishability_and_paper.md) | what is publishable and how to structure the paper |
+| [06 publishability and paper](../../phase4/writing/phase3_3_06_publishability_and_paper.md) | what is publishable and how to structure the paper |
 | [07 knowledge check](07_knowledge_check.md) | questions, no answers |
 | [08 issues and superseded numbers](08_issues_and_superseded_numbers.md) | defects found, and numbers that changed |
-| [09 conclusions, claim strength and venues](09_conclusions_claim_strength_and_venues.md) | the best conclusion, how strong each claim is, three exploratory checks, where to submit |
+| [09 conclusions, claim strength and venues](../../phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md) | the best conclusion, how strong each claim is, three exploratory checks, where to submit |
 | [10 the human mirror](10_humans_and_the_brain.md) | the results as human behaviour, and the brain systems involved |
 
 The method is explained in [`../sol_experiment_explained/EXPERIMENT_IN_ONE_FILE.md`](../sol_experiment_explained/EXPERIMENT_IN_ONE_FILE.md).
@@ -481,7 +481,7 @@ reproduces each frozen number it corrects, and refuses otherwise. The full repor
 | 4 | **H5's per-symbol metric mixes** repaired and control sites | exact split: at the repaired sites, targeted beats random (`dom` +0.79, `blk` +2.21; intervals above 0). The control sites decide the sign | none. It is a hypothesis for a preregistered follow-up |
 | 5 | **Arm B extraction** kept a same-line "Request:" continuation | cut and re-evaluated with the frozen evaluator: 63 generations change; task accuracy 9.6% → 9.9%; reach unchanged | none (Arm B is descriptive) |
 
-Also done in Phase 4: H4 **per role**, an open item from [06 §10](06_publishability_and_paper.md).
+Also done in Phase 4: H4 **per role**, an open item from [06 §10](../../phase4/writing/phase3_3_06_publishability_and_paper.md).
 The AUROC within each role is 0.63–0.98, with the interval above 0.5 in all 60 groups, so the
 prediction does not depend on one role.
 

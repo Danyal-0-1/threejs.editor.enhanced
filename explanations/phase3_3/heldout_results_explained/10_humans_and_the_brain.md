@@ -130,7 +130,7 @@ Every result of the study is one moment of Alex's week.
   - sites that switch do so after a median of **about 2** examples, but a switch that lasts
     takes **about 8**;
   - **31%** of switched sites later fall back below zero, by a median of **−0.76 nats**
-    ([09 §3.3](09_conclusions_claim_strength_and_venues.md));
+    ([09 §3.3](../../phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md));
   - **18%** never switch within 32 examples.
 
 ```
@@ -166,7 +166,7 @@ Every result of the study is one moment of Alex's week.
   - **exploratory:** the pooled base models of *other* families predict only about **half
     as well** (a median 46% of the signal above chance). The rest is inherited from the
     model's own base
-    ([09 §3.1](09_conclusions_claim_strength_and_venues.md)).
+    ([09 §3.1](../../phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md)).
 - **The name for it:** *first-language transfer*. A learner's native language predicts many,
   not all, of their second-language errors (contrastive analysis: Lado, 1957). A Spanish
   speaker and a Japanese speaker make different English mistakes; some mistakes everyone
@@ -331,7 +331,7 @@ citations. A draft:
 **In a CogSci paper:** this document is the frame. The strongest version adds a small human
 study, with programmers given the same token table and the same collision sites, to measure
 reversions and response times side by side with the models
-([09 §5–6](09_conclusions_claim_strength_and_venues.md)).
+([09 §5–6](../../phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md)).
 
 ---
 

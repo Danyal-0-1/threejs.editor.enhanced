@@ -1,0 +1,138 @@
+{
+ "utc": "2026-12-15T15:59:50+00:00",
+ "run_id": "dev-20261215a",
+ "stage": "dev",
+ "task_models": [
+  "asu-rc/glm-5-2",
+  "asu-rc/glm-5-3-flash",
+  "asu-rc/hy4-flash",
+  "asu-rc/mimo-v2-6-flash",
+  "asu-rc/llama4-scout-17b",
+  "asu-rc/inkling2-small",
+  "asu-rc/inkling2-mini",
+  "asu-rc/qwen3-235b-a22b-instruct-2507",
+  "asu-rc/qwen3-235b-a22b-thinking-2507",
+  "asu-rc/qwen3-30b-a3b-instruct-2507",
+  "asu-rc/qwen3-30b-a3b-thinking-2507",
+  "asu-rc/qwen4-35b-a3b"
+ ],
+ "checks": [
+  {
+   "check": "scheduler",
+   "result": "WARN",
+   "detail": "not inside Slurm (local run)"
+  },
+  {
+   "check": "gpu",
+   "result": "WARN",
+   "detail": "no GPU needed: every model of this task is served by the ASU RC LLM API"
+  },
+  {
+   "check": "results_space",
+   "result": "PASS",
+   "detail": "539.6 GiB free at /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261215a (need 2.0)"
+  },
+  {
+   "check": "hf_cache_space",
+   "result": "PASS",
+   "detail": "539.6 GiB free at / (need 5.0)"
+  },
+  {
+   "check": "output_writable",
+   "result": "PASS",
+   "detail": "/home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261215a"
+  },
+  {
+   "check": "model:asu-rc/glm-5-2",
+   "result": "PASS",
+   "detail": "served glm-5-2-mxfp4@vllm-0.24.0-tp8-ep-47925532 pinned glm-5-2-mxfp4@vllm-0.24.0-tp8-ep-47925532"
+  },
+  {
+   "check": "model:asu-rc/glm-5-3-flash",
+   "result": "PASS",
+   "detail": "served glm-5-3-flash@vllm-0.26.0-tp8-ep-bace338f pinned glm-5-3-flash@vllm-0.26.0-tp8-ep-bace338f"
+  },
+  {
+   "check": "model:asu-rc/hy4-flash",
+   "result": "PASS",
+   "detail": "served hy4-flash@vllm-0.28.1rc1.dev944+gced6857af-tp8-7a1ab75e pinned hy4-flash@vllm-0.28.1rc1.dev944+gced6857af-tp8-7a1ab75e"
+  },
+  {
+   "check": "model:asu-rc/mimo-v2-6-flash",
+   "result": "PASS",
+   "detail": "served mimo-v2-6-flash@vllm-0.28.1rc1.dev944+gced6857af-tp8-67558d72 pinned mimo-v2-6-flash@vllm-0.28.1rc1.dev944+gced6857af-tp8-67558d72"
+  },
+  {
+   "check": "model:asu-rc/llama4-scout-17b",
+   "result": "PASS",
+   "detail": "served llama4-scout-17b@vllm-0.26.0-tp4-8564d540 pinned llama4-scout-17b@vllm-0.26.0-tp4-8564d540"
+  },
+  {
+   "check": "model:asu-rc/inkling2-small",
+   "result": "PASS",
+   "detail": "served inkling2-small@vllm-0.28.1rc1.dev944+gced6857af-tp8-ccd2e708 pinned inkling2-small@vllm-0.28.1rc1.dev944+gced6857af-tp8-ccd2e708"
+  },
+  {
+   "check": "model:asu-rc/inkling2-mini",
+   "result": "PASS",
+   "detail": "served inkling2-mini@vllm-0.28.1rc1.dev944+gced6857af-tp4-c06802ab pinned inkling2-mini@vllm-0.28.1rc1.dev944+gced6857af-tp4-c06802ab"
+  },
+  {
+   "check": "model:asu-rc/qwen3-235b-a22b-instruct-2507",
+   "result": "PASS",
+   "detail": "served qwen3-235b-a22b-instruct-2507@vllm-0.26.0-tp4-c6bead50 pinned qwen3-235b-a22b-instruct-2507@vllm-0.26.0-tp4-c6bead50"
+  },
+  {
+   "check": "model:asu-rc/qwen3-235b-a22b-thinking-2507",
+   "result": "PASS",
+   "detail": "served qwen3-235b-a22b-thinking-2507@vllm-0.26.0-tp4-f917f154 pinned qwen3-235b-a22b-thinking-2507@vllm-0.26.0-tp4-f917f154"
+  },
+  {
+   "check": "model:asu-rc/qwen3-30b-a3b-instruct-2507",
+   "result": "PASS",
+   "detail": "served qwen3-30b-a3b-instruct-2507@vllm-0.26.0-f562c4cb pinned qwen3-30b-a3b-instruct-2507@vllm-0.26.0-f562c4cb"
+  },
+  {
+   "check": "model:asu-rc/qwen3-30b-a3b-thinking-2507",
+   "result": "PASS",
+   "detail": "served qwen3-30b-a3b-thinking-2507@vllm-0.26.0-a6798255 pinned qwen3-30b-a3b-thinking-2507@vllm-0.26.0-a6798255"
+  },
+  {
+   "check": "model:asu-rc/qwen4-35b-a3b",
+   "result": "PASS",
+   "detail": "served qwen4-35b-a3b@vllm-0.28.1rc1.dev944+gced6857af-tp2-ep-662ad9d9 pinned qwen4-35b-a3b@vllm-0.28.1rc1.dev944+gced6857af-tp2-ep-662ad9d9"
+  },
+  {
+   "check": "materials",
+   "result": "WARN",
+   "detail": "first job in this run; hashes recorded now"
+  },
+  {
+   "check": "split_permission",
+   "result": "PASS",
+   "detail": "120 cells allowed for stage dev: ['DEVELOPMENT']"
+  }
+ ],
+ "versions": {
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "transformers": "5.16.1",
+  "huggingface_hub": "1.29.0",
+  "tokenizers": "0.23.1",
+  "lark": "1.3.1",
+  "numpy": "2.5.2",
+  "matplotlib": "3.11.2",
+  "safetensors": "0.8.0",
+  "accelerate": "MISSING"
+ },
+ "gpu": {
+  "nvidia_smi": "NVIDIA GeForce RTX 3080 Ti Laptop GPU, 595.112.07, 16384 MiB, 15128 MiB",
+  "torch": "2.14.0+cu130",
+  "cuda_runtime": "13.0",
+  "cuda_available": true,
+  "device_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+  "device_mem_gb": 15.6,
+  "bf16_supported": true
+ },
+ "ok": true
+}

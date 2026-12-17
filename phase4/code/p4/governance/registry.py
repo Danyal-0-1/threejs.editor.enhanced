@@ -134,6 +134,15 @@ _API_SPECS: list[ModelSpec] = [
     _api("mistral-large-4", "mistral-large", 1000.0, "xlarge", "mxfp4", 52.0),
     _api("mimo-v2-6-pro", "mimo-v2", 1000.0, "xlarge", "mxfp4", 42.0),
     _api("hy4", "hy4", 770.0, "xlarge", "mxfp4", 49.0),
+    # Added 2026-12-15, from that day's list and probe (configs/voyager/*_2026-12-15.*), for the
+    # third development run (size pairs within a lab): glm-5-2 (it answered that day; glm-5-3 did
+    # not), hy4-flash, and three models new to the API (Inkling 2 Mini and Small, Qwen4 35B-A3B).
+    # Inkling 2 is a new generation, so it is its own family, apart from inkling-small's.
+    _api("glm-5-2", "glm-5", 740.0, "xlarge", "mxfp4"),
+    _api("hy4-flash", "hy4", 220.0, "xlarge", "fp8", 12.0),
+    _api("inkling2-mini", "inkling-2", 26.0, "large", "bf16", 3.4),
+    _api("inkling2-small", "inkling-2", 594.0, "xlarge", "nvfp4", 17.0),
+    _api("qwen4-35b-a3b", "qwen4", 35.0, "large", "bf16", 3.0),
 ]
 
 REGISTRY: dict[str, ModelSpec] = {m.id: m for m in _SPECS + _API_SPECS}

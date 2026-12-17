@@ -2,7 +2,7 @@
 
 > **What and why.** The held-out analysis of Phase 3.3 left five known problems
 > ([`heldout_results_explained/08`](../../phase3_3/heldout_results_explained/08_issues_and_superseded_numbers.md)
-> §1) and one open analysis item ([06 §10](../../phase3_3/heldout_results_explained/06_publishability_and_paper.md)).
+> §1) and one open analysis item ([06 §10](../writing/phase3_3_06_publishability_and_paper.md)).
 > All of them were fixed before any new Phase 4 work began.
 >
 > **The rules every fix followed:**

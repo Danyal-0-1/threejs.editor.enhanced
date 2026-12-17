@@ -57,8 +57,8 @@
 | random arms of H5 (00 §9) | "3 random seeds' worth of random choices" | **5 seeds** of 3 random roles each | a wording error in 00 (the run config has seeds 1–5) |
 | figures for the paper | `plots/` (frozen diagnostics: up to 42 overlapping series, a stamp on each, two figures tens of thousands of pixels tall) | `analysis_addenda/paper_figures/`: 10 figures, 16 tables, draft captions | `plots/` stays as registered output; the new figures restate the frozen numbers and are checked against them |
 | "examples to switch" wording | "the median site switches after about two examples" (06, abstract draft) | "**among sites that switch**, about two; a lasting switch, about eight" | 2.06 and 8 are medians among crossers and holders; the KM medians are the endpoint |
-| role-ordering wording | "the role ordering matches the margins" (06, objections) | "matches the margins **at the same number of worked examples** (4); at 0 examples the roles are about equal" | exploratory check, [09 §3.2](09_conclusions_claim_strength_and_venues.md) |
-| "wobble" wording | "~97% of curves wobble" (06, 05) | "**31% of switched sites fall back later, by a median of −0.76 nats**; 59% of curves drop by > 1 nat at some step" | the frozen `nonmonotone` flag counts any decrease, however small ([09 §3.3](09_conclusions_claim_strength_and_venues.md)) |
+| role-ordering wording | "the role ordering matches the margins" (06, objections) | "matches the margins **at the same number of worked examples** (4); at 0 examples the roles are about equal" | exploratory check, [09 §3.2](../../phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md) |
+| "wobble" wording | "~97% of curves wobble" (06, 05) | "**31% of switched sites fall back later, by a median of −0.76 nats**; 59% of curves drop by > 1 nat at some step" | the frozen `nonmonotone` flag counts any decrease, however small ([09 §3.3](../../phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md)) |
 
 ---
 

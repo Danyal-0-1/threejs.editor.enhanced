@@ -1,0 +1,57 @@
+[2026-12-15T08:59:52-07:00] task 3: asu-rc/mimo-v2-6-flash
+[asu_api 09:03:46] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:03:53] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:05:33] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:05:57] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:06:33] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:07:37] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:12:18] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:12:18] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:14:23] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:14:40] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:19:53] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:20:09] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:22:20] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:22:21] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:28:19] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:28:45] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:29:22] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:30:55] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:30:55] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:37:08] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:37:37] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:42:58] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:43:16] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:43:59] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:45:00] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:45:22] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:45:32] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:50:37] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:50:48] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:52:48] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:53:18] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:53:20] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:59:20] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 09:59:48] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:02:04] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:02:10] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:07:54] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:08:11] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:10:17] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+[asu_api 10:10:21] /completions: no answer (RemoteDisconnected); retry 2/8 in 5 s
+arm_a: COMPLETE
+[2026-12-15T10:16:37-07:00] task 3: arm_a exit=0
+[asu_api 10:17:22] /completions: HTTP 500; retry 2/8 in 5 s
+[asu_api 10:17:22] /completions: HTTP 500; retry 2/8 in 5 s[asu_api 10:17:22] /completions: HTTP 500; retry 2/8 in 5 s
+
+[asu_api 10:17:22] /completions: HTTP 500; retry 2/8 in 5 s
+[asu_api 10:17:28] /completions: HTTP 502; retry 3/8 in 10 s
+[asu_api 10:17:38] /completions: no answer (RemoteDisconnected); retry 4/8 in 20 s
+[asu_api 10:17:58] /completions: HTTP 503; retry 5/8 in 40 s
+[asu_api 10:18:38] /completions: no answer (RemoteDisconnected); retry 6/8 in 80 s
+[asu_api 10:19:58] /completions: HTTP 503; retry 7/8 in 120 s
+[asu_api 10:21:58] /completions: no answer (RemoteDisconnected); retry 8/8 in 120 s
+primary: PARTIAL
+[2026-12-15T10:55:30-07:00] task 3: primary exit=3
+armb: COMPLETE
+[2026-12-15T11:39:48-07:00] task 3: armb exit=0

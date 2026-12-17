@@ -1,0 +1,15 @@
+[2026-12-15T16:56:13-07:00] fertility_api.py --run dev-20261215a (all 12 models)
+asu-rc/llama4-scout-17b: 895 texts counted (api-e9d6b9ee35456536)
+asu-rc/qwen3-30b-a3b-thinking-2507: 895 texts counted (api-40c4f55acb581b43)
+asu-rc/qwen3-30b-a3b-instruct-2507: 895 texts counted (api-40c4f55acb581b43)
+asu-rc/inkling2-mini: 895 texts counted (api-960fdf0a8f48ce8c)
+asu-rc/qwen3-235b-a22b-thinking-2507: 895 texts counted (api-40c4f55acb581b43)
+asu-rc/qwen4-35b-a3b: 895 texts counted (api-2bef010c1e74ec28)
+asu-rc/qwen3-235b-a22b-instruct-2507: 895 texts counted (api-40c4f55acb581b43)
+asu-rc/mimo-v2-6-flash: 895 texts counted (api-40c4f55acb581b43)
+asu-rc/glm-5-2: 895 texts counted (api-8e8cc3968b99e84a)
+asu-rc/glm-5-3-flash: 895 texts counted (api-8e8cc3968b99e84a)
+asu-rc/inkling2-small: 895 texts counted (api-960fdf0a8f48ce8c)
+asu-rc/hy4-flash: 895 texts counted (api-62db8e108d8fcc59)
+fertility: 72 rows across 6 tokenizer(s) -> /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/phase4/results/dev-20261215a/manifests/fertility.json
+[2026-12-15T17:05:19-07:00] fertility exit=0

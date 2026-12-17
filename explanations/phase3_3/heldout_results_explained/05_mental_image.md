@@ -63,7 +63,7 @@ Before each corner, let the driver watch 0, 1, 2, 4, 8, 16 or 32 practice runs.
   takes 3–12.
 - **The learning curves wobble, and not a little.** 6 in 10 curves drop by more than an odds
   factor of 2.7 at some step. **1 in 3 corners that switched slips back later**, by a median
-  of −0.76 nats ([09 §3.3](09_conclusions_claim_strength_and_venues.md)).
+  of −0.76 nats ([09 §3.3](../../phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md)).
 
 ---
 
@@ -78,7 +78,7 @@ Every instruction-tuned driver has a twin: the base model it was trained from.
   predicts worse than the twin's warning about *this* corner.
 - **It is about *this* driver's history** *(exploratory)*. A twin from another family warns
   too, but only about half as well (a median 46% of the signal). Some corners trip up
-  everyone; the rest are this driver's own ([09 §3.1](09_conclusions_claim_strength_and_venues.md)).
+  everyone; the rest are this driver's own ([09 §3.1](../../phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md)).
 
 ```
    twin's hesitation:  low ───────────────────────────────► high

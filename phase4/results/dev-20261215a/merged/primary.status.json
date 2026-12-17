@@ -1,0 +1,12 @@
+{
+ "corrupt": [],
+ "done": 480,
+ "duplicates_dropped": 0,
+ "experiment": "primary",
+ "failed": [],
+ "missing": [],
+ "n_expected_cells": 480,
+ "n_rows": 48000,
+ "sha256": "baeaa751acdb0dbb15d9ed791d207bbc0e6acbafe80e291ee610c6fd47b1e12f",
+ "status": "COMPLETE"
+}

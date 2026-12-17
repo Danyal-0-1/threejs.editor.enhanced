@@ -13,7 +13,7 @@ Only then does it take on new questions.
 | **0b. Give the Phase 4 pipeline its own settings** | **done, 2026-10-22** | `code/` uses its own experiment folder and `P4_*` names, its own preregistration and split, and the `p4/1` label (see [`code/README.md`](code/README.md)) |
 | 1. Plan and preregister Phase 4 | **in progress** | [`PREREGISTRATION.md`](PREREGISTRATION.md) is a draft. The freeze refuses until it is registered |
 | 2. Add the ASU RC API models | **done, 2026-10-22** | 52 listed, 42 probed; 36 serve Arm A and Arm B by Phase 3.3's protocol and are in the registry, with a scorer. Their role is decided in the preregistration: [`code/VOYAGER.md`](code/VOYAGER.md) |
-| 3. First development run with nine of them | **done, 2026-10-23** (exploratory) | `dev-20261023a`: on exactly Phase 3.3's held-out cells; results and figures in [`results/`](results/README.md), explained in [`explanations/phase4/api_models_results_explained/`](../explanations/phase4/api_models_results_explained/00_complete_results.md) |
+| 3. First development run with nine of them | **done, 2026-10-23** (exploratory) | `dev-20261023a`: on exactly Phase 3.3's held-out cells; results and figures in [`results/`](results/README.md), explained in [`explanations/phase4/research_in_depth/`](../explanations/phase4/research_in_depth/experiment_results.md) (merged there on 2026-12-17; the run's own explanations: [`archive/phase4_api_models_results_explained/`](../archive/phase4_api_models_results_explained/00_complete_results.md)) |
 
 ---
 
@@ -78,6 +78,6 @@ Each needs new model runs on Sol, so each needs its own preregistration first, a
 | 6 | **Mechanism** | Does attention to the token table predict the margin shift? | 09 §5 #6 |
 
 **Before any of these:** write up Phase 3.3. The paper plan is in
-[`06`](../explanations/phase3_3/heldout_results_explained/06_publishability_and_paper.md) and
-[`09`](../explanations/phase3_3/heldout_results_explained/09_conclusions_claim_strength_and_venues.md).
+[`06`](../explanations/phase4/writing/phase3_3_06_publishability_and_paper.md) and
+[`09`](../explanations/phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md).
 The main target is ACL 2027, through the January 2027 ARR cycle.

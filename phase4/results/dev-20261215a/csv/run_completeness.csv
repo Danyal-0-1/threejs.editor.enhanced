@@ -1,0 +1,5 @@
+record_type,status,corrupt,done,duplicates_dropped,experiment,failed,merged_sha256,missing,n_expected_cells
+experiment,COMPLETE,0,1944,0,arm_a,0,07fa0c1bcea334292fa6b04c6d99b8187013e5b10a8c66ff39a13d04acc43662,0,1944
+experiment,COMPLETE,0,480,0,primary,0,baeaa751acdb0dbb15d9ed791d207bbc0e6acbafe80e291ee610c6fd47b1e12f,0,480
+experiment,COMPLETE,0,240,0,armb,0,5ed2a5fb9cea54c620952356776f43b0ab4da4ebe8ccdce665170d8b21acf4f3,0,240
+experiment,NOT RUN,,,,h5,,,,

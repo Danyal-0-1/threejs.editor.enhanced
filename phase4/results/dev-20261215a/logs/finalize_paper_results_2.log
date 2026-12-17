@@ -1,0 +1,243 @@
+[2026-12-16T10:35:36-07:00] finalize_paper_results.sh again (SKIP_EXPORT=1 SKIP_RETEST=1): the LaTeX tables refitted to ACL's 11-pt sizes
+== 0. fertility of dev-20261215a (the served tokenizers; skipped during the run)
+== 1. merge and export dev-20261215a
+   skipped (SKIP_EXPORT=1): the export of 2026-12-16 08:58:15 is used
+merge arm_a    COMPLETE  rows=109080 done=1944/1944 missing=0 failed=0 corrupt=0 dup_dropped=0
+merge primary  COMPLETE  rows= 48000 done=480/480 missing=0 failed=0 corrupt=0 dup_dropped=0
+merge armb     COMPLETE  rows=  9360 done=240/240 missing=0 failed=0 corrupt=0 dup_dropped=0
+VALID: every expected cell is done and verified
+== 2. re-score a sample of every served model of dev-20261215a (the same pinned deployments)
+   skipped (SKIP_RETEST=1)
+== 3. figures and tables: Phase 3.3's instruct models and every served model of dev-20261023a dev-20261210a dev-20261215a
+4 figures, 14 tables -> phase4/results/paper_final
+  check: left out on request (--exclude): asu-rc/glm-5-3
+  check: every served model in the ladder scored Phase 3.3's ladder sites at every rung (400 sites over both grammars)
+  check: left out of the ladder only (--exclude-ladder): asu-rc/muse-spark-open (its deployment returned no log-probabilities for the first 1,024 tokens of any longer prompt, so the ladder's prompts (up to 32 worked examples) could not be scored)
+  check: both runs scored the same 1515 dom and 1515 blk sites, on 80 and 80 templates and the lexicons d25s3, d50s3, d75s1a, d75s2a, d75s3a
+  check: Phase 3.3: the per-lexicon mean rule effect equals the export in all 200 model x grammar x lexicon x control cells, and the reversion counts and rates in all 400 model x grammar x lexicon x role cells
+  check: Phase 4: the per-lexicon mean rule effect equals the export in all 620 model x grammar x lexicon x control cells, and the reversion counts and rates in all 1240 model x grammar x lexicon x role cells
+  check: figure 'scale': 11 family lines drawn (Qwen2.5-Coder 0.5B Instruct → Qwen2.5-Coder 1.5B Instruct → Qwen2.5-Coder 3B Instruct → Qwen2.5-Coder 7B Instruct → Qwen2.5-Coder 14B Instruct → Qwen2.5-Coder 32B Instruct; DeepSeek-Coder 1.3B Instruct → DeepSeek-Coder 33B Instruct; OLMo 3 7B Instruct → OLMo 3 32B Instruct; Qwen3.5 27B → Qwen3.5 122B-A10B → Qwen3.5 397B-A17B; Llama 4 Scout → Llama 4 Maverick; GLM-5.3-Flash → GLM-5.2; MiMo-V2.6-Flash → MiMo-V2.6-Pro; Hy4-Flash → Hy4; Qwen3 30B-A3B Instruct → Qwen3 235B-A22B Instruct; Qwen3 30B-A3B Thinking → Qwen3 235B-A22B Thinking; Inkling 2 Mini → Inkling 2 Small)
+  check: Kaplan-Meier medians recomputed EXACTLY from the site rows equal each run's median in all 80 model x grammar groups (as exported, or as corrected by D14 for heldout-20261007a, dev-20261023a)
+  check: Arm B site, reach, reversion, correct-program and parse-failure counts equal each run's hurdle table for all 82 model x grammar groups
+  check: every one of the 9300 re-scored sites' 'run' margins is the run's exported margin
+  check: pairs: 14 drawn from one lab or one set of weights; 3 of 28 pair x grammar changes have an interval that excludes zero
+  check: LaTeX tables written: tabF1_reversion, tabF2_rule_effect, tabF3_adaptation, tab3_adaptation, tabF4_generation, tabG1_served_checks, tab5_pairs, tabE1_all_models, tab1_models, tab2_h4 (none names the inference service)
+== 4. the paper's numbers (preamble/numbers.tex)
+51 commands -> /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/papers/acl2027/preamble/numbers.tex
+  \NumCheckpoints                 21
+  \NumPairs                       10
+  \NumSitesPerGrammar             1{,}515
+  \RevWithTableRange              0.400--0.558
+  \RevWithTablePctRange           40--56\%
+  \RevWithoutTablePctRange        46--66\%
+  \TableLowersRev                 41 of 42
+  \RuleEffectRange                +0.16 to +0.60
+  \RuleEffectLexiconsPositive     263 of 420
+  \HfourAurocRange                0.76--0.96
+  \HfourGroupsMet                 20 of 20
+  \HfourDeltaIdentityRange        +0.26--+0.46
+  \HfourDeltaLengthRange          +0.14--+0.49
+  \HfourBeatsRoleLevel            20 of 20
+  \HfourBeatsRoleLevelCI          16 of 20
+  \OwnMinusConsensusRange         +0.12 to +0.35
+  \OwnMinusConsensusMedian        +0.21
+  \OwnMinusConsensusPositive      20 of 20
+  \ConsensusShareMedian           46\%
+  \ScaleSlopeRevBlk               -0.013 [-0.044, +0.017]
+  \ScaleSlopeAurocBlk             -0.037 [-0.066, -0.009]
+  \ScaleSlopeRevDom               -0.014 [-0.044, +0.017]
+  \ScaleSlopeAurocDom             -0.081 [-0.111, -0.050]
+  \KmMedianRangeDom               1.4--4.5
+  \KmMedianRangeBlk               3.2--11.6
+  \KmCensoredPct                  18\%
+  \KmMediansMovedByDfourteen      14 of 42
+  \FirstSwitchMedianDom           1.65
+  \LastingSwitchMedianDom         4
+  \FirstSwitchMedianBlk           2.97
+  \LastingSwitchMedianBlk         16
+  \FirstSwitchMedianPooled        2.06
+  \LastingSwitchMedianPooled      8
+  \RelapsePct                     31\%
+  \GenReachPct                    13.5\%
+  \GenRevertGivenReachPct         19.8\%
+  \CompleteRespellBeforePct       47.7\%
+  \CompleteRespellAfterPct        15.5\%
+  \CompleteRespellSilentAfter     0
+  \HfiveRegisteredDom             -0.77 [-1.96, +0.40]
+  \HfiveRegisteredBlk             -0.04 [-1.19, +1.12]
+  \HfiveCorrectedDom              \todo{D15 re-run pending}
+  \HfiveCorrectedBlk              \todo{D15 re-run pending}
+  \NumServed                      31
+  \ServedSizeRange                7B--1T
+  \NumServedFamilies              19
+  \ServedRevWithTablePctRange     40--52\%
+  \ServedRuleEffectRange          +0.17 to +1.35
+  \ServedRuleEffectPositive       59 of 62
+  \ServedKmMedianRangeDom         1.1--8.0
+  \ServedKmMedianRangeBlk         1.9--15.3
+== 5. the figures and tables into the paper
+== 6. anonymity of everything copied into the paper
+done. Results: phase4/results/paper_final (start with phase4/results/paper_final/README.md and CAPTIONS.md). Paper: commit and push papers/acl2027.
+exit=0
+[2026-12-16T10:38:33-07:00] again: Table F2 at tabcolsep 2.5pt
+== 0. fertility of dev-20261215a (the served tokenizers; skipped during the run)
+== 1. merge and export dev-20261215a
+   skipped (SKIP_EXPORT=1): the export of 2026-12-16 08:58:15 is used
+merge arm_a    COMPLETE  rows=109080 done=1944/1944 missing=0 failed=0 corrupt=0 dup_dropped=0
+merge primary  COMPLETE  rows= 48000 done=480/480 missing=0 failed=0 corrupt=0 dup_dropped=0
+merge armb     COMPLETE  rows=  9360 done=240/240 missing=0 failed=0 corrupt=0 dup_dropped=0
+VALID: every expected cell is done and verified
+== 2. re-score a sample of every served model of dev-20261215a (the same pinned deployments)
+   skipped (SKIP_RETEST=1)
+== 3. figures and tables: Phase 3.3's instruct models and every served model of dev-20261023a dev-20261210a dev-20261215a
+4 figures, 14 tables -> phase4/results/paper_final
+  check: left out on request (--exclude): asu-rc/glm-5-3
+  check: every served model in the ladder scored Phase 3.3's ladder sites at every rung (400 sites over both grammars)
+  check: left out of the ladder only (--exclude-ladder): asu-rc/muse-spark-open (its deployment returned no log-probabilities for the first 1,024 tokens of any longer prompt, so the ladder's prompts (up to 32 worked examples) could not be scored)
+  check: both runs scored the same 1515 dom and 1515 blk sites, on 80 and 80 templates and the lexicons d25s3, d50s3, d75s1a, d75s2a, d75s3a
+  check: Phase 3.3: the per-lexicon mean rule effect equals the export in all 200 model x grammar x lexicon x control cells, and the reversion counts and rates in all 400 model x grammar x lexicon x role cells
+  check: Phase 4: the per-lexicon mean rule effect equals the export in all 620 model x grammar x lexicon x control cells, and the reversion counts and rates in all 1240 model x grammar x lexicon x role cells
+  check: figure 'scale': 11 family lines drawn (Qwen2.5-Coder 0.5B Instruct → Qwen2.5-Coder 1.5B Instruct → Qwen2.5-Coder 3B Instruct → Qwen2.5-Coder 7B Instruct → Qwen2.5-Coder 14B Instruct → Qwen2.5-Coder 32B Instruct; DeepSeek-Coder 1.3B Instruct → DeepSeek-Coder 33B Instruct; OLMo 3 7B Instruct → OLMo 3 32B Instruct; Qwen3.5 27B → Qwen3.5 122B-A10B → Qwen3.5 397B-A17B; Llama 4 Scout → Llama 4 Maverick; GLM-5.3-Flash → GLM-5.2; MiMo-V2.6-Flash → MiMo-V2.6-Pro; Hy4-Flash → Hy4; Qwen3 30B-A3B Instruct → Qwen3 235B-A22B Instruct; Qwen3 30B-A3B Thinking → Qwen3 235B-A22B Thinking; Inkling 2 Mini → Inkling 2 Small)
+  check: Kaplan-Meier medians recomputed EXACTLY from the site rows equal each run's median in all 80 model x grammar groups (as exported, or as corrected by D14 for heldout-20261007a, dev-20261023a)
+  check: Arm B site, reach, reversion, correct-program and parse-failure counts equal each run's hurdle table for all 82 model x grammar groups
+  check: every one of the 9300 re-scored sites' 'run' margins is the run's exported margin
+  check: pairs: 14 drawn from one lab or one set of weights; 3 of 28 pair x grammar changes have an interval that excludes zero
+  check: LaTeX tables written: tabF1_reversion, tabF2_rule_effect, tabF3_adaptation, tab3_adaptation, tabF4_generation, tabG1_served_checks, tab5_pairs, tabE1_all_models, tab1_models, tab2_h4 (none names the inference service)
+== 4. the paper's numbers (preamble/numbers.tex)
+51 commands -> /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/papers/acl2027/preamble/numbers.tex
+  \NumCheckpoints                 21
+  \NumPairs                       10
+  \NumSitesPerGrammar             1{,}515
+  \RevWithTableRange              0.400--0.558
+  \RevWithTablePctRange           40--56\%
+  \RevWithoutTablePctRange        46--66\%
+  \TableLowersRev                 41 of 42
+  \RuleEffectRange                +0.16 to +0.60
+  \RuleEffectLexiconsPositive     263 of 420
+  \HfourAurocRange                0.76--0.96
+  \HfourGroupsMet                 20 of 20
+  \HfourDeltaIdentityRange        +0.26--+0.46
+  \HfourDeltaLengthRange          +0.14--+0.49
+  \HfourBeatsRoleLevel            20 of 20
+  \HfourBeatsRoleLevelCI          16 of 20
+  \OwnMinusConsensusRange         +0.12 to +0.35
+  \OwnMinusConsensusMedian        +0.21
+  \OwnMinusConsensusPositive      20 of 20
+  \ConsensusShareMedian           46\%
+  \ScaleSlopeRevBlk               -0.013 [-0.044, +0.017]
+  \ScaleSlopeAurocBlk             -0.037 [-0.066, -0.009]
+  \ScaleSlopeRevDom               -0.014 [-0.044, +0.017]
+  \ScaleSlopeAurocDom             -0.081 [-0.111, -0.050]
+  \KmMedianRangeDom               1.4--4.5
+  \KmMedianRangeBlk               3.2--11.6
+  \KmCensoredPct                  18\%
+  \KmMediansMovedByDfourteen      14 of 42
+  \FirstSwitchMedianDom           1.65
+  \LastingSwitchMedianDom         4
+  \FirstSwitchMedianBlk           2.97
+  \LastingSwitchMedianBlk         16
+  \FirstSwitchMedianPooled        2.06
+  \LastingSwitchMedianPooled      8
+  \RelapsePct                     31\%
+  \GenReachPct                    13.5\%
+  \GenRevertGivenReachPct         19.8\%
+  \CompleteRespellBeforePct       47.7\%
+  \CompleteRespellAfterPct        15.5\%
+  \CompleteRespellSilentAfter     0
+  \HfiveRegisteredDom             -0.77 [-1.96, +0.40]
+  \HfiveRegisteredBlk             -0.04 [-1.19, +1.12]
+  \HfiveCorrectedDom              \todo{D15 re-run pending}
+  \HfiveCorrectedBlk              \todo{D15 re-run pending}
+  \NumServed                      31
+  \ServedSizeRange                7B--1T
+  \NumServedFamilies              19
+  \ServedRevWithTablePctRange     40--52\%
+  \ServedRuleEffectRange          +0.17 to +1.35
+  \ServedRuleEffectPositive       59 of 62
+  \ServedKmMedianRangeDom         1.1--8.0
+  \ServedKmMedianRangeBlk         1.9--15.3
+== 5. the figures and tables into the paper
+== 6. anonymity of everything copied into the paper
+done. Results: phase4/results/paper_final (start with phase4/results/paper_final/README.md and CAPTIONS.md). Paper: commit and push papers/acl2027.
+exit=0
+[2026-12-16T10:41:34-07:00] again: Figure 'scale' caption says post-trained (instruct or thinking)
+== 0. fertility of dev-20261215a (the served tokenizers; skipped during the run)
+== 1. merge and export dev-20261215a
+   skipped (SKIP_EXPORT=1): the export of 2026-12-16 08:58:15 is used
+merge arm_a    COMPLETE  rows=109080 done=1944/1944 missing=0 failed=0 corrupt=0 dup_dropped=0
+merge primary  COMPLETE  rows= 48000 done=480/480 missing=0 failed=0 corrupt=0 dup_dropped=0
+merge armb     COMPLETE  rows=  9360 done=240/240 missing=0 failed=0 corrupt=0 dup_dropped=0
+VALID: every expected cell is done and verified
+== 2. re-score a sample of every served model of dev-20261215a (the same pinned deployments)
+   skipped (SKIP_RETEST=1)
+== 3. figures and tables: Phase 3.3's instruct models and every served model of dev-20261023a dev-20261210a dev-20261215a
+4 figures, 14 tables -> phase4/results/paper_final
+  check: left out on request (--exclude): asu-rc/glm-5-3
+  check: every served model in the ladder scored Phase 3.3's ladder sites at every rung (400 sites over both grammars)
+  check: left out of the ladder only (--exclude-ladder): asu-rc/muse-spark-open (its deployment returned no log-probabilities for the first 1,024 tokens of any longer prompt, so the ladder's prompts (up to 32 worked examples) could not be scored)
+  check: both runs scored the same 1515 dom and 1515 blk sites, on 80 and 80 templates and the lexicons d25s3, d50s3, d75s1a, d75s2a, d75s3a
+  check: Phase 3.3: the per-lexicon mean rule effect equals the export in all 200 model x grammar x lexicon x control cells, and the reversion counts and rates in all 400 model x grammar x lexicon x role cells
+  check: Phase 4: the per-lexicon mean rule effect equals the export in all 620 model x grammar x lexicon x control cells, and the reversion counts and rates in all 1240 model x grammar x lexicon x role cells
+  check: figure 'scale': 11 family lines drawn (Qwen2.5-Coder 0.5B Instruct → Qwen2.5-Coder 1.5B Instruct → Qwen2.5-Coder 3B Instruct → Qwen2.5-Coder 7B Instruct → Qwen2.5-Coder 14B Instruct → Qwen2.5-Coder 32B Instruct; DeepSeek-Coder 1.3B Instruct → DeepSeek-Coder 33B Instruct; OLMo 3 7B Instruct → OLMo 3 32B Instruct; Qwen3.5 27B → Qwen3.5 122B-A10B → Qwen3.5 397B-A17B; Llama 4 Scout → Llama 4 Maverick; GLM-5.3-Flash → GLM-5.2; MiMo-V2.6-Flash → MiMo-V2.6-Pro; Hy4-Flash → Hy4; Qwen3 30B-A3B Instruct → Qwen3 235B-A22B Instruct; Qwen3 30B-A3B Thinking → Qwen3 235B-A22B Thinking; Inkling 2 Mini → Inkling 2 Small)
+  check: Kaplan-Meier medians recomputed EXACTLY from the site rows equal each run's median in all 80 model x grammar groups (as exported, or as corrected by D14 for heldout-20261007a, dev-20261023a)
+  check: Arm B site, reach, reversion, correct-program and parse-failure counts equal each run's hurdle table for all 82 model x grammar groups
+  check: every one of the 9300 re-scored sites' 'run' margins is the run's exported margin
+  check: pairs: 14 drawn from one lab or one set of weights; 3 of 28 pair x grammar changes have an interval that excludes zero
+  check: LaTeX tables written: tabF1_reversion, tabF2_rule_effect, tabF3_adaptation, tab3_adaptation, tabF4_generation, tabG1_served_checks, tab5_pairs, tabE1_all_models, tab1_models, tab2_h4 (none names the inference service)
+== 4. the paper's numbers (preamble/numbers.tex)
+51 commands -> /home/mesquite/Desktop/projects/Lab/threejs.editor/threejs.editor.enhanced/papers/acl2027/preamble/numbers.tex
+  \NumCheckpoints                 21
+  \NumPairs                       10
+  \NumSitesPerGrammar             1{,}515
+  \RevWithTableRange              0.400--0.558
+  \RevWithTablePctRange           40--56\%
+  \RevWithoutTablePctRange        46--66\%
+  \TableLowersRev                 41 of 42
+  \RuleEffectRange                +0.16 to +0.60
+  \RuleEffectLexiconsPositive     263 of 420
+  \HfourAurocRange                0.76--0.96
+  \HfourGroupsMet                 20 of 20
+  \HfourDeltaIdentityRange        +0.26--+0.46
+  \HfourDeltaLengthRange          +0.14--+0.49
+  \HfourBeatsRoleLevel            20 of 20
+  \HfourBeatsRoleLevelCI          16 of 20
+  \OwnMinusConsensusRange         +0.12 to +0.35
+  \OwnMinusConsensusMedian        +0.21
+  \OwnMinusConsensusPositive      20 of 20
+  \ConsensusShareMedian           46\%
+  \ScaleSlopeRevBlk               -0.013 [-0.044, +0.017]
+  \ScaleSlopeAurocBlk             -0.037 [-0.066, -0.009]
+  \ScaleSlopeRevDom               -0.014 [-0.044, +0.017]
+  \ScaleSlopeAurocDom             -0.081 [-0.111, -0.050]
+  \KmMedianRangeDom               1.4--4.5
+  \KmMedianRangeBlk               3.2--11.6
+  \KmCensoredPct                  18\%
+  \KmMediansMovedByDfourteen      14 of 42
+  \FirstSwitchMedianDom           1.65
+  \LastingSwitchMedianDom         4
+  \FirstSwitchMedianBlk           2.97
+  \LastingSwitchMedianBlk         16
+  \FirstSwitchMedianPooled        2.06
+  \LastingSwitchMedianPooled      8
+  \RelapsePct                     31\%
+  \GenReachPct                    13.5\%
+  \GenRevertGivenReachPct         19.8\%
+  \CompleteRespellBeforePct       47.7\%
+  \CompleteRespellAfterPct        15.5\%
+  \CompleteRespellSilentAfter     0
+  \HfiveRegisteredDom             -0.77 [-1.96, +0.40]
+  \HfiveRegisteredBlk             -0.04 [-1.19, +1.12]
+  \HfiveCorrectedDom              \todo{D15 re-run pending}
+  \HfiveCorrectedBlk              \todo{D15 re-run pending}
+  \NumServed                      31
+  \ServedSizeRange                7B--1T
+  \NumServedFamilies              19
+  \ServedRevWithTablePctRange     40--52\%
+  \ServedRuleEffectRange          +0.17 to +1.35
+  \ServedRuleEffectPositive       59 of 62
+  \ServedKmMedianRangeDom         1.1--8.0
+  \ServedKmMedianRangeBlk         1.9--15.3
+== 5. the figures and tables into the paper
+== 6. anonymity of everything copied into the paper
+done. Results: phase4/results/paper_final (start with phase4/results/paper_final/README.md and CAPTIONS.md). Paper: commit and push papers/acl2027.
+exit=0

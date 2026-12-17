@@ -3,7 +3,8 @@
 Material that is superseded or repeated, kept so that nothing is lost.
 
 - **Nothing here is needed** to run the experiment or to continue it.
-- **Moved on 2026-10-22** with `git mv`, so `git log --follow <file>` shows each file's history.
+- **Moved on 2026-10-22** (and, for `phase4_api_models_results_explained/`, on 2026-12-17) with `git mv`,
+  so `git log --follow <file>` shows each file's history.
 - **File names are unchanged.**
 - **The text is as it was:** these documents describe things as they stood at the time.
 - **Their links were updated** so that they still resolve.
@@ -14,6 +15,7 @@ Material that is superseded or repeated, kept so that nothing is lost.
 | [`phase3_3_first_laptop_run/`](phase3_3_first_laptop_run/README.md) | the first Phase 3.3 run, made on the laptop before the Sol pipeline existed: its index, reports 00–05, its errata, and the data snapshot it used | see below | `phase3_3/` |
 | [`phase3_2_sol/legacy_superseded/`](phase3_2_sol/legacy_superseded/WHY_SUPERSEDED.md) | the first Sol scripts: `arm_a.slurm`, `primary.slurm`, `prefetch_models.py` | they would not have run on Sol (erratum E4): Sol rejects `--partition=general`, and the prefetcher instantiated every model. They were replaced by `phase3_2/sol/jobs/` and `p33/prefetch.py` | `phase3_2/sol/legacy_superseded/` |
 | [`phase3_2_sol/local_smoke/`](phase3_2_sol/local_smoke/) | the one real-model smoke run on the laptop, 2026-10-05: Qwen2.5-Coder-0.5B, 12 sites | a pre-Sol check of the pipeline ([`AUDIT.md`](../phase3_2/sol/AUDIT.md) §5), superseded by the smoke and development runs on Sol | `phase3_2/sol/local_smoke/` |
+| [`phase4_api_models_results_explained/`](phase4_api_models_results_explained/00_complete_results.md) | the served-model explanations of Phase 4, 2026-10-23 to 2026-12-16: the October run (00–05, 07), the issues and superseded numbers (08), the frontier run (09) | **repeated material** (archived 2026-12-17): their content was merged into [`../explanations/phase4/research_in_depth/`](../explanations/phase4/research_in_depth/README.md#where-the-served-model-explanations-went), which now holds the final results of all 31 served models. Two of the set were not archived but moved to [`../explanations/phase4/writing/`](../explanations/phase4/writing/README.md): `06` (as `phase4_06_publishability_and_paper.md`) and `10` (as `phase4_10_final_results_for_writing.md`) | `explanations/phase4/api_models_results_explained/` |
 
 **Why the first laptop run is archived:**
 

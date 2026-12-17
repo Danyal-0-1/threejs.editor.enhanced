@@ -94,7 +94,14 @@ PHASE4_DEV_API = {"asu-rc/olmo3-7b-instruct", "asu-rc/olmo3-32b-instruct", "asu-
                   "asu-rc/mistral-large-4", "asu-rc/mimo-v2-6-pro", "asu-rc/muse-spark-open",
                   "asu-rc/hy4", "asu-rc/glm-5-3", "asu-rc/beam-1-0", "asu-rc/minimax-m3",
                   "asu-rc/llama4-maverick-17b", "asu-rc/inkling-small", "asu-rc/devstral2-123b",
-                  "asu-rc/gpt-oss-120b"}
+                  "asu-rc/gpt-oss-120b",
+                  # the twelve of the third development run (2026-12-15): size pairs within a lab,
+                  # and the instruct and thinking members of the same Qwen3 weights
+                  "asu-rc/glm-5-2", "asu-rc/glm-5-3-flash", "asu-rc/hy4-flash",
+                  "asu-rc/mimo-v2-6-flash", "asu-rc/llama4-scout-17b", "asu-rc/inkling2-mini",
+                  "asu-rc/inkling2-small", "asu-rc/qwen3-30b-a3b-instruct-2507",
+                  "asu-rc/qwen3-30b-a3b-thinking-2507", "asu-rc/qwen3-235b-a22b-instruct-2507",
+                  "asu-rc/qwen3-235b-a22b-thinking-2507", "asu-rc/qwen4-35b-a3b"}
 
 
 def test_every_model_phase3_3_scored_is_development_and_an_unseen_model_is_not():

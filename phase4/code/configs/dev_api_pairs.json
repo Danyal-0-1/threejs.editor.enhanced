@@ -1,0 +1,95 @@
+{
+ "allow_exploratory": false,
+ "allow_non_a100": false,
+ "analysis": {
+  "B": 2000,
+  "alpha": 0.05,
+  "ece_bins": 10,
+  "min_clusters": 8,
+  "precision_at_k": [
+   10,
+   50
+  ],
+  "unit": "template"
+ },
+ "arm_a": {
+  "conditions": [
+   "rule",
+   "norule",
+   "norule_lenmatched"
+  ],
+  "program_nll": true
+ },
+ "armb": {
+  "do_sample": false,
+  "max_new_tokens": 192,
+  "n_demos": 4,
+  "num_beams": 1,
+  "template_limit": 0
+ },
+ "chunk_size": 64,
+ "dtype": "bfloat16",
+ "families": [
+  "dom",
+  "blk"
+ ],
+ "h5": {
+  "budget": 3,
+  "low_risk_tolerance": 0.02
+ },
+ "lexicons": [
+  "d25s3",
+  "d50s3",
+  "d75s1a",
+  "d75s2a",
+  "d75s3a"
+ ],
+ "lm_head_fp32": true,
+ "models": [
+  "asu-rc/glm-5-2",
+  "asu-rc/glm-5-3-flash",
+  "asu-rc/hy4-flash",
+  "asu-rc/mimo-v2-6-flash",
+  "asu-rc/llama4-scout-17b",
+  "asu-rc/inkling2-small",
+  "asu-rc/inkling2-mini",
+  "asu-rc/qwen3-235b-a22b-instruct-2507",
+  "asu-rc/qwen3-235b-a22b-thinking-2507",
+  "asu-rc/qwen3-30b-a3b-instruct-2507",
+  "asu-rc/qwen3-30b-a3b-thinking-2507",
+  "asu-rc/qwen4-35b-a3b"
+ ],
+ "note": "Phase 4's third development run (exploratory; the preregistration is a draft): twelve models served by the ASU RC API, chosen to add comparisons rather than rows (list and probe of 2026-12-15): a smaller model of a lab already scored (Hy4-Flash beside Hy4, MiMo-V2.6-Flash beside MiMo-V2.6-Pro, Llama 4 Scout beside Maverick, GLM-5.3-Flash beside GLM-5.2, which answered where GLM-5.3 did not); both sizes of two labs (Inkling 2 Mini and Small; Qwen3 30B-A3B and 235B-A22B); the instruct and thinking members of the same Qwen3 weights; and the newest Qwen (Qwen4 35B-A3B). Exactly the cells of Phase 3.3's held-out run and of dev-20261023a and dev-20261210a (both grammar families x its five held-out lexicons, every site), with the same settings and seeds. H4 and H5 need base twins, which served models do not have.",
+ "primary": {
+  "ladder": [
+   0,
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "paraphrases": [
+   "p0",
+   "p1",
+   "p2"
+  ],
+  "site_limit": 400
+ },
+ "run_id": "set-by-init",
+ "seeds": {
+  "bootstrap": 20261002,
+  "demo_order": 20261005,
+  "h5_random": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "power": 20261006
+ },
+ "site_limit": 0,
+ "stage": "set-by-init"
+}

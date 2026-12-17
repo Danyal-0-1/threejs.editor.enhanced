@@ -1,0 +1,25 @@
+{
+ "tool": "phase4/code/tools/fertility_api.py",
+ "run": "dev-20261215a",
+ "started_utc": "2026-12-15T23:56:13+00:00",
+ "finished_utc": "2026-12-16T00:05:19+00:00",
+ "models": [
+  "asu-rc/glm-5-2",
+  "asu-rc/glm-5-3-flash",
+  "asu-rc/hy4-flash",
+  "asu-rc/mimo-v2-6-flash",
+  "asu-rc/llama4-scout-17b",
+  "asu-rc/inkling2-small",
+  "asu-rc/inkling2-mini",
+  "asu-rc/qwen3-235b-a22b-instruct-2507",
+  "asu-rc/qwen3-235b-a22b-thinking-2507",
+  "asu-rc/qwen3-30b-a3b-instruct-2507",
+  "asu-rc/qwen3-30b-a3b-thinking-2507",
+  "asu-rc/qwen4-35b-a3b"
+ ],
+ "excluded": [],
+ "reason": "",
+ "texts_per_model": 895,
+ "rows": 72,
+ "same_as": "run.py <stage> fertility for the models kept (fertility.compute, load_tokenizer)"
+}

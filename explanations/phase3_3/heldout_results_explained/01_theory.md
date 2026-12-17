@@ -169,7 +169,7 @@
    - 92.8–99.5% of curves dip at least once, but that frozen flag counts any decrease, however
      small. The dips that matter: 31% of the sites that switch later fall back below zero, by a
      median of −0.76 nats, and 59% of curves drop by more than 1 nat at some step
-     ([09 §3.3](09_conclusions_claim_strength_and_venues.md)).
+     ([09 §3.3](../../phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md)).
 4. **In → out.** 7 margins per site give `k*`, `sustained_k` and non-monotone flags.
 5. **Assumptions.**
    - Demonstrations are leak-free and nested, so rung 4 contains rung 2.

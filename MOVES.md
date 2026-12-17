@@ -1,4 +1,8 @@
-# What moved on 2026-10-22
+# What moved on 2026-10-22 (and on 2026-12-17)
+
+> **2026-12-17: three more changes inside `explanations/`**, below in
+> [their own section](#also-moved-on-2026-12-17). Everything else on this page is the
+> reorganization of 2026-10-22.
 
 The repository was reorganized on 2026-10-22, on the branch `reorganize-2026-10-22`, starting
 from commit `87402234`. The map of the new layout is [`START_HERE.md`](START_HERE.md).
@@ -16,6 +20,64 @@ from commit `87402234`. The map of the new layout is [`START_HERE.md`](START_HER
 
 **In old commits the old paths still work.** For example:
 `git show 87402234:phase3_2/sol/heldout_results_explained/00_complete_results.md`.
+
+
+---
+
+## Also moved on 2026-12-17
+
+On the same branch, at the author's request: the research in depth moved into `phase4/`, the
+served-model explanations were merged into it, and everything used to write the paper was gathered
+in one folder. **Nothing was deleted, and no code, material, result, preregistration or pinned path
+moved.**
+
+| old path | new path | files | what it is |
+|---|---|---:|---|
+| `explanations/research_in_depth/` | `explanations/phase4/research_in_depth/` | 5 | the whole research in depth (a sixth file, `experiment_results.md`, was added there) |
+| `explanations/phase4/api_models_results_explained/` (00–05, 07, 08, 09) | `archive/phase4_api_models_results_explained/` | 9 | the served-model explanations, merged into the research in depth: [what went where](explanations/phase4/research_in_depth/README.md#where-the-served-model-explanations-went) |
+| `explanations/phase4/api_models_results_explained/10_final_results_for_writing.md` | `explanations/phase4/writing/phase4_10_final_results_for_writing.md` | 1 | the final results, for writing the paper (not yet tracked by git, so moved without `git mv`) |
+| `explanations/phase4/api_models_results_explained/06_publishability_and_paper.md` | `explanations/phase4/writing/phase4_06_publishability_and_paper.md` | 1 | what the served models add to the paper |
+| `explanations/phase3_3/heldout_results_explained/06_publishability_and_paper.md` | `explanations/phase4/writing/phase3_3_06_publishability_and_paper.md` | 1 | is it publishable; the paper's structure |
+| `explanations/phase3_3/heldout_results_explained/09_conclusions_claim_strength_and_venues.md` | `explanations/phase4/writing/phase3_3_09_conclusions_claim_strength_and_venues.md` | 1 | the conclusion, claim strengths, venues |
+| `explanations/background/litreture_reveiw_1.md` | `explanations/phase4/writing/litreture_reveiw_1.md` | 1 | the literature review and novelty audit (its requested spelling kept) |
+| `explanations/background/related_work_update_2026-12.md` | `explanations/phase4/writing/related_work_update_2026-12.md` | 1 | the related-work scan of December 2026 |
+
+**Renamed on the move:** the four files from numbered sets got a prefix naming their origin
+(`phase3_3_`, `phase4_`), because two of them were both called `06_publishability_and_paper.md`.
+New files: `explanations/phase4/writing/README.md` and
+`explanations/phase4/research_in_depth/experiment_results.md`.
+
+**Links.** Every link to a moved file was rewritten from the map above, in 38 files, and the moved
+files' own links were recomputed for their new place. Two links that were already broken now
+resolve (`explanations/README.md` named `background/litreture_review.md`, removed by the author in
+`8f9c222f`, and `background/litreture_review_2.md`, renamed there to `litreture_review_prompt.md`), and
+a mistyped anchor in the archived `08` was corrected. In the private paper repository, the source
+paths named in `HOW_TO_WRITE.md` and in the comments of ten `.tex` files were updated (the PDF does not
+change).
+
+**Old paths that remain on purpose** (records, not edited):
+
+| file | old path named there | it is now |
+|---|---|---|
+| `phase3_2/PREREGISTRATION.md` (D14 and D15, append-only) | `explanations/phase4/api_models_results_explained/08` §6; `explanations/research_in_depth/experiment_code.md` §11.6 | `archive/phase4_api_models_results_explained/08_issues_and_superseded_numbers.md`; `explanations/phase4/research_in_depth/experiment_code.md` |
+| `phase4/PREREGISTRATION.md` (the draft, line 108) | `explanations/phase4/api_models_results_explained/` | `archive/phase4_api_models_results_explained/`, merged into `explanations/phase4/research_in_depth/` |
+| `phase4/code/p4/experiments/h5.py` (`repair_tag`'s docstring, D15) | `explanations/research_in_depth/experiment_code.md section 11.6` | `explanations/phase4/research_in_depth/experiment_code.md` |
+| `phase4/results/dev-20261023a/analysis_addenda/paper_figures/CAPTIONS.md` and `paper_figures_d14/CAPTIONS.md` (outputs of a past run) | `explanations/phase4/api_models_results_explained/08, §6` | `archive/phase4_api_models_results_explained/08_issues_and_superseded_numbers.md` |
+| the archived served-model explanations (in their text, not their links) | `api_models_results_explained/…`, "doc 10" | the rows above |
+| commit messages before 2026-12-17 | any old path | this section |
+
+**How it was checked.**
+
+- Before anything moved, the SHA-256 of each of the 20 files was recorded.
+- After the moves, each moved file was compared with its original: they differ only in link
+  targets. For the 17 files git already held unchanged, the original is the index copy; for the three
+  it did not (`00` and `08`, which had uncommitted edits, and `10`, untracked), the original text was
+  recovered and matched its recorded SHA-256 exactly. (A first link rewrite was applied twice to the
+  moved files; it was undone this way, from the verified originals, before anything else was edited.)
+- Every relative link in the repository's Markdown resolves, anchors included: 1,586 links, 0 broken
+  (upstream's `docs/` and the paper excluded).
+- The freeze: `frozen_drift` finds no change in the frozen files, the materials or the pins.
+- The Phase 4 tests: 246 passed, 0 failed, 0 blocked (the moves touched no code).
 
 ---
 

@@ -229,7 +229,9 @@ bash submit.sh arm_b_api dev-<date>
 
 `dev-20261023a` scored nine served models on exactly the cells of Phase 3.3's held-out run, from
 the laptop. Its results and figures are in [`../results/`](../results/README.md), explained in
-[`explanations/phase4/api_models_results_explained/`](../../explanations/phase4/api_models_results_explained/00_complete_results.md).
+[`explanations/phase4/research_in_depth/`](../../explanations/phase4/research_in_depth/experiment_results.md)
+(the served-model explanations were merged there on 2026-12-17; the originals are in
+[`archive/phase4_api_models_results_explained/`](../../archive/phase4_api_models_results_explained/00_complete_results.md)).
 
 What the run taught about using the API:
 
@@ -253,6 +255,25 @@ What the run taught about using the API:
   generations were empty; Qwen3.5 397B did the same 48 times. Arm A is unaffected.
 - **Running it:** `tools/run_api_local.sh <RUN_ID>` starts one process per served model on this
   machine; on Sol, `sol/submit.sh`'s `*_api` jobs do the same on CPU nodes.
+
+---
+
+## 6. The list changes: what was served on 2026-12-15
+
+The third development run (`dev-20261215a`) started from a new list and probe
+([`configs/voyager/models_2026-12-15.md`](configs/voyager/models_2026-12-15.md),
+[`probe_2026-12-15.md`](configs/voyager/probe_2026-12-15.md)). Five days after the frontier run,
+the service had changed:
+
+- **gone:** OLMo 3 (7B and 32B, both members), Qwen3-Coder 30B-A3B Instruct and Inkling-Small,
+  all three scored in earlier runs (their results stay valid: each run pinned the deployment it
+  scored);
+- **new:** Inkling 2 Mini (26B) and Small (594B), and Qwen4 35B-A3B;
+- **GLM-5.3 did not answer the probe**, as it barely answered the frontier run; GLM-5.2 did.
+
+Of the 13 models probed, 12 serve both arms; three of them return unrounded scores (Hy4-Flash and
+both Inkling 2 models: margins finer than 2^-10). A model scored once may not be served later, so
+a re-test must follow its run at once (`tools/retest_api.py`).
 
 ---
 

@@ -1,0 +1,17 @@
+[2026-12-15T10:55:54-07:00] retry: mimo-v2-6-flash primary (1 failed ladder cell: HTTP 503 crash_guard)
+[asu_api 10:56:39] /completions: HTTP 503; retry 2/8 in 5 s
+[asu_api 10:56:39] /completions: HTTP 503; retry 2/8 in 5 s
+[asu_api 10:56:44] /completions: HTTP 503; retry 3/8 in 10 s
+[asu_api 10:56:44] /completions: HTTP 503; retry 3/8 in 10 s
+[asu_api 10:56:54] /completions: no answer (RemoteDisconnected); retry 4/8 in 20 s
+[asu_api 10:56:54] /completions: no answer (RemoteDisconnected); retry 4/8 in 20 s
+[asu_api 10:57:14] /completions: HTTP 503; retry 5/8 in 40 s
+[asu_api 10:57:14] /completions: HTTP 503; retry 5/8 in 40 s
+[asu_api 10:57:54] /completions: no answer (RemoteDisconnected); retry 6/8 in 80 s[asu_api 10:57:54] /completions: no answer (RemoteDisconnected); retry 6/8 in 80 s
+
+[asu_api 10:59:14] /completions: HTTP 503; retry 7/8 in 120 s[asu_api 10:59:14] /completions: HTTP 503; retry 7/8 in 120 s
+
+[asu_api 11:01:14] /completions: no answer (RemoteDisconnected); retry 8/8 in 120 s
+[asu_api 11:01:14] /completions: no answer (RemoteDisconnected); retry 8/8 in 120 s
+primary: PARTIAL
+[2026-12-15T11:03:14-07:00] retry: primary exit=0

@@ -425,7 +425,7 @@ frozen number was edited in any doc; every number that was added comes from
 
 ## 06_publishability_and_paper.md
 
-[`explanations/phase3_3/heldout_results_explained/06_publishability_and_paper.md`](../../phase3_3/heldout_results_explained/06_publishability_and_paper.md): 6 changes, 17 lines added, 11 removed.
+[`explanations/phase3_3/heldout_results_explained/06_publishability_and_paper.md`](../writing/phase3_3_06_publishability_and_paper.md): 6 changes, 17 lines added, 11 removed.
 
 **Why:**
 
@@ -603,7 +603,7 @@ frozen number was edited in any doc; every number that was added comes from
 
 ## 09_conclusions_claim_strength_and_venues.md
 
-[`explanations/phase3_3/heldout_results_explained/09_conclusions_claim_strength_and_venues.md`](../../phase3_3/heldout_results_explained/09_conclusions_claim_strength_and_venues.md): 5 changes, 8 lines added, 6 removed.
+[`explanations/phase3_3/heldout_results_explained/09_conclusions_claim_strength_and_venues.md`](../writing/phase3_3_09_conclusions_claim_strength_and_venues.md): 5 changes, 8 lines added, 6 removed.
 
 **Why:**
 

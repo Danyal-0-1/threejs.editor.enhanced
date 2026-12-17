@@ -17,17 +17,17 @@ This repository holds two things.
 | **Explanations** | [`explanations/`](explanations/README.md) | every explanation of every phase: theory, mathematics, code walk-throughs, retype plans, glossaries, knowledge checks, results. The README gives a reading order and an index by topic |
 | **Code** | [`phase3/`](phase3/README.md), [`phase3_2/`](phase3_2/README.md), [`phase3_2/sol/`](phase3_2/sol/README.md), [`phase4/code/`](phase4/code/README.md) (the pipeline for the next experiment, a verified copy organized by stage); the Phase 1 and 2 originals in [`grammar_and_3DOM_client/`](grammar_and_3DOM_client/) and [`alien_syntax/`](alien_syntax/) | everything needed to run the experiment: source, materials, configs, Slurm jobs, tests. **Pinned:** never move it (below) |
 | **Results** | [`phase3_3/sol_results/`](phase3_3/sol_results/README.md) | every run on ASU Sol (development, held-out, setup, smoke), with the later analyses in each run's `analysis_addenda/` (scale analysis, paper figures, exploratory checks, Phase 4 fixes) |
-| | [`phase4/results/`](phase4/results/README.md) | Phase 4's runs (on the laptop: the models are served by the ASU RC API): the smoke test, the first development run `dev-20261023a` (nine models), the frontier run `dev-20261210a` (ten models, 117B to about 1T), and `paper_figures_served/`, both runs beside Phase 3.3: the paper's served-model figures |
+| | [`phase4/results/`](phase4/results/README.md) | Phase 4's runs (on the laptop: the models are served by the ASU RC API): the smoke test, the first development run `dev-20261023a` (nine models), the frontier run `dev-20261210a` (ten models, 117B to about 1T), the third run `dev-20261215a` (twelve models), and `paper_final/`: all three runs beside Phase 3.3, the paper's figures, tables and numbers (`paper_figures_served/` is the record of 2026-12-10) |
 | | [`run/experiments/`](run/experiments/README.md) | the Phase 2 experiments |
 | | `phase3/outputs/`, `phase3_2/outputs/` | the laptop runs of Phases 3 and 3.2, cited as evidence in the audit |
-| **Records** | [`phase3_2/PREREGISTRATION.md`](phase3_2/PREREGISTRATION.md) | the preregistration and its dated deviations D1–D13 |
+| **Records** | [`phase3_2/PREREGISTRATION.md`](phase3_2/PREREGISTRATION.md) | the preregistration and its dated deviations D1–D15 (D15's outcome is added when its re-run on Sol is done) |
 | | [`phase4/PREREGISTRATION.md`](phase4/PREREGISTRATION.md) | Phase 4's preregistration: a **draft**. The Phase 4 pipeline reads it and will not freeze until it is registered |
 | | [`phase3_2/sol/AUDIT.md`](phase3_2/sol/AUDIT.md), [`phase3_2/sol/PROMPT_REVIEW.md`](phase3_2/sol/PROMPT_REVIEW.md) | how the Sol pipeline was audited, and what the briefs got wrong |
 | | [`phase3/SOURCE_MANIFEST.md`](phase3/SOURCE_MANIFEST.md) | where every vendored file came from |
 | **Archive** | [`archive/`](archive/README.md) | superseded or repeated material. Nothing was deleted; nothing in it is needed to continue |
 | **Editor AI eval** | [`strata_eval/`](strata_eval/README.md) | your eval-matrix harness for the editor's AI layer, separate from the research |
 | **Paper** | `papers/acl2027/` | the ACL 2027 submission (LaTeX). Its own **private** repository, [`Danyal-0-1/3dom-acl2027-paper`](https://github.com/Danyal-0-1/3dom-acl2027-paper), shared with the co-author, and held here as a **git submodule** (VS Code's Source Control panel lists it as `acl2027`; `ignore = all` in `.gitmodules`, so this repository never shows the paper as changed). After a fresh clone: `git submodule update --init --remote papers/acl2027` (needs access to the private repository; not needed on Sol). Start with its `README.md` and `HOW_TO_WRITE.md` |
-| **What moved on 2026-10-22** | [`MOVES.md`](MOVES.md) | the old and new path of every moved file |
+| **What moved on 2026-10-22 and 2026-12-17** | [`MOVES.md`](MOVES.md) | the old and new path of every moved file |
 
 ---
 
@@ -40,16 +40,17 @@ This repository holds two things.
 | 3 | Find the collision sites, score them, predict risk, repair | `phase3/` | [phase3](explanations/phase3/phase3_explained/00_complete_phase3_guide.md) | `phase3/outputs/` | done; its scorer is reused, frozen, by 3.3 |
 | 3.2 | New materials, a second grammar, a better margin; the preregistration | `phase3_2/` | [phase3_2](explanations/phase3_2/phase3_2_explained/00_complete_phase3_2_guide.md) | `phase3_2/outputs/` | done; preregistered 2026-10-02 |
 | 3.3 | The preregistered study on ASU Sol: 21 models, held-out mappings | `phase3_2/sol/` | [design](explanations/phase3_3/sol_experiment_explained/00_complete_guide.md), [results](explanations/phase3_3/heldout_results_explained/00_complete_results.md) | `phase3_3/sol_results/` | complete, 2026-10-09 |
-| 4 | Fix what 3.3 left open, then plan new studies | `phase4/code/` (the pipeline), `phase4/scripts/` (step 0) | [fixes](explanations/phase4/fixes_before_phase4/README.md), [served models](explanations/phase4/api_models_results_explained/00_complete_results.md), [frontier run](explanations/phase4/api_models_results_explained/09_frontier_run_results.md) | `…/heldout-20261007a/analysis_addenda/phase4_fixes/`, `phase4/results/` | step 0 done, 2026-10-21; own settings 2026-10-22; 36 ASU RC API models added 2026-10-22 ([`VOYAGER.md`](phase4/code/VOYAGER.md)); first development run with nine of them 2026-10-23 (exploratory); preregistration in draft; 2026-12-10: deviations D14 (Kaplan–Meier medians) and D15 (H5 re-run, registered, to run on Sol), and the frontier run `dev-20261210a` (complete; [results](explanations/phase4/api_models_results_explained/09_frontier_run_results.md)); [summary](explanations/phase4/december_2026_fixes_and_frontier_run.md) |
+| 4 | Fix what 3.3 left open, then plan new studies | `phase4/code/` (the pipeline), `phase4/scripts/` (step 0) | [fixes](explanations/phase4/fixes_before_phase4/README.md), [every result, final](explanations/phase4/research_in_depth/experiment_results.md), [the served models in depth](explanations/phase4/research_in_depth/experiment_theory.md#16-phase-4-newer-and-larger-models-served-by-an-api), [for writing the paper](explanations/phase4/writing/README.md) | `…/heldout-20261007a/analysis_addenda/phase4_fixes/`, `phase4/results/` | step 0 done, 2026-10-21; own settings 2026-10-22; 36 ASU RC API models added 2026-10-22 ([`VOYAGER.md`](phase4/code/VOYAGER.md)); first development run with nine of them 2026-10-23 (exploratory); preregistration in draft; 2026-12-10: deviations D14 (Kaplan–Meier medians) and D15 (H5 re-run, registered, to run on Sol), and the frontier run `dev-20261210a` (complete); [summary](explanations/phase4/december_2026_fixes_and_frontier_run.md); 2026-12-16: the third run `dev-20261215a` (twelve models, within-lab pairs; complete) and the **final results for the paper** in `phase4/results/paper_final/` ([read first](explanations/phase4/writing/phase4_10_final_results_for_writing.md)); 2026-12-17: the served-model explanations merged into `explanations/phase4/research_in_depth/` (originals in `archive/`), and the writing material gathered in `explanations/phase4/writing/`. **Pending:** D15's re-run on Sol |
 
 **If you only read one thing about the current experiment:**
 [`explanations/phase3_3/sol_experiment_explained/EXPERIMENT_IN_ONE_FILE.md`](explanations/phase3_3/sol_experiment_explained/EXPERIMENT_IN_ONE_FILE.md),
 then [`explanations/phase3_3/heldout_results_explained/00_complete_results.md`](explanations/phase3_3/heldout_results_explained/00_complete_results.md).
 
 **To learn the whole research in depth:**
-[`explanations/research_in_depth/README.md`](explanations/research_in_depth/README.md) (2026-10-28):
-the theory, the mathematics, the code and the pipeline, with one example followed through every
-experiment in both grammar families.
+[`explanations/phase4/research_in_depth/README.md`](explanations/phase4/research_in_depth/README.md)
+(written 2026-10-28, updated with the final results 2026-12-17): the theory, every result, the
+mathematics, the code and the pipeline, with one example followed through every experiment in both
+grammar families. **To write the paper:** [`explanations/phase4/writing/`](explanations/phase4/writing/README.md).
 
 ---
 

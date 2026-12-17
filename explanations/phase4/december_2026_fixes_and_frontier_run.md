@@ -8,9 +8,9 @@
 |---|---|
 | **D14**, the Kaplan–Meier median | **done**: code fixed, every finished run corrected |
 | **D15**, H5's targeted arm | **code fixed, registered**; the re-run on Sol is **yours to start** (§2.3) |
-| **The frontier run**, `dev-20261210a` | **complete** (18:28): nine models in full, Muse Spark Open without its ladder, GLM-5.3 left out; finished and drawn with the October run (§3.3–3.4); results in [`api_models_results_explained/09`](api_models_results_explained/09_frontier_run_results.md) |
+| **The frontier run**, `dev-20261210a` | **complete** (18:28): nine models in full, Muse Spark Open without its ladder, GLM-5.3 left out; finished and drawn with the October run (§3.3–3.4); results in [`api_models_results_explained/09`](../../archive/phase4_api_models_results_explained/09_frontier_run_results.md) |
 | **The paper** | template in `papers/acl2027/` (private repo `Danyal-0-1/3dom-acl2027-paper`, a submodule here); the served-model figures and the numbers in it; provisional only for H5 (D15) |
-| **Related work** | scanned for September–December 2026: [`../background/related_work_update_2026-12.md`](../background/related_work_update_2026-12.md) |
+| **Related work** | scanned for September–December 2026: [`../background/related_work_update_2026-12.md`](writing/related_work_update_2026-12.md) |
 
 ---
 
@@ -125,7 +125,7 @@ As planned below, with three additions: fertility computed after the run without
 (`tools/fertility_api.py`), Muse Spark Open left out of the ladder results only
 (`--exclude-ladder`: its deployment drops log-probabilities for the first 1,024 tokens of a longer
 prompt), and a plot that divided by zero on GLM-5.3's two cells fixed. Details:
-[`api_models_results_explained/08`](api_models_results_explained/08_issues_and_superseded_numbers.md) §7.
+[`api_models_results_explained/08`](../../archive/phase4_api_models_results_explained/08_issues_and_superseded_numbers.md) §7.
 
 The plan, as written before the run ended:
 
@@ -146,7 +146,7 @@ Then commit and push the paper repository.
 
 ### 3.4 What it found (exploratory)
 
-From [`api_models_results_explained/09`](api_models_results_explained/09_frontier_run_results.md):
+From [`api_models_results_explained/09`](../../archive/phase4_api_models_results_explained/09_frontier_run_results.md):
 
 - **Every frontier model reverts**: with the table, `dom` 0.398–0.504 and `blk` 0.436–0.508 of
   sites, the same band as Phase 3.3's 0.5–72B models (0.400–0.523, 0.436–0.529). Size, up to
